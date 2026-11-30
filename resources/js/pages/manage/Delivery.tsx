@@ -1,3 +1,4 @@
+import { Phone } from "lucide-react";
 import { Mutation, Panel, Status, Workspace } from "@/components/commerce/Workspace";
 import { useStore } from "@/components/store/StoreLayout";
 
@@ -26,11 +27,20 @@ export default function Delivery({ assignments }: { assignments: Assignment[] })
                     </Panel>
                 )}
                 {assignments.map((a) => (
-                    <Panel key={a.reference} title={a.zone_name + " · " + a.name}>
-                        <p className="ops-ref">{a.reference}</p>
-                        <Status value={a.status} />
-                        <p>{a.address}</p>
-                        <a href={"tel:" + a.phone}>{a.phone}</a>
+                    <Panel key={a.reference} title={a.name}>
+                        <div className="ops-key">
+                            <span className="ops-ref">{a.reference}</span>
+                            <Status value={a.status} />
+                        </div>
+                        <address className="ops-address">
+                            <strong>{a.zone_name}</strong>
+                            <br />
+                            {a.address}
+                        </address>
+                        <a className="ops-call" href={"tel:" + a.phone}>
+                            <Phone aria-hidden="true" />
+                            {a.phone}
+                        </a>
                         {a.reason && <p>{a.reason}</p>}
                         <Mutation
                             action={"/delivery/" + a.reference}

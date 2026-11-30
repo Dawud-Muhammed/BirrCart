@@ -17,10 +17,12 @@ if (
 const evidence = process.argv[2];
 const raw = process.argv[3];
 if (!evidence || !raw) throw Error("Pass evidence and scratch directories.");
+const fullPage = process.env.BIRRCART_AUDIT_FULL === "1";
 const wanted = new Set(process.argv.slice(4));
 const include = (key) => !wanted.size || wanted.has(key);
 await mkdir(path.join(evidence, "gallery"), { recursive: true });
 await mkdir(raw, { recursive: true });
+if (fullPage) await mkdir(path.join(evidence, "full-gallery"), { recursive: true });
 const font = execFileSync("fc-match", ["sans", "-f", "%{file}"], { encoding: "utf8" });
 const fixturePath = "tests/Browser/visual/catalog-fixtures.php";
 const fixture = JSON.parse(execFileSync("php", [fixturePath], { encoding: "utf8" }));
@@ -219,33 +221,94 @@ async function capture(row, lang) {
             const measured = await page.evaluate(() => ({
                 overflow: document.documentElement.scrollWidth - innerWidth,
                 lang: document.documentElement.lang,
-                title: document.querySelector("h1")?.textContent?.trim().slice(0, 120).replace(/BC-[A-Z0-9]{26}/g, "[sample order]") || "",
+                title:
+                    document
+                        .querySelector("h1")
+                        ?.textContent?.trim()
+                        .slice(0, 120)
+                        .replace(/BC-[A-Z0-9]{26}/g, "[sample order]") || "",
                 mode: document.documentElement.classList.contains("dark") ? "dark" : "light",
-                background: getComputedStyle(document.querySelector('main')?.closest('.bc-store') || document.body).backgroundColor,
+                background: getComputedStyle(
+                    document.querySelector("main")?.closest(".bc-store") || document.body,
+                ).backgroundColor,
                 rootBackground: getComputedStyle(document.documentElement).backgroundColor,
             }));
-            if (width === 390 && theme === 'light' && process.env.BIRRCART_AUDIT_AXE === '1') {
+            if (width === 390 && theme === "light" && process.env.BIRRCART_AUDIT_AXE === "1") {
                 measured.controlLabels = await page.evaluate(() => {
-                    const nodes = [...document.querySelectorAll('main button,main a,main input,main select,main textarea,main summary,main [role="tab"]')];
-                    const names = nodes.filter(node => node.getClientRects().length && !node.closest('[hidden],[inert],[aria-hidden=true]')).map(node => {
-                        const label = node.getAttribute('aria-label') || node.getAttribute('placeholder') || (node.matches('button,a,summary,[role="tab"]') ? node.textContent : node.labels?.[0]?.firstChild?.textContent) || '';
-                        return label.replace(/BC-[A-Z0-9]{26}/g, '[sample order]').replace(/\s+/g,' ').trim().slice(0,70);
-                    }).filter(Boolean);
+                    const nodes = [
+                        ...document.querySelectorAll(
+                            'main button,main a,main input,main select,main textarea,main summary,main [role="tab"]',
+                        ),
+                    ];
+                    const names = nodes
+                        .filter(
+                            (node) =>
+                                node.getClientRects().length &&
+                                !node.closest("[hidden],[inert],[aria-hidden=true]"),
+                        )
+                        .map((node) => {
+                            const label =
+                                node.getAttribute("aria-label") ||
+                                node.getAttribute("placeholder") ||
+                                (node.matches('button,a,summary,[role="tab"]')
+                                    ? node.textContent
+                                    : node.labels?.[0]?.firstChild?.textContent) ||
+                                "";
+                            return label
+                                .replace(/BC-[A-Z0-9]{26}/g, "[sample order]")
+                                .replace(/\s+/g, " ")
+                                .trim()
+                                .slice(0, 70);
+                        })
+                        .filter(Boolean);
                     return [...new Set(names)];
                 });
             }
             if (process.env.BIRRCART_AUDIT_AXE === "1" && width === 390) {
                 measured.smallControls = await page.evaluate(() => {
-                    const candidates = [...document.querySelectorAll('a[href], button, input, select, textarea, summary, [role="tab"]')];
-                    return candidates.filter(el => {
-                        if (!el.getClientRects().length || el.matches(':disabled, [type=hidden], [aria-hidden=true]')) return false;
-                        if (el.closest('[inert], [hidden], [aria-hidden=true]')) return false;
-                        if (el.tagName === 'A' && el.parentElement?.matches('p') && el.parentElement.textContent.trim() !== el.textContent.trim()) return false;
-                        const label = el.matches('[type=radio], [type=checkbox]') ? (el.labels?.[0] || el.closest('label')) : null;
-                        const rect = (label || el).getBoundingClientRect();
-                        return rect.width > 0 && rect.height > 0 && (rect.width < 43.99 || rect.height < 43.99);
-                    }).map(el => ({tag: el.tagName, name: (el.getAttribute('aria-label') || el.textContent || el.getAttribute('type') || '').trim().slice(0,40),
-                        width: Math.round(el.getBoundingClientRect().width), height: Math.round(el.getBoundingClientRect().height)})).slice(0,20);
+                    const candidates = [
+                        ...document.querySelectorAll(
+                            'a[href], button, input, select, textarea, summary, [role="tab"]',
+                        ),
+                    ];
+                    return candidates
+                        .filter((el) => {
+                            if (
+                                !el.getClientRects().length ||
+                                el.matches(":disabled, [type=hidden], [aria-hidden=true]")
+                            )
+                                return false;
+                            if (el.closest("[inert], [hidden], [aria-hidden=true]")) return false;
+                            if (
+                                el.tagName === "A" &&
+                                el.parentElement?.matches("p") &&
+                                el.parentElement.textContent.trim() !== el.textContent.trim()
+                            )
+                                return false;
+                            const label = el.matches("[type=radio], [type=checkbox]")
+                                ? el.labels?.[0] || el.closest("label")
+                                : null;
+                            const rect = (label || el).getBoundingClientRect();
+                            return (
+                                rect.width > 0 &&
+                                rect.height > 0 &&
+                                (rect.width < 43.99 || rect.height < 43.99)
+                            );
+                        })
+                        .map((el) => ({
+                            tag: el.tagName,
+                            name: (
+                                el.getAttribute("aria-label") ||
+                                el.textContent ||
+                                el.getAttribute("type") ||
+                                ""
+                            )
+                                .trim()
+                                .slice(0, 40),
+                            width: Math.round(el.getBoundingClientRect().width),
+                            height: Math.round(el.getBoundingClientRect().height),
+                        }))
+                        .slice(0, 20);
                 });
                 const axe = await new AxeBuilder({ page })
                     .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22a", "wcag22aa"])
@@ -259,17 +322,45 @@ async function capture(row, lang) {
                 raw,
                 row.id + "-" + lang + "-" + theme + "-" + width + ".png",
             );
-            await page.screenshot({
-                path: file,
+            const masking = {
                 animations: "disabled",
-                mask: [page.locator("input[readonly][value^=http],.ops-ref,time"), page.getByText(/^BC-[A-Z0-9]{26}$/)],
+                mask: [
+                    page.locator("input[readonly][value^=http],.ops-ref,time"),
+                    page.getByText(/^BC-[A-Z0-9]{26}$/),
+                ],
                 maskColor: "#607267",
-            });
+            };
+            await page.screenshot({ path: file, ...masking });
+            if (fullPage) {
+                await page.evaluate(async () => {
+                    const height = document.documentElement.scrollHeight;
+                    for (let y = 0; y < height; y += Math.max(480, innerHeight - 80)) {
+                        scrollTo({ top: y, behavior: "instant" });
+                        await new Promise((done) => requestAnimationFrame(done));
+                    }
+                    await Promise.all(
+                        [...document.images]
+                            .filter((img) => img.currentSrc)
+                            .map((img) => img.decode().catch(() => {})),
+                    );
+                    scrollTo({ top: 0, behavior: "instant" });
+                });
+                await page.screenshot({
+                    path: file.replace(/\.png$/, ".full.jpg"),
+                    fullPage: true,
+                    type: "jpeg",
+                    quality: 72,
+                    ...masking,
+                });
+            }
             filenames.get(row.id).push(file);
             const record = { id: row.id, lang, theme, width, ...measured, requestedLanguage: lang };
             results.push(record);
-            if (process.env.BIRRCART_AUDIT_AXE === '1') {
-                await appendFile(path.join(raw,'measurements.jsonl'), JSON.stringify(record)+'\n');
+            if (process.env.BIRRCART_AUDIT_AXE === "1") {
+                await appendFile(
+                    path.join(raw, "measurements.jsonl"),
+                    JSON.stringify(record) + "\n",
+                );
             }
         }
     }
@@ -309,35 +400,37 @@ try {
     await writeFile(path.join(evidence, "matrix.json"), JSON.stringify(merged, null, 1) + "\n");
     for (const [id, files] of filenames) {
         if (files.length !== 12) continue;
-        execFileSync("magick", [
-            "montage",
-            "-font",
-            font,
-            "-pointsize",
-            "11",
-            "-background",
-            "#f3f1eb",
-            "-fill",
-            "#182c23",
-            ...files.flatMap((file, index) => [
-                "-label",
-                languages[Math.floor(index / 6)].toUpperCase() +
-                    "   " +
-                    themes[Math.floor(index / 3) % 2] +
-                    "   " +
-                    widths[index % 3][0],
-                file,
-            ]),
-            "-thumbnail",
-            "420x280",
-            "-geometry",
-            "420x300+3+3",
-            "-tile",
-            "3x4",
-            "-quality",
-            "80",
-            path.resolve(evidence, "gallery", id + ".webp"),
-        ]);
+        for (const complete of fullPage ? [false, true] : [false]) {
+            execFileSync("magick", [
+                "montage",
+                "-font",
+                font,
+                "-pointsize",
+                "11",
+                "-background",
+                "#f3f1eb",
+                "-fill",
+                "#182c23",
+                ...files.flatMap((file, index) => [
+                    "-label",
+                    languages[Math.floor(index / 6)].toUpperCase() +
+                        "   " +
+                        themes[Math.floor(index / 3) % 2] +
+                        "   " +
+                        widths[index % 3][0],
+                    complete ? file.replace(/\.png$/, ".full.jpg") : file,
+                ]),
+                "-thumbnail",
+                complete ? "380x740" : "420x280",
+                "-geometry",
+                complete ? "380x750+3+3" : "420x300+3+3",
+                "-tile",
+                "3x4",
+                "-quality",
+                "80",
+                path.resolve(evidence, complete ? "full-gallery" : "gallery", id + ".webp"),
+            ]);
+        }
     }
     const failed = results.filter((r) => r.error);
     console.log(

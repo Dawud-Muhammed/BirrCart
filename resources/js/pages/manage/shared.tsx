@@ -1,9 +1,10 @@
-import { Link, router } from '@inertiajs/react';
-import { ArrowLeft, ArrowRight } from 'lucide-react';
-import { useState } from 'react';
-import type { FormEvent, ReactNode } from 'react';
-import { useStore } from '../../components/store/StoreLayout';
-import './workspace.css';
+import { formatAddis } from "@/components/store/system";
+import { Link, router } from "@inertiajs/react";
+import { ArrowLeft, ArrowRight } from "lucide-react";
+import { useState } from "react";
+import type { FormEvent, ReactNode } from "react";
+import { useStore } from "../../components/store/StoreLayout";
+import "./workspace.css";
 
 export interface Paged<T> {
     data: T[];
@@ -16,15 +17,15 @@ export interface Paged<T> {
 export type Cell = string | number | boolean | null;
 export type Row = Record<string, Cell>;
 
-export function Pager({ page }: { page: Omit<Paged<unknown>, 'data'> }) {
+export function Pager({ page }: { page: Omit<Paged<unknown>, "data"> }) {
     const { t } = useStore();
     if (page.last_page < 2) return null;
     return (
-        <nav className="bc-pager" aria-label={t('Result pages', 'የውጤት ገጾች')}>
+        <nav className="bc-pager" aria-label={t("Result pages", "የውጤት ገጾች")}>
             {page.prev_page_url && (
                 <Link href={page.prev_page_url}>
                     <ArrowLeft size={16} />
-                    {t('Previous', 'ወደኋላ')}
+                    {t("Previous", "ወደኋላ")}
                 </Link>
             )}
             <span>
@@ -32,7 +33,7 @@ export function Pager({ page }: { page: Omit<Paged<unknown>, 'data'> }) {
             </span>
             {page.next_page_url && (
                 <Link href={page.next_page_url}>
-                    {t('Next', 'ቀጣይ')}
+                    {t("Next", "ቀጣይ")}
                     <ArrowRight size={16} />
                 </Link>
             )}
@@ -43,25 +44,7 @@ export function Pager({ page }: { page: Omit<Paged<unknown>, 'data'> }) {
 export function AddisDate({ value }: { value: string | null }) {
     const { lang } = useStore();
     if (!value) return <span>—</span>;
-    const iso = value.includes('T') ? value : value.replace(' ', 'T');
-    const parsed = new Date(
-        /[Zz]|[+-]\d\d(?::?\d\d)?$/.test(iso)
-            ? iso.replace(/([+-]\d\d)$/, '$1:00')
-            : iso + 'Z',
-    );
-    if (Number.isNaN(parsed.valueOf())) return <span>{value}</span>;
-    return (
-        <time dateTime={parsed.toISOString()}>
-            {new Intl.DateTimeFormat(
-                lang === 'am' ? 'am-ET-u-ca-gregory' : 'en-GB',
-                {
-                    dateStyle: 'medium',
-                    timeStyle: 'short',
-                    timeZone: 'Africa/Addis_Ababa',
-                },
-            ).format(parsed)}
-        </time>
-    );
+    return <time dateTime={value}>{formatAddis(value, lang)}</time>;
 }
 
 export function ActionForm({
@@ -117,9 +100,9 @@ export function ActionForm({
             )}
             <div className="bc-form-actions">
                 <button className="bc-button" disabled={busy}>
-                    {busy ? t('Saving…', 'በማስቀመጥ ላይ…') : submitText}
+                    {busy ? t("Saving…", "በማስቀመጥ ላይ…") : submitText}
                 </button>
-                <span role="status">{saved && t('Saved', 'ተቀምጧል')}</span>
+                <span role="status">{saved && t("Saved", "ተቀምጧል")}</span>
             </div>
         </form>
     );

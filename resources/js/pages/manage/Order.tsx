@@ -1,3 +1,4 @@
+import { useOperationalCopy } from "@/locales/operations";
 import { PackageCheck } from "lucide-react";
 import { Timeline } from "@/components/store/system";
 import {
@@ -55,6 +56,7 @@ export default function Order({
     history,
     policies,
 }: Props) {
+    const word = useOperationalCopy();
     const { t, lang, money } = useStore();
     const base = "/owner/orders/" + order.reference;
     const pending = order.status === "pending_payment";
@@ -77,9 +79,22 @@ export default function Order({
         >
             <div className="ops-record-heading">
                 <dl className="ops-facts">
-                    <div><dt>{t("Order number", "የትዕዛዝ ቁጥር")}</dt><dd className="ops-ref">{order.reference}</dd></div>
-                    <div><dt>{t("Customer", "ደንበኛ")}</dt><dd>{order.name}</dd></div>
-                    <div><dt>{t("Placed", "የታዘዘበት ቀን")}</dt><dd><time dateTime={order.created_at}>{localTime(order.created_at, lang)}</time></dd></div>
+                    <div>
+                        <dt>{t("Order number", "የትዕዛዝ ቁጥር")}</dt>
+                        <dd className="ops-ref">{order.reference}</dd>
+                    </div>
+                    <div>
+                        <dt>{t("Customer", "ደንበኛ")}</dt>
+                        <dd>{order.name}</dd>
+                    </div>
+                    <div>
+                        <dt>{t("Placed", "የታዘዘበት ቀን")}</dt>
+                        <dd>
+                            <time dateTime={order.created_at}>
+                                {localTime(order.created_at, lang)}
+                            </time>
+                        </dd>
+                    </div>
                 </dl>
                 <Status value={order.status} />
             </div>
@@ -88,25 +103,48 @@ export default function Order({
                     <Panel title={t("Payment", "ክፍያ")} variant="highlight">
                         <div className="ops-key ops-balance">
                             <strong>{money(order.total_minor)}</strong>
-                            <Status value={order.payment_status === 'failed' ? 'payment_failed' : order.payment_status} />
+                            <Status
+                                value={
+                                    order.payment_status === "failed"
+                                        ? "payment_failed"
+                                        : order.payment_status
+                                }
+                            />
                         </div>
                         <dl className="ops-facts">
-                            <div><dt>{t("Method", "የክፍያ ዘዴ")}</dt><dd>{payment.method}</dd></div>
-                            <div><dt>{t("Mode", "የክፍያ ሁነታ")}</dt><dd>{payment.mode}</dd></div>
+                            <div>
+                                <dt>{t("Method", "የክፍያ ዘዴ")}</dt>
+                                <dd>{word(payment.method)}</dd>
+                            </div>
+                            <div>
+                                <dt>{t("Mode", "የክፍያ ሁነታ")}</dt>
+                                <dd>{word(payment.mode)}</dd>
+                            </div>
                         </dl>
                         {payment.provider_reference && (
-                            <p className="ops-ref">{t("Provider reference", "የክፍያ አቅራቢ ማጣቀሻ")}<br />{payment.provider_reference}</p>
+                            <p className="ops-ref">
+                                {t("Provider reference", "የክፍያ አቅራቢ ማጣቀሻ")}
+                                <br />
+                                {payment.provider_reference}
+                            </p>
                         )}
                         {payment.evidence && (
                             <p>
-                                {t("Buyer evidence", "የደንበኛ ማስረጃ")}<br />{payment.evidence}
+                                {t("Buyer evidence", "የደንበኛ ማስረጃ")}
+                                <br />
+                                {payment.evidence}
                             </p>
                         )}
                         {payment.review_note && <p>{payment.review_note}</p>}
-                        {payment.issue && <p role="status">{payment.issue.replaceAll("_", " ")}</p>}
+                        {payment.issue && (
+                            <p role="status">{word(payment.issue.replaceAll("_", " "))}</p>
+                        )}
                         {payment.last_checked_at && (
                             <p>
-                                {t("Last checked", "መጨረሻ የተፈተሸው")}{" "}<time dateTime={payment.last_checked_at}>{localTime(payment.last_checked_at, lang)}</time>
+                                {t("Last checked", "መጨረሻ የተፈተሸው")}{" "}
+                                <time dateTime={payment.last_checked_at}>
+                                    {localTime(payment.last_checked_at, lang)}
+                                </time>
                             </p>
                         )}
                         {pending && payment.method === "chapa" && (
@@ -264,7 +302,9 @@ export default function Order({
                                     </strong>
                                     {h.actor && <span className="ops-actor">{h.actor}</span>}
                                     <br />
-                                    <time dateTime={h.created_at}>{localTime(h.created_at, lang)}</time>
+                                    <time dateTime={h.created_at}>
+                                        {localTime(h.created_at, lang)}
+                                    </time>
                                     {h.note && <p>{h.note}</p>}
                                 </li>
                             ))}

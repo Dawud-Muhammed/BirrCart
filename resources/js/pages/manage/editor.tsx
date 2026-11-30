@@ -1,5 +1,8 @@
-import { ActionForm } from './shared';
-import type { Cell, Row } from './shared';
+import { FormField } from "@/components/store/Fields";
+import { useOperationalCopy } from "@/locales/operations";
+import { useStore } from "@/components/store/StoreLayout";
+import { ActionForm } from "./shared";
+import type { Cell, Row } from "./shared";
 
 export interface Option {
     id: number;
@@ -9,26 +12,16 @@ export interface Option {
 interface Field {
     key: string;
     label: string;
-    type?:
-        | 'text'
-        | 'long'
-        | 'number'
-        | 'money'
-        | 'date'
-        | 'check'
-        | 'select'
-        | 'file'
-        | 'url';
+    type?: "text" | "long" | "number" | "money" | "date" | "check" | "select" | "file" | "url";
     choices?: { key: string; label: string }[];
     optional?: boolean;
     initial?: string;
 }
-const fields = (items: string[]) =>
-    items.map((key) => ({ key, label: key.replaceAll('_', ' ') }));
+const fields = (items: string[]) => items.map((key) => ({ key, label: key.replaceAll("_", " ") }));
 const choice = (key: string, label: string, choices: string[]): Field => ({
     key,
     label,
-    type: 'select',
+    type: "select",
     choices: fields(choices),
 });
 const text = (key: string, label: string, optional = false): Field => ({
@@ -36,189 +29,160 @@ const text = (key: string, label: string, optional = false): Field => ({
     label,
     optional,
 });
-const num = (key: string, label: string, initial = '0'): Field => ({
+const num = (key: string, label: string, initial = "0"): Field => ({
     key,
     label,
-    type: 'number',
+    type: "number",
     initial,
 });
-const active: Field = { key: 'active', label: 'Active', type: 'check' };
+const active: Field = { key: "active", label: "Active", type: "check" };
 const amount = (key: string, label: string): Field => ({
     key,
-    label: label + ' (ETB)',
-    type: 'money',
+    label: label + " (ETB)",
+    type: "money",
 });
 const date = (key: string, label: string, optional = false): Field => ({
     key,
-    label: label + ' (Addis Ababa)',
-    type: 'date',
+    label: label + " (Addis Ababa)",
+    type: "date",
     optional,
 });
-const names = [
-    text('name', 'Name in English'),
-    text('name_am', 'Name in Amharic'),
-];
+const names = [text("name", "Name in English"), text("name_am", "Name in Amharic")];
 const product = (
     options: Option[],
-    label = 'Product',
-    key = 'product_id',
+    label = "Product",
+    key = "product_id",
     optional = false,
 ): Field => ({
     key,
     label,
     optional,
-    type: 'select',
+    type: "select",
     choices: options.map((o) => ({ key: String(o.id), label: o.name })),
 });
 
-function catalogFields(
-    section: string,
-    options: Option[],
-    previous: Row,
-): Field[] {
+function catalogFields(section: string, options: Option[], previous: Row): Field[] {
     switch (section) {
-        case 'products':
+        case "products":
             return [
                 ...names,
-                text('slug', 'URL slug'),
-                choice('kind', 'Type', [
-                    'physical',
-                    'digital',
-                    'service',
-                    'bundle',
-                ]),
-                text('category', 'Category'),
-                amount('price_minor', 'Regular price'),
-                num('stock', 'Available physical units'),
+                text("slug", "URL slug"),
+                choice("kind", "Type", ["physical", "digital", "service", "bundle"]),
+                text("category", "Category"),
+                amount("price_minor", "Regular price"),
+                num("stock", "Available physical units"),
                 {
-                    key: 'description',
-                    label: 'Description in English',
-                    type: 'long',
+                    key: "description",
+                    label: "Description in English",
+                    type: "long",
                     optional: true,
                 },
                 {
-                    key: 'description_am',
-                    label: 'Description in Amharic',
-                    type: 'long',
+                    key: "description_am",
+                    label: "Description in Amharic",
+                    type: "long",
                     optional: true,
                 },
-                text('image', 'Image URL or /images/ path', true),
+                text("image", "Image URL or /images/ path", true),
                 active,
                 ...[
-                    'format',
-                    'benefits',
-                    'deliverables',
-                    'turnaround',
-                    'revisions',
-                    'requirements',
+                    "format",
+                    "benefits",
+                    "deliverables",
+                    "turnaround",
+                    "revisions",
+                    "requirements",
                 ].flatMap((key) => [
-                    text(key, key + ' in English', true),
-                    text(key + '_am', key + ' in Amharic', true),
+                    text(key, key + " in English", true),
+                    text(key + "_am", key + " in Amharic", true),
                 ]),
             ];
-        case 'bundles':
+        case "bundles":
             return [
                 product(
-                    options.filter((o) => o.kind === 'bundle'),
-                    'Bundle',
-                    'bundle_id',
+                    options.filter((o) => o.kind === "bundle"),
+                    "Bundle",
+                    "bundle_id",
                 ),
                 product(
-                    options.filter((o) => o.kind !== 'bundle'),
-                    'Included product',
+                    options.filter((o) => o.kind !== "bundle"),
+                    "Included product",
                 ),
-                num('quantity', 'Quantity (0 removes this item)', '1'),
+                num("quantity", "Quantity (0 removes this item)", "1"),
             ];
-        case 'promotions':
+        case "promotions":
             return [
-                text('name', 'Deal name'),
+                text("name", "Deal name"),
                 product(options),
-                amount('price_minor', 'Deal price'),
-                date('starts_at', 'Starts'),
-                date('ends_at', 'Ends'),
+                amount("price_minor", "Deal price"),
+                date("starts_at", "Starts"),
+                date("ends_at", "Ends"),
                 active,
             ];
-        case 'zones':
-            return [...names, amount('fee_minor', 'Delivery fee'), active];
-        case 'homepage':
+        case "zones":
+            return [...names, amount("fee_minor", "Delivery fee"), active];
+        case "homepage":
             return [
-                choice('slot', 'Placement', [
-                    'banner',
-                    'weekly_pack',
-                    'featured',
-                    'recommended',
-                    'review',
+                choice("slot", "Placement", [
+                    "banner",
+                    "weekly_pack",
+                    "featured",
+                    "recommended",
+                    "review",
                 ]),
-                product(options, 'Linked product', 'product_id', true),
-                text('title', 'Heading in English'),
-                text('title_am', 'Heading in Amharic'),
-                text('body', 'Description in English', true),
-                text('body_am', 'Description in Amharic', true),
-                date('starts_at', 'Starts', true),
-                date('ends_at', 'Ends', true),
-                num('position', 'Display order'),
+                product(options, "Linked product", "product_id", true),
+                text("title", "Heading in English"),
+                text("title_am", "Heading in Amharic"),
+                text("body", "Description in English", true),
+                text("body_am", "Description in Amharic", true),
+                date("starts_at", "Starts", true),
+                date("ends_at", "Ends", true),
+                num("position", "Display order"),
                 active,
             ];
-        case 'files':
+        case "files":
             return [
-                product(options, 'Digital product'),
-                text('name', 'Download filename including extension'),
+                product(options, "Digital product"),
+                text("name", "Download filename including extension"),
                 {
-                    key: 'file',
-                    label: 'Private file (up to 4 MiB)',
-                    type: 'file',
+                    key: "file",
+                    label: "Private file (up to 4 MiB)",
+                    type: "file",
                 },
             ];
-        case 'prizes':
+        case "prizes":
             return [
                 ...names,
-                choice('kind', 'Reward type', [
-                    'discount',
-                    'product_offer',
-                    'none',
-                ]),
-                num('weight', 'Probability in basis points (100 = 1%)', '1000'),
-                { ...amount('value_minor', 'Discount'), optional: true },
-                product(
-                    options,
-                    'Eligible product for product offers',
-                    'product_id',
-                    true,
-                ),
-                num('valid_days', 'Valid days', '7'),
+                choice("kind", "Reward type", ["discount", "product_offer", "none"]),
+                num("weight", "Probability in basis points (100 = 1%)", "1000"),
+                { ...amount("value_minor", "Discount"), optional: true },
+                product(options, "Eligible product for product offers", "product_id", true),
+                num("valid_days", "Valid days", "7"),
                 active,
             ];
-        case 'staff':
+        case "staff":
             return [
-                text('email', 'Verified account email'),
+                text("email", "Verified account email"),
                 choice(
-                    'decision',
-                    'Action',
-                    previous.id ? ['revoke', 'grant'] : ['grant', 'revoke'],
+                    "decision",
+                    "Action",
+                    previous.id ? ["revoke", "grant"] : ["grant", "revoke"],
                 ),
             ];
-        case 'affiliates':
+        case "affiliates":
             return [
-                choice('decision', 'Application decision', [
-                    'approved',
-                    'rejected',
-                    'suspended',
-                ]),
+                choice("decision", "Application decision", ["approved", "rejected", "suspended"]),
             ];
-        case 'commissions':
+        case "commissions":
             return [
                 choice(
-                    'decision',
-                    'Commission action',
-                    previous.status === 'approved'
-                        ? ['paid', 'rejected']
-                        : ['approved', 'rejected'],
+                    "decision",
+                    "Commission action",
+                    previous.status === "approved"
+                        ? ["paid", "rejected"]
+                        : ["approved", "rejected"],
                 ),
-                text(
-                    'reference',
-                    'Transfer reference for a paid commission',
-                    true,
-                ),
+                text("reference", "Transfer reference for a paid commission", true),
             ];
         default:
             return [];
@@ -226,57 +190,46 @@ function catalogFields(
 }
 
 function dateValue(value: string) {
-    if (!value) return '';
-    const iso = value.includes('T') ? value : value.replace(' ', 'T');
-    const normalized = iso.replace(/([+-]\d\d)$/, '$1:00');
-    const d = new Date(
-        /[Zz]|[+-]\d\d:\d\d$/.test(normalized) ? normalized : normalized + 'Z',
-    );
-    if (Number.isNaN(d.getTime())) return '';
+    if (!value) return "";
+    const iso = value.includes("T") ? value : value.replace(" ", "T");
+    const normalized = iso.replace(/([+-]\d\d)$/, "$1:00");
+    const d = new Date(/[Zz]|[+-]\d\d:\d\d$/.test(normalized) ? normalized : normalized + "Z");
+    if (Number.isNaN(d.getTime())) return "";
     return new Date(d.getTime() + 3 * 3600000).toISOString().slice(0, 16);
 }
-function inputFor(f: Field, v: Cell | undefined) {
-    const fallback = v ?? f.initial ?? '';
+function fieldInput(f: Field, v: Cell | undefined, word: (label: string) => string) {
+    const fallback = v ?? f.initial ?? "";
     const common = {
         name: f.key,
         required: !f.optional,
         defaultValue: String(fallback),
     };
-    if (f.type === 'check')
+    if (f.type === "check")
         return (
             <label key={f.key} className="bc-check">
                 <input type="hidden" name={f.key} value="0" />
-                <input
-                    name={f.key}
-                    type="checkbox"
-                    value="1"
-                    defaultChecked={!!v}
-                />
-                {f.label}
+                <input name={f.key} type="checkbox" value="1" defaultChecked={!!v} />
+                {word(f.label)}
             </label>
         );
     let input;
-    if (f.type === 'select')
+    if (f.type === "select")
         input = (
             <select {...common}>
-                {f.optional && <option value="">None</option>}
+                {f.optional && <option value="">{word("None")}</option>}
                 {f.choices?.map((o) => (
                     <option key={o.key} value={o.key}>
-                        {o.label}
+                        {f.key.endsWith("_id") ? o.label : word(o.label)}
                     </option>
                 ))}
             </select>
         );
-    else if (f.type === 'long') input = <textarea {...common} rows={3} />;
-    else if (f.type === 'date')
+    else if (f.type === "long") input = <textarea {...common} rows={3} />;
+    else if (f.type === "date")
         input = (
-            <input
-                {...common}
-                type="datetime-local"
-                defaultValue={dateValue(String(fallback))}
-            />
+            <input {...common} type="datetime-local" defaultValue={dateValue(String(fallback))} />
         );
-    else if (f.type === 'money')
+    else if (f.type === "money")
         input = (
             <input
                 {...common}
@@ -284,10 +237,10 @@ function inputFor(f: Field, v: Cell | undefined) {
                 inputMode="decimal"
                 pattern="[0-9]+([.][0-9]{1,2})?"
                 placeholder="0.00"
-                defaultValue={v == null ? '' : (Number(v) / 100).toFixed(2)}
+                defaultValue={v == null ? "" : (Number(v) / 100).toFixed(2)}
             />
         );
-    else if (f.type === 'file')
+    else if (f.type === "file")
         input = (
             <input
                 name={f.key}
@@ -300,21 +253,14 @@ function inputFor(f: Field, v: Cell | undefined) {
         input = (
             <input
                 {...common}
-                type={
-                    f.type === 'number'
-                        ? 'number'
-                        : f.key === 'email'
-                          ? 'email'
-                          : 'text'
-                }
-                min={f.type === 'number' ? 0 : undefined}
+                type={f.type === "number" ? "number" : f.key === "email" ? "email" : "text"}
+                min={f.type === "number" ? 0 : undefined}
             />
         );
     return (
-        <label key={f.key}>
-            {f.label}
+        <FormField key={f.key} label={word(f.label)}>
             {input}
-        </label>
+        </FormField>
     );
 }
 
@@ -329,10 +275,11 @@ export function Editor({
     options: Option[];
     onSaved: () => void;
 }) {
+    const word = useOperationalCopy();
     const values = {
         ...row,
         ...(row.details
-            ? typeof row.details === 'string'
+            ? typeof row.details === "string"
                 ? JSON.parse(row.details)
                 : row.details
             : {}),
@@ -340,50 +287,41 @@ export function Editor({
     const specs = catalogFields(section, options, row);
     return (
         <ActionForm
-            url={'/owner/manage/' + section}
+            url={"/owner/manage/" + section}
             onSaved={onSaved}
-            submitText={
-                section === 'files' ? 'Save private file' : 'Save changes'
-            }
+            submitText={word(section === "files" ? "Save private file" : "Save changes")}
             transform={(form) => {
-                for (const f of specs.filter((f) => f.type === 'money')) {
+                for (const f of specs.filter((f) => f.type === "money")) {
                     const amount = form.get(f.key);
-                    const val = typeof amount === 'string' ? amount.trim() : '';
+                    const val = typeof amount === "string" ? amount.trim() : "";
                     if (val) {
-                        const [whole, part = ''] = val.split('.');
-                        form.set(
-                            f.key,
-                            String(Number(whole + part.padEnd(2, '0'))),
-                        );
+                        const [whole, part = ""] = val.split(".");
+                        form.set(f.key, String(Number(whole + part.padEnd(2, "0"))));
                     }
                 }
             }}
         >
             {row.id && <input type="hidden" name="id" value={String(row.id)} />}
-            {row.version && (
-                <input
-                    type="hidden"
-                    name="version"
-                    value={String(row.version)}
-                />
-            )}
-            {section === 'files' && row.id && (
+            {row.version && <input type="hidden" name="version" value={String(row.version)} />}
+            {section === "files" && row.id && (
                 <input type="hidden" name="replace_id" value={String(row.id)} />
             )}
-            {section === 'files' && (
+            {section === "files" && (
                 <p>
-                    PDF, ZIP, TXT, CSV, PNG, JPG and WebP. Replacing a file
-                    keeps previous buyers’ purchased version available.
+                    {word(
+                        "PDF, ZIP, TXT, CSV, PNG, JPG and WebP. Replacing a file keeps previous buyers’ purchased version available.",
+                    )}
                 </p>
             )}
-            {section === 'prizes' && (
+            {section === "prizes" && (
                 <p>
-                    Saving a prize pauses public spins until the owner reviews
-                    the new rewards and enables access again.
+                    {word(
+                        "Saving a prize pauses public spins until the owner reviews the new rewards and enables access again.",
+                    )}
                 </p>
             )}
             <div className="bc-field-grid">
-                {specs.map((f) => inputFor(f, values[f.key]))}
+                {specs.map((f) => fieldInput(f, values[f.key], word))}
             </div>
         </ActionForm>
     );
@@ -412,57 +350,43 @@ export function SettingsForm({
     settings: Settings;
     prizeWeight: number;
 }) {
+    const word = useOperationalCopy();
+    const { t } = useStore();
+    const inputFor = (field: Field, value: Cell | undefined) => fieldInput(field, value, word);
     return (
-        <ActionForm
-            url="/owner/manage/settings"
-            submitText="Save store settings"
-        >
+        <ActionForm url="/owner/manage/settings" submitText={word("Save store settings")}>
             <input type="hidden" name="version" value={s.version} />
-            <h2>Support contacts</h2>
+            <h2>{word("Support contacts")}</h2>
             <div className="bc-field-grid">
                 {inputFor(
-                    text(
-                        'whatsapp_url',
-                        'WhatsApp link (https://wa.me/…)',
-                        true,
-                    ),
+                    text("whatsapp_url", "WhatsApp link (https://wa.me/…)", true),
                     s.whatsapp_url,
                 )}
                 {inputFor(
-                    text(
-                        'telegram_url',
-                        'Telegram link (https://t.me/…)',
-                        true,
-                    ),
+                    text("telegram_url", "Telegram link (https://t.me/…)", true),
                     s.telegram_url,
                 )}
             </div>
-            <h2>Affiliate terms</h2>
+            <h2>{word("Affiliate terms")}</h2>
             <div className="bc-field-grid">
                 {inputFor(
                     {
                         ...active,
-                        key: 'affiliate_enabled',
-                        label: 'Accept applications and referrals',
+                        key: "affiliate_enabled",
+                        label: "Accept applications and referrals",
                     },
                     s.affiliate_enabled,
                 )}
                 {inputFor(
-                    num('commission_bps', 'Commission basis points (500 = 5%)'),
+                    num("commission_bps", "Commission basis points (500 = 5%)"),
                     s.commission_bps,
                 )}
-                {inputFor(
-                    num('referral_days', 'Referral duration in days'),
-                    s.referral_days,
-                )}
-                {inputFor(
-                    num('payout_days', 'Days before payout'),
-                    s.payout_days,
-                )}
+                {inputFor(num("referral_days", "Referral duration in days"), s.referral_days)}
+                {inputFor(num("payout_days", "Days before payout"), s.payout_days)}
             </div>
             <fieldset className="bc-check-group">
-                <legend>Eligible product types</legend>
-                {['physical', 'digital', 'service', 'bundle'].map((k) => (
+                <legend>{word("Eligible product types")}</legend>
+                {["physical", "digital", "service", "bundle"].map((k) => (
                     <label className="bc-check" key={k}>
                         <input
                             type="checkbox"
@@ -470,33 +394,33 @@ export function SettingsForm({
                             value={k}
                             defaultChecked={s.eligible_kinds.includes(k)}
                         />
-                        {k}
+                        {word(k)}
                     </label>
                 ))}
             </fieldset>
-            <h2>Spin &amp; Win approvals</h2>
+            <h2>{word("Spin & Win approvals")}</h2>
             <p>
-                Active prize probability totals {prizeWeight / 100}%. Public
-                access requires a total of 100% and both owner approvals.
+                {t("Active prize probability totals", "የንቁ ሽልማቶች ዕድል ድምር")} {prizeWeight / 100}%.{" "}
+                {t(
+                    "Public access requires a total of 100% and both owner approvals.",
+                    "የሕዝብ ተሳትፎ ለመክፈት ድምሩ 100% መሆንና ሁለቱም የባለቤት ፈቃዶች መሰጠት አለባቸው።",
+                )}
             </p>
             <div className="bc-field-grid">
                 {inputFor(
-                    num('daily_limit', 'Spins per account per Addis Ababa day'),
+                    num("daily_limit", "Spins per account per Addis Ababa day"),
                     s.daily_limit,
                 )}
+                {inputFor(num("lifetime_limit", "Lifetime spins per account"), s.lifetime_limit)}
                 {inputFor(
-                    num('lifetime_limit', 'Lifetime spins per account'),
-                    s.lifetime_limit,
-                )}
-                {inputFor(
-                    num('minimum_account_days', 'Minimum account age in days'),
+                    num("minimum_account_days", "Minimum account age in days"),
                     s.minimum_account_days,
                 )}
                 {inputFor(
                     {
                         ...active,
-                        key: 'verified_only',
-                        label: 'Require a verified email address',
+                        key: "verified_only",
+                        label: "Require a verified email address",
                     },
                     s.verified_only,
                 )}
@@ -504,24 +428,24 @@ export function SettingsForm({
             {inputFor(
                 {
                     ...active,
-                    key: 'rules_approved',
-                    label: 'I reviewed applicable Ethiopian promotion and consumer-protection rules.',
+                    key: "rules_approved",
+                    label: "I reviewed applicable Ethiopian promotion and consumer-protection rules.",
                 },
                 !!s.rules_approved_at,
             )}
             {inputFor(
                 {
                     ...active,
-                    key: 'rewards_approved',
-                    label: 'I approve the current non-cash rewards, odds and eligibility.',
+                    key: "rewards_approved",
+                    label: "I approve the current non-cash rewards, odds and eligibility.",
                 },
                 !!s.rewards_approved_at,
             )}
             {inputFor(
                 {
                     ...active,
-                    key: 'spin_enabled',
-                    label: 'Enable public Spin & Win',
+                    key: "spin_enabled",
+                    label: "Enable public Spin & Win",
                 },
                 s.spin_enabled,
             )}

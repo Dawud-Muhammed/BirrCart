@@ -1,6 +1,6 @@
 import { Link } from "@inertiajs/react";
-import { ArrowUpRight } from "lucide-react";
 import { Panel, Status, Workspace, localTime } from "@/components/commerce/Workspace";
+import { EmptyState } from "@/components/store/system";
 import { useStore } from "@/components/store/StoreLayout";
 
 interface Row {
@@ -54,11 +54,11 @@ export default function Orders({ orders, filters }: Props) {
                         ))}
                     </select>
                 </label>
-                <button>{t("Find orders", "ትዕዛዞችን ፈልግ")}</button>
+                <button className="bc-button">{t("Find orders", "ትዕዛዞችን ፈልግ")}</button>
             </form>
-            <Panel title={t("Order results", "የፍለጋ ውጤቶች") + " · " + orders.total}>
+            <Panel title={t("Order results", "የፍለጋ ውጤቶች") + " (" + orders.total + ")"}>
                 {orders.data.length === 0 && (
-                    <p>{t("No orders match this view.", "ለዚህ ፍለጋ ትዕዛዝ የለም።")}</p>
+                    <EmptyState>{t("No orders match this view.", "ለዚህ ፍለጋ ትዕዛዝ የለም።")}</EmptyState>
                 )}
                 {orders.data.map((o) => (
                     <Link
@@ -72,17 +72,10 @@ export default function Orders({ orders, filters }: Props) {
                             <small>{localTime(o.created_at, lang)}</small>
                         </div>
                         <Status value={o.status} />
-                        <strong>
-                            {money(o.total_minor)}{" "}
-                            <ArrowUpRight
-                                size={15}
-                                aria-hidden="true"
-                                style={{ display: "inline" }}
-                            />
-                        </strong>
+                        <strong>{money(o.total_minor)}</strong>
                     </Link>
                 ))}
-                <nav className="ops-controls">
+                <nav className="ops-controls" aria-label={t("Order pages", "የትዕዛዝ ገጾች")}>
                     {orders.prev_page_url && (
                         <Link href={orders.prev_page_url}>{t("Previous", "ቀዳሚ")}</Link>
                     )}

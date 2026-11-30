@@ -69,7 +69,7 @@ try {
     await zone.selectOption({ label: "ቦሌ · 85 ብር" });
     await buyer.getByLabel("የማድረሻ ስልክ").fill("0911000000");
     await buyer.getByLabel("የማድረሻ አድራሻና ምልክት").fill("Sample address in Bole");
-    await buyer.locator("input[type=radio][value=sandbox]").check();
+    await buyer.getByRole("radio", {name: /የሙከራ ክፍያ/}).check();
     await expect(buyer.getByText("625 ብር", { exact: true })).toBeVisible();
     await buyer.getByRole("button", { name: "ትዕዛዝ ይላኩ" }).click();
     await buyer.waitForURL("**/orders/**");
