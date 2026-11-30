@@ -2,7 +2,7 @@
 
 use Illuminate\Support\Facades\Route;
 
-Route::redirect('/', '/login')->name('home');
+require __DIR__.'/store.php';
 Route::middleware('auth')->group(function (): void {
     Route::inertia('account', 'dashboard')->name('dashboard');
     Route::redirect('dashboard', '/account');

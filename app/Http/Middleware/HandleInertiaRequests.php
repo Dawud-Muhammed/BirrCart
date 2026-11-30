@@ -35,14 +35,16 @@ class HandleInertiaRequests extends Middleware
      */
     public function share(Request $request): array
     {
+        $settings = \Illuminate\Support\Facades\DB::table('program_settings')->where('id', 1)->firstOrFail();
+
         return [
             ...parent::share($request),
             'name' => config('app.name'),
             'locale' => app()->getLocale(),
             'cartCount' => fn () => array_sum($request->session()->get('cart', [])),
-            'spinEnabled' => false,
+            'spinEnabled' => (bool) ($settings->spin_enabled && $settings->rules_approved_at && $settings->rewards_approved_at),
             'staging' => app()->environment('local', 'staging'),
-            'support' => ['whatsapp' => config('store.whatsapp'), 'telegram' => config('store.telegram')],
+            'support' => ['whatsapp' => $settings->whatsapp_url ?: config('store.whatsapp'), 'telegram' => $settings->telegram_url ?: config('store.telegram')],
 
             'auth' => [
                 'user' => $request->user(),

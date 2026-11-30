@@ -11,7 +11,7 @@ export default defineConfig({
             input: ['resources/css/app.css', 'resources/js/app.tsx'],
             refresh: true,
         }),
-        inertia(),
+        inertia({ ssr: { host: '127.0.0.1' } }),
         react(),
         tailwindcss(),
         wayfinder({

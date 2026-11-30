@@ -8,6 +8,9 @@ class DatabaseSeeder extends Seeder
 {
     public function run(): void
     {
-        // Launch inventory and credentials are provisioned by the business owner.
+        if (! app()->environment('local', 'testing', 'staging')) {
+            throw new \RuntimeException('Demo inventory requires a local, testing or staging environment.');
+        }
+        $this->call([StoreDemoSeeder::class, ProgramDemoSeeder::class]);
     }
 }
