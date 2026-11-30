@@ -25,7 +25,7 @@ Base `development` at `a4df4cc`. The work is on [ui/redesign](https://github.com
 | Accounts and programs | [9b38abb](https://github.com/Dawud-Muhammed/BirrCart/commit/9b38abb) |
 | Owner and courier operations | [ba2abe6](https://github.com/Dawud-Muhammed/BirrCart/commit/ba2abe6) |
 | Motion | [f5379bb](https://github.com/Dawud-Muhammed/BirrCart/commit/f5379bb) |
-| Audit and polish | [Branch history](https://github.com/Dawud-Muhammed/BirrCart/commits/ui/redesign/) |
+| Audit and polish | [a16bcf4](https://github.com/Dawud-Muhammed/BirrCart/commit/a16bcf4), [acceptance run](https://github.com/Dawud-Muhammed/BirrCart/actions/runs/46382896871) |
 
 Final local gates passed with 64 Pest tests and 508 assertions, PHPStan level 7, Pint, TypeScript, frontend lint, client and SSR builds and seven Playwright tests. The suite compares 24 phone and desktop snapshots in both languages and themes.
 
@@ -46,7 +46,7 @@ Chromium ran three loads per page and cache condition on a 390 × 844 viewport w
 | Page and cache | LCP in seconds | Menu interaction in ms | CLS | Total transferred bytes | Transferred JS bytes |
 |---|---:|---:|---:|---:|---:|
 | Home, cold | 1.324 → 1.536 | 120 → 104 | 0.0093 → 0.0737 | 404,450 → 439,189 | 166,266 → 168,972 |
-| Weekly Planner, cold | 1.176 → 1.272 | 120 → 104 | 0.0007 → 0.0000 | 337,265 → 356,076 | 165,371 → 168,360 |
+| Weekly Planner, cold | 1.176 → 1.272 | 120 → 104 | 0.000662 → 0.000016 | 337,265 → 356,076 | 165,371 → 168,360 |
 | Home, warm | 0.272 → 0.268 | 160 → 128 | 0.0000 → 0.0000 | 6,535 → 6,557 | 0 → 0 |
 | Weekly Planner, warm | 0.248 → 0.244 | 120 → 104 | 0.0000 → 0.0000 | 3,893 → 4,050 | 0 → 0 |
 

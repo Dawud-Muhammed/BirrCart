@@ -17,7 +17,7 @@ Three independent loads per page and condition used a 390 × 844 Chromium viewpo
 | Cache | Page | Median LCP | Maximum CLS | Median slowest menu interaction | Median transfer | Median JS transfer |
 |---|---|---:|---:|---:|---:|---:|
 | Cold | Home | 1.324 s → 1.536 s | 0.0093 → 0.0737 | 120 ms → 104 ms | 404,450 B → 439,189 B | 166,266 B → 168,972 B |
-| Cold | Weekly Planner | 1.176 s → 1.272 s | 0.0007 → 0.0000 | 120 ms → 104 ms | 337,265 B → 356,076 B | 165,371 B → 168,360 B |
+| Cold | Weekly Planner | 1.176 s → 1.272 s | 0.000662 → 0.000016 | 120 ms → 104 ms | 337,265 B → 356,076 B | 165,371 B → 168,360 B |
 | Warm | Home | 0.272 s → 0.268 s | 0.0000 → 0.0000 | 160 ms → 128 ms | 6,535 B → 6,557 B | 0 B → 0 B |
 | Warm | Weekly Planner | 0.248 s → 0.244 s | 0.0000 → 0.0000 | 120 ms → 104 ms | 3,893 B → 4,050 B | 0 B → 0 B |
 
