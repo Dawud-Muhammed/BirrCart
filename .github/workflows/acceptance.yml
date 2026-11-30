@@ -1,0 +1,69 @@
+name: BirrCart acceptance
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  application:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    services:
+      mailpit:
+        image: axllent/mailpit:v1.34.0
+        ports: ['11026:1025', '18026:8025']
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: birrcart
+          POSTGRES_PASSWORD: local-ci-only
+          POSTGRES_DB: birrcart
+        ports: ['5432:5432']
+        options: --health-cmd pg_isready --health-interval 4s --health-timeout 3s --health-retries 15
+    env:
+      DB_CONNECTION: pgsql
+      DB_HOST: 127.0.0.1
+      DB_USERNAME: birrcart
+      DB_PASSWORD: local-ci-only
+      PGPASSWORD: local-ci-only
+      APP_ENV: testing
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.5'
+          extensions: pdo_pgsql, pgsql, intl, zip, bcmath, mbstring, pcntl, curl
+          coverage: none
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '26'
+          cache: npm
+      - name: Install reproducibly
+        run: |
+          cp .env.example .env
+          composer install --no-interaction --prefer-dist --no-progress
+          php artisan key:generate
+          npm ci
+          createdb -h 127.0.0.1 -U birrcart birrcart_test
+          createdb -h 127.0.0.1 -U birrcart birrcart_browser
+      - name: Static checks and client and SSR builds
+        run: |
+          php artisan migrate --force
+          npm run build:ssr
+          npm run types:check
+          npm run lint
+          vendor/bin/pint --test
+          vendor/bin/phpstan analyse --no-progress --memory-limit=1G
+          composer audit
+          npm audit --audit-level=high
+      - name: PostgreSQL, contention and restore
+        run: |
+          vendor/bin/pest
+          DB_DATABASE=birrcart_test php tests/Concurrency/RewardRedemption.php
+          DB_DATABASE=birrcart_test php tests/Recovery/RestoreDrill.php
+          DB_DATABASE=birrcart_test php tests/Operations/QueueProof.php
+      - name: Browser journeys
+        run: |
+          npx playwright install --with-deps chromium
+          node bootstrap/ssr/app.js > "$RUNNER_TEMP/birrcart-ssr.log" 2>&1 &
+          bash tests/Browser/run.sh

@@ -43,4 +43,23 @@ Font distributions and project source terms can be checked in the [DM Sans repos
 
 `tests/Feature/StorefrontTest.php` exercises scheduled content, price eligibility, Amharic search, category and type filtering, hidden products, canonical URLs, bundle details, private file metadata, language persistence, sitemap controls and per-page query ceilings. The homepage ceiling is ten statements, the catalog ceiling eight and digital detail six in the isolated PostgreSQL test environment. A clean local or staging seed creates synthetic data only. The seed rejects production.
 
+### Storefront accessibility
+
+On 30 November 2026, Chromium checks covered the seeded homepage and Weekly Planner at 320×700, 390×844, 768×1024, 1024×768 and 1440×900 CSS pixels. Each page was checked in light and dark mode with reduced motion enabled. Axe reported zero violations for the tested WCAG A/AA rules, including text contrast and visible labels matching accessible names. Each page fit the viewport without horizontal scrolling. In both themes, the first Tab exposed the skip link with a 3 px solid focus ring and Enter moved focus to the main landmark. Playwright also exercises the mobile menu using Enter and Escape and verifies that closing it returns focus to its trigger.
+
+A separate desktop Chromium check used browser zoom at 100%, 200% and 400% for both pages in English and Amharic. The effective viewport shrank from 1450 to 725 and 362 CSS pixels. The page content and primary action stayed inside each viewport. The language control updates the document language so the browser can select the appropriate pronunciation after switching languages.
+
+Orca running against Chromium’s Linux accessibility tree announced “Skip to content” as a link, both product headings at level one, “Shop the pack” as a link and “Add to cart” as a button. The check inspected English Speech Dispatcher output. Native mobile screen readers and Amharic pronunciation still need device testing.
+
+### Mobile transfer and rendering
+
+The page-weight tests in `tests/Browser/budgets.spec.ts` use a fresh 390×844 Chromium context with the cache disabled. They count navigation and resource timing entries for the initial viewport, including HTML, scripts, images and fonts. Independent runs measured three cold loads per route with 120 ms added latency, 1.6 Mbit/s downstream and 0.8 Mbit/s upstream. The PHP development server served production assets without transfer compression. The read-only deployment container used Caddy compression and server rendering.
+
+| Route | Transfer ceiling | Request ceiling | PHP transfer | Container transfer | Requests | Container median LCP | Container maximum CLS |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Home | 960 KiB | 30 | 855 KiB | 408 KiB | 26 | 1.67 s | 0.010 |
+| Weekly Planner | 860 KiB | 24 | 775 KiB | 342 KiB | 20 | 1.12 s | 0.001 |
+
+Container LCP ranged from 1.54 to 2.04 s on the homepage and 1.09 to 1.23 s on Weekly Planner. The field targets at the 75th percentile are LCP ≤ 2.5 s, INP ≤ 200 ms and CLS ≤ 0.1. Production traffic is required to assess field percentiles, including INP.
+
 The seeder provides one notebook, six digital worksheets, eight bookable service packages and one physical-plus-digital pack. A smoke journey adds the pack, chooses Bole delivery and confirms a 625 ETB demo order (540 ETB for the pack and 85 ETB delivery). One verified payment unlocks the planner immediately while delivery remains pending. Real delivery coverage, merchant verification and business policies require separate production approval.

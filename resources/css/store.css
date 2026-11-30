@@ -1081,8 +1081,7 @@
     }
 }
 @media (max-width: 380px) {
-    .bc-account-icon,
-    .bc-bag-word {
+    .bc-account-icon {
         display: none;
     }
     .bc-wrap {
@@ -1129,7 +1128,12 @@
 }
 @media (max-width: 460px) {
     .bc-bag-word {
-        display: none;
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
     }
     .bc-header {
         gap: 0.35rem;

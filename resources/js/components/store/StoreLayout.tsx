@@ -11,7 +11,7 @@ import {
     UserRound,
     X,
 } from 'lucide-react';
-import type { ReactNode } from 'react';
+import { useEffect, type ReactNode } from 'react';
 import { useAppearance } from '@/hooks/use-appearance';
 
 interface StoreUser {
@@ -87,6 +87,9 @@ export function StoreLayout({
         useStore();
     const { url } = usePage();
     const { resolvedAppearance, updateAppearance } = useAppearance();
+    useEffect(() => {
+        document.documentElement.lang = lang;
+    }, [lang]);
     const isDark = resolvedAppearance === 'dark';
     const nav = [
         ['/', t('Home', 'መነሻ')],
@@ -230,17 +233,11 @@ export function StoreLayout({
                         >
                             <UserRound />
                         </Link>
-                        <Link
-                            className="bc-bag"
-                            href="/cart"
-                            aria-label={
-                                t('Cart', 'ጋሪ') + ' (' + cartCount + ')'
-                            }
-                        >
-                            <ShoppingBag size={18} />
+                        <Link className="bc-bag" href="/cart">
+                            <ShoppingBag size={18} aria-hidden="true" />
                             <span className="bc-bag-word">
                                 {t('Cart', 'ጋሪ')}
-                            </span>
+                            </span>{' '}
                             <b>{cartCount}</b>
                         </Link>
                         <Dialog.Root>
