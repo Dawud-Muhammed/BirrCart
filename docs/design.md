@@ -51,6 +51,8 @@ A separate desktop Chromium check used browser zoom at 100%, 200% and 400% for b
 
 Orca running against Chromium’s Linux accessibility tree announced “Skip to content” as a link, both product headings at level one, “Shop the pack” as a link and “Add to cart” as a button. The check inspected English Speech Dispatcher output. Native mobile screen readers and Amharic pronunciation still need device testing.
 
+A separate local Firefox 159 run opened the catalog and Weekly Planner, added and removed the planner, checked the 390-pixel product and cart layout and 320-pixel cart reflow, and exercised mobile menu, Escape and focus return. The repeatable visual regression gate runs in Chromium.
+
 ### Mobile transfer and rendering
 
 The page-weight tests in `tests/Browser/budgets.spec.ts` use a fresh 390×844 Chromium context with the cache disabled. They count navigation and resource timing entries for the initial viewport, including HTML, scripts, images and fonts. Independent runs measured three cold loads per route with 120 ms added latency, 1.6 Mbit/s downstream and 0.8 Mbit/s upstream. The PHP development server served production assets without transfer compression. The read-only deployment container used Caddy compression and server rendering.

@@ -24,6 +24,8 @@ All five local Chromium acceptance cases passed in a clean comparison, including
 
 Larastan level 7, Pint, TypeScript, frontend lint and both Vite builds passed. Composer and npm reported zero known advisories for the installed dependency sets. The GitHub Actions workflow repeats the application checks using a separate PostgreSQL database, test mailbox and Chromium. It also runs the independent contention, restore and scheduler drills. Browser setup and visual comparisons are in `tests/Browser`.
 
+The release commit `7ac43ca` passed every GitHub Actions step on Ubuntu 24.04 and PostgreSQL 16. The runner reproduced the five browser cases, including all screenshot comparisons. It received a callback at 09:28:29 Addis Ababa time and verified the independent order with no callback automatically at 09:30:00. The workflow used synthetic merchant responses. [Release acceptance run](https://github.com/Dawud-Muhammed/BirrCart/actions/runs/46366442205)
+
 ## Values and approvals
 
 | Who supplies it | Value needed | What it enables |
