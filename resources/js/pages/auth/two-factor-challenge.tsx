@@ -65,12 +65,14 @@ export default function TwoFactorChallenge() {
                                     <Input
                                         aria-label={msg("Recovery code")}
                                         name="recovery_code"
+                                        aria-invalid={!!errors.recovery_code}
+                                        aria-describedby={errors.recovery_code ? "two-factor-challenge-recovery_code-error" : undefined}
                                         type="text"
                                         placeholder={msg("Enter recovery code")}
                                         autoFocus={showRecoveryInput}
                                         required
                                     />
-                                    <InputError message={errors.recovery_code} />
+                                    <InputError id="two-factor-challenge-recovery_code-error" message={errors.recovery_code} />
                                 </>
                             ) : (
                                 <div className="flex flex-col items-center justify-center space-y-3 text-center">
@@ -78,6 +80,8 @@ export default function TwoFactorChallenge() {
                                         <InputOTP
                                             aria-label={msg("Authentication code")}
                                             name="code"
+                                            aria-invalid={!!errors.code}
+                                            aria-describedby={errors.code ? "two-factor-challenge-code-error" : undefined}
                                             maxLength={OTP_MAX_LENGTH}
                                             value={code}
                                             onChange={(value) => setCode(value)}
@@ -95,7 +99,7 @@ export default function TwoFactorChallenge() {
                                             </InputOTPGroup>
                                         </InputOTP>
                                     </div>
-                                    <InputError message={errors.code} />
+                                    <InputError id="two-factor-challenge-code-error" message={errors.code} />
                                 </div>
                             )}
 
@@ -107,7 +111,7 @@ export default function TwoFactorChallenge() {
                                 <span>{msg("or you can")}</span>
                                 <button
                                     type="button"
-                                    className="cursor-pointer text-foreground underline decoration-neutral-300 underline-offset-4 transition-colors duration-300 ease-out hover:decoration-current! dark:decoration-neutral-500"
+                                    className="cursor-pointer text-foreground underline decoration-muted-foreground underline-offset-4 transition-colors hover:decoration-current"
                                     onClick={() => toggleRecoveryMode(clearErrors)}
                                 >
                                     {msg(authConfigContent.toggleText)}

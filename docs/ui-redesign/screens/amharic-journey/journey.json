@@ -1,0 +1,10 @@
+{
+  "language": "am",
+  "width": 390,
+  "feeETB": 85,
+  "totalETB": 625,
+  "realMerchant": false,
+  "ownerMfa": true,
+  "receipt": "delivered",
+  "entitlementVisible": true
+}

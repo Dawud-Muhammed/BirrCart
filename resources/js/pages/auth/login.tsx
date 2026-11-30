@@ -40,13 +40,15 @@ export default function Login({ status, canResetPassword }: Props) {
                                     id="email"
                                     type="email"
                                     name="email"
+                                    aria-invalid={!!errors.email}
+                                    aria-describedby={errors.email ? "login-email-error" : undefined}
                                     required
                                     autoFocus
                                     tabIndex={1}
                                     autoComplete="email"
                                     placeholder="email@example.com"
                                 />
-                                <InputError message={errors.email} />
+                                <InputError id="login-email-error" message={errors.email} />
                             </div>
 
                             <div className="grid gap-2">
@@ -63,12 +65,14 @@ export default function Login({ status, canResetPassword }: Props) {
                                 <PasswordInput
                                     id="password"
                                     name="password"
+                                    aria-invalid={!!errors.password}
+                                    aria-describedby={errors.password ? "login-password-error" : undefined}
                                     required
                                     tabIndex={2}
                                     autoComplete="current-password"
                                     placeholder={msg("Password")}
                                 />
-                                <InputError message={errors.password} />
+                                <InputError id="login-password-error" message={errors.password} />
                             </div>
 
                             <div className="flex items-center space-x-3">
@@ -98,7 +102,7 @@ export default function Login({ status, canResetPassword }: Props) {
             </Form>
 
             {status && (
-                <div className="mb-4 text-center text-sm font-medium text-green-600">
+                <div role="status" className="mb-4 text-center text-sm font-medium bc-success-message">
                     {status}
                 </div>
             )}

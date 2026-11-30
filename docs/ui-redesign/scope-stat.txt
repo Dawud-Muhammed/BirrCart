@@ -1,0 +1,494 @@
+ docs/ui-redesign/accessibility-performance.md                                  |    26 +
+ docs/ui-redesign/asset-licenses.md                                             |    13 +
+ docs/ui-redesign/audit.md                                                      |    18 +
+ docs/ui-redesign/backend-requests.md                                           |    11 +
+ docs/ui-redesign/baseline.md                                                   |    18 +
+ docs/ui-redesign/consistency-audit.md                                          |    26 +
+ docs/ui-redesign/contrast.md                                                   |   115 +
+ docs/ui-redesign/discovery-checks.md                                           |    21 +
+ docs/ui-redesign/edge-state-audit.md                                           |    20 +
+ docs/ui-redesign/galleries.md                                                  |    74 +
+ docs/ui-redesign/page-inventory.md                                             |    42 +
+ docs/ui-redesign/report.md                                                     |    65 +
+ docs/ui-redesign/route-audit.md                                                |    40 +
+ docs/ui-redesign/scope-stat.txt                                                |   494 +++
+ docs/ui-redesign/screens/after/build.json                                      |    19 +
+ docs/ui-redesign/screens/after/full-gallery/about.webp                         |   Bin 0 -> 124206 bytes
+ docs/ui-redesign/screens/after/full-gallery/account.webp                       |   Bin 0 -> 111712 bytes
+ docs/ui-redesign/screens/after/full-gallery/affiliate-dashboard.webp           |   Bin 0 -> 133388 bytes
+ docs/ui-redesign/screens/after/full-gallery/affiliate-public.webp              |   Bin 0 -> 128848 bytes
+ docs/ui-redesign/screens/after/full-gallery/appearance.webp                    |   Bin 0 -> 116094 bytes
+ docs/ui-redesign/screens/after/full-gallery/bundle.webp                        |   Bin 0 -> 170252 bytes
+ docs/ui-redesign/screens/after/full-gallery/bundles.webp                       |   Bin 0 -> 127034 bytes
+ docs/ui-redesign/screens/after/full-gallery/cart-empty.webp                    |   Bin 0 -> 105966 bytes
+ docs/ui-redesign/screens/after/full-gallery/cart.webp                          |   Bin 0 -> 114068 bytes
+ docs/ui-redesign/screens/after/full-gallery/category.webp                      |   Bin 0 -> 125134 bytes
+ docs/ui-redesign/screens/after/full-gallery/challenge-recovery.webp            |   Bin 0 -> 114426 bytes
+ docs/ui-redesign/screens/after/full-gallery/challenge.webp                     |   Bin 0 -> 110908 bytes
+ docs/ui-redesign/screens/after/full-gallery/checkout-empty.webp                |   Bin 0 -> 99628 bytes
+ docs/ui-redesign/screens/after/full-gallery/checkout-outside.webp              |   Bin 0 -> 127090 bytes
+ docs/ui-redesign/screens/after/full-gallery/checkout.webp                      |   Bin 0 -> 122186 bytes
+ docs/ui-redesign/screens/after/full-gallery/confirm-password.webp              |   Bin 0 -> 113820 bytes
+ docs/ui-redesign/screens/after/full-gallery/contact.webp                       |   Bin 0 -> 118712 bytes
+ docs/ui-redesign/screens/after/full-gallery/delivery.webp                      |   Bin 0 -> 103010 bytes
+ docs/ui-redesign/screens/after/full-gallery/digital-detail.webp                |   Bin 0 -> 160010 bytes
+ docs/ui-redesign/screens/after/full-gallery/digital.webp                       |   Bin 0 -> 200742 bytes
+ docs/ui-redesign/screens/after/full-gallery/error-403.webp                     |   Bin 0 -> 50498 bytes
+ docs/ui-redesign/screens/after/full-gallery/error-404.webp                     |   Bin 0 -> 54124 bytes
+ docs/ui-redesign/screens/after/full-gallery/error-419.webp                     |   Bin 0 -> 66104 bytes
+ docs/ui-redesign/screens/after/full-gallery/error-429.webp                     |   Bin 0 -> 58400 bytes
+ docs/ui-redesign/screens/after/full-gallery/error-500.webp                     |   Bin 0 -> 69886 bytes
+ docs/ui-redesign/screens/after/full-gallery/error-503.webp                     |   Bin 0 -> 71156 bytes
+ docs/ui-redesign/screens/after/full-gallery/forgot.webp                        |   Bin 0 -> 114718 bytes
+ docs/ui-redesign/screens/after/full-gallery/guest-order.webp                   |   Bin 0 -> 142906 bytes
+ docs/ui-redesign/screens/after/full-gallery/home.webp                          |   Bin 0 -> 208682 bytes
+ docs/ui-redesign/screens/after/full-gallery/login.webp                         |   Bin 0 -> 110786 bytes
+ docs/ui-redesign/screens/after/full-gallery/operations.webp                    |   Bin 0 -> 120916 bytes
+ docs/ui-redesign/screens/after/full-gallery/order-manual.webp                  |   Bin 0 -> 130718 bytes
+ docs/ui-redesign/screens/after/full-gallery/order-pending.webp                 |   Bin 0 -> 132202 bytes
+ docs/ui-redesign/screens/after/full-gallery/order-verified.webp                |   Bin 0 -> 130982 bytes
+ docs/ui-redesign/screens/after/full-gallery/owner-affiliates.webp              |   Bin 0 -> 113656 bytes
+ docs/ui-redesign/screens/after/full-gallery/owner-bundles.webp                 |   Bin 0 -> 115648 bytes
+ docs/ui-redesign/screens/after/full-gallery/owner-commissions.webp             |   Bin 0 -> 125988 bytes
+ docs/ui-redesign/screens/after/full-gallery/owner-files.webp                   |   Bin 0 -> 117384 bytes
+ docs/ui-redesign/screens/after/full-gallery/owner-history.webp                 |   Bin 0 -> 110880 bytes
+ docs/ui-redesign/screens/after/full-gallery/owner-homepage.webp                |   Bin 0 -> 104852 bytes
+ docs/ui-redesign/screens/after/full-gallery/owner-jobs.webp                    |   Bin 0 -> 117594 bytes
+ docs/ui-redesign/screens/after/full-gallery/owner-order.webp                   |   Bin 0 -> 133462 bytes
+ docs/ui-redesign/screens/after/full-gallery/owner-orders.webp                  |   Bin 0 -> 120218 bytes
+ docs/ui-redesign/screens/after/full-gallery/owner-prizes.webp                  |   Bin 0 -> 112986 bytes
+ docs/ui-redesign/screens/after/full-gallery/owner-products.webp                |   Bin 0 -> 100966 bytes
+ docs/ui-redesign/screens/after/full-gallery/owner-promotions.webp              |   Bin 0 -> 116250 bytes
+ docs/ui-redesign/screens/after/full-gallery/owner-redemptions.webp             |   Bin 0 -> 124860 bytes
+ docs/ui-redesign/screens/after/full-gallery/owner-reports.webp                 |   Bin 0 -> 124522 bytes
+ docs/ui-redesign/screens/after/full-gallery/owner-review.webp                  |   Bin 0 -> 131726 bytes
+ docs/ui-redesign/screens/after/full-gallery/owner-settings.webp                |   Bin 0 -> 151234 bytes
+ docs/ui-redesign/screens/after/full-gallery/owner-staff.webp                   |   Bin 0 -> 120076 bytes
+ docs/ui-redesign/screens/after/full-gallery/owner-zones.webp                   |   Bin 0 -> 112780 bytes
+ docs/ui-redesign/screens/after/full-gallery/owner.webp                         |   Bin 0 -> 129306 bytes
+ docs/ui-redesign/screens/after/full-gallery/physical.webp                      |   Bin 0 -> 158640 bytes
+ docs/ui-redesign/screens/after/full-gallery/privacy.webp                       |   Bin 0 -> 163116 bytes
+ docs/ui-redesign/screens/after/full-gallery/profile.webp                       |   Bin 0 -> 120498 bytes
+ docs/ui-redesign/screens/after/full-gallery/register.webp                      |   Bin 0 -> 108192 bytes
+ docs/ui-redesign/screens/after/full-gallery/reset.webp                         |   Bin 0 -> 104326 bytes
+ docs/ui-redesign/screens/after/full-gallery/search-empty.webp                  |   Bin 0 -> 123324 bytes
+ docs/ui-redesign/screens/after/full-gallery/search.webp                        |   Bin 0 -> 150064 bytes
+ docs/ui-redesign/screens/after/full-gallery/security.webp                      |   Bin 0 -> 128916 bytes
+ docs/ui-redesign/screens/after/full-gallery/service.webp                       |   Bin 0 -> 183284 bytes
+ docs/ui-redesign/screens/after/full-gallery/services.webp                      |   Bin 0 -> 304322 bytes
+ docs/ui-redesign/screens/after/full-gallery/shop.webp                          |   Bin 0 -> 268762 bytes
+ docs/ui-redesign/screens/after/full-gallery/spin-customer.webp                 |   Bin 0 -> 131714 bytes
+ docs/ui-redesign/screens/after/full-gallery/spin-public.webp                   |   Bin 0 -> 128242 bytes
+ docs/ui-redesign/screens/after/full-gallery/support.webp                       |   Bin 0 -> 132866 bytes
+ docs/ui-redesign/screens/after/full-gallery/verify-email.webp                  |   Bin 0 -> 109162 bytes
+ docs/ui-redesign/screens/after/gallery/about.webp                              |   Bin 0 -> 60396 bytes
+ docs/ui-redesign/screens/after/gallery/account.webp                            |   Bin 0 -> 57954 bytes
+ docs/ui-redesign/screens/after/gallery/affiliate-dashboard.webp                |   Bin 0 -> 65182 bytes
+ docs/ui-redesign/screens/after/gallery/affiliate-public.webp                   |   Bin 0 -> 64062 bytes
+ docs/ui-redesign/screens/after/gallery/appearance.webp                         |   Bin 0 -> 59842 bytes
+ docs/ui-redesign/screens/after/gallery/bundle.webp                             |   Bin 0 -> 96700 bytes
+ docs/ui-redesign/screens/after/gallery/bundles.webp                            |   Bin 0 -> 64932 bytes
+ docs/ui-redesign/screens/after/gallery/cart-empty.webp                         |   Bin 0 -> 52288 bytes
+ docs/ui-redesign/screens/after/gallery/cart.webp                               |   Bin 0 -> 63592 bytes
+ docs/ui-redesign/screens/after/gallery/category.webp                           |   Bin 0 -> 64268 bytes
+ docs/ui-redesign/screens/after/gallery/challenge-recovery.webp                 |   Bin 0 -> 55250 bytes
+ docs/ui-redesign/screens/after/gallery/challenge.webp                          |   Bin 0 -> 54254 bytes
+ docs/ui-redesign/screens/after/gallery/checkout-empty.webp                     |   Bin 0 -> 49414 bytes
+ docs/ui-redesign/screens/after/gallery/checkout-outside.webp                   |   Bin 0 -> 62090 bytes
+ docs/ui-redesign/screens/after/gallery/checkout.webp                           |   Bin 0 -> 58498 bytes
+ docs/ui-redesign/screens/after/gallery/confirm-password.webp                   |   Bin 0 -> 57398 bytes
+ docs/ui-redesign/screens/after/gallery/contact.webp                            |   Bin 0 -> 58406 bytes
+ docs/ui-redesign/screens/after/gallery/delivery.webp                           |   Bin 0 -> 52042 bytes
+ docs/ui-redesign/screens/after/gallery/digital-detail.webp                     |   Bin 0 -> 86280 bytes
+ docs/ui-redesign/screens/after/gallery/digital.webp                            |   Bin 0 -> 97470 bytes
+ docs/ui-redesign/screens/after/gallery/error-403.webp                          |   Bin 0 -> 24984 bytes
+ docs/ui-redesign/screens/after/gallery/error-404.webp                          |   Bin 0 -> 26260 bytes
+ docs/ui-redesign/screens/after/gallery/error-419.webp                          |   Bin 0 -> 31130 bytes
+ docs/ui-redesign/screens/after/gallery/error-429.webp                          |   Bin 0 -> 29068 bytes
+ docs/ui-redesign/screens/after/gallery/error-500.webp                          |   Bin 0 -> 33440 bytes
+ docs/ui-redesign/screens/after/gallery/error-503.webp                          |   Bin 0 -> 34176 bytes
+ docs/ui-redesign/screens/after/gallery/forgot.webp                             |   Bin 0 -> 56538 bytes
+ docs/ui-redesign/screens/after/gallery/guest-order.webp                        |   Bin 0 -> 76810 bytes
+ docs/ui-redesign/screens/after/gallery/home.webp                               |   Bin 0 -> 121470 bytes
+ docs/ui-redesign/screens/after/gallery/login.webp                              |   Bin 0 -> 52952 bytes
+ docs/ui-redesign/screens/after/gallery/operations.webp                         |   Bin 0 -> 65260 bytes
+ docs/ui-redesign/screens/after/gallery/order-manual.webp                       |   Bin 0 -> 67818 bytes
+ docs/ui-redesign/screens/after/gallery/order-pending.webp                      |   Bin 0 -> 73214 bytes
+ docs/ui-redesign/screens/after/gallery/order-verified.webp                     |   Bin 0 -> 67204 bytes
+ docs/ui-redesign/screens/after/gallery/owner-affiliates.webp                   |   Bin 0 -> 57936 bytes
+ docs/ui-redesign/screens/after/gallery/owner-bundles.webp                      |   Bin 0 -> 62520 bytes
+ docs/ui-redesign/screens/after/gallery/owner-commissions.webp                  |   Bin 0 -> 63098 bytes
+ docs/ui-redesign/screens/after/gallery/owner-files.webp                        |   Bin 0 -> 65704 bytes
+ docs/ui-redesign/screens/after/gallery/owner-history.webp                      |   Bin 0 -> 55134 bytes
+ docs/ui-redesign/screens/after/gallery/owner-homepage.webp                     |   Bin 0 -> 58552 bytes
+ docs/ui-redesign/screens/after/gallery/owner-jobs.webp                         |   Bin 0 -> 58664 bytes
+ docs/ui-redesign/screens/after/gallery/owner-order.webp                        |   Bin 0 -> 73768 bytes
+ docs/ui-redesign/screens/after/gallery/owner-orders.webp                       |   Bin 0 -> 60318 bytes
+ docs/ui-redesign/screens/after/gallery/owner-prizes.webp                       |   Bin 0 -> 60328 bytes
+ docs/ui-redesign/screens/after/gallery/owner-products.webp                     |   Bin 0 -> 68362 bytes
+ docs/ui-redesign/screens/after/gallery/owner-promotions.webp                   |   Bin 0 -> 63264 bytes
+ docs/ui-redesign/screens/after/gallery/owner-redemptions.webp                  |   Bin 0 -> 63352 bytes
+ docs/ui-redesign/screens/after/gallery/owner-reports.webp                      |   Bin 0 -> 69978 bytes
+ docs/ui-redesign/screens/after/gallery/owner-review.webp                       |   Bin 0 -> 74262 bytes
+ docs/ui-redesign/screens/after/gallery/owner-settings.webp                     |   Bin 0 -> 78918 bytes
+ docs/ui-redesign/screens/after/gallery/owner-staff.webp                        |   Bin 0 -> 61260 bytes
+ docs/ui-redesign/screens/after/gallery/owner-zones.webp                        |   Bin 0 -> 59234 bytes
+ docs/ui-redesign/screens/after/gallery/owner.webp                              |   Bin 0 -> 71346 bytes
+ docs/ui-redesign/screens/after/gallery/physical.webp                           |   Bin 0 -> 86684 bytes
+ docs/ui-redesign/screens/after/gallery/privacy.webp                            |   Bin 0 -> 83406 bytes
+ docs/ui-redesign/screens/after/gallery/profile.webp                            |   Bin 0 -> 56922 bytes
+ docs/ui-redesign/screens/after/gallery/register.webp                           |   Bin 0 -> 51338 bytes
+ docs/ui-redesign/screens/after/gallery/reset.webp                              |   Bin 0 -> 52310 bytes
+ docs/ui-redesign/screens/after/gallery/search-empty.webp                       |   Bin 0 -> 64496 bytes
+ docs/ui-redesign/screens/after/gallery/search.webp                             |   Bin 0 -> 79248 bytes
+ docs/ui-redesign/screens/after/gallery/security.webp                           |   Bin 0 -> 63566 bytes
+ docs/ui-redesign/screens/after/gallery/service.webp                            |   Bin 0 -> 107484 bytes
+ docs/ui-redesign/screens/after/gallery/services.webp                           |   Bin 0 -> 147114 bytes
+ docs/ui-redesign/screens/after/gallery/shop.webp                               |   Bin 0 -> 97370 bytes
+ docs/ui-redesign/screens/after/gallery/spin-customer.webp                      |   Bin 0 -> 67436 bytes
+ docs/ui-redesign/screens/after/gallery/spin-public.webp                        |   Bin 0 -> 65798 bytes
+ docs/ui-redesign/screens/after/gallery/support.webp                            |   Bin 0 -> 65764 bytes
+ docs/ui-redesign/screens/after/gallery/verify-email.webp                       |   Bin 0 -> 51988 bytes
+ docs/ui-redesign/screens/after/key-pages/digital-detail-am-dark-1440.webp      |   Bin 0 -> 49774 bytes
+ docs/ui-redesign/screens/after/key-pages/digital-detail-am-dark-390.webp       |   Bin 0 -> 24438 bytes
+ docs/ui-redesign/screens/after/key-pages/digital-detail-am-light-1440.webp     |   Bin 0 -> 49780 bytes
+ docs/ui-redesign/screens/after/key-pages/digital-detail-am-light-390.webp      |   Bin 0 -> 24644 bytes
+ docs/ui-redesign/screens/after/key-pages/digital-detail-en-dark-1440.webp      |   Bin 0 -> 51106 bytes
+ docs/ui-redesign/screens/after/key-pages/digital-detail-en-dark-390.webp       |   Bin 0 -> 24190 bytes
+ docs/ui-redesign/screens/after/key-pages/digital-detail-en-light-1440.webp     |   Bin 0 -> 51502 bytes
+ docs/ui-redesign/screens/after/key-pages/digital-detail-en-light-390.webp      |   Bin 0 -> 24344 bytes
+ docs/ui-redesign/screens/after/key-pages/home-am-dark-1440.webp                |   Bin 0 -> 57582 bytes
+ docs/ui-redesign/screens/after/key-pages/home-am-dark-390.webp                 |   Bin 0 -> 26644 bytes
+ docs/ui-redesign/screens/after/key-pages/home-am-light-1440.webp               |   Bin 0 -> 58112 bytes
+ docs/ui-redesign/screens/after/key-pages/home-am-light-390.webp                |   Bin 0 -> 26760 bytes
+ docs/ui-redesign/screens/after/key-pages/home-en-dark-1440.webp                |   Bin 0 -> 62774 bytes
+ docs/ui-redesign/screens/after/key-pages/home-en-dark-390.webp                 |   Bin 0 -> 28742 bytes
+ docs/ui-redesign/screens/after/key-pages/home-en-light-1440.webp               |   Bin 0 -> 63292 bytes
+ docs/ui-redesign/screens/after/key-pages/home-en-light-390.webp                |   Bin 0 -> 29088 bytes
+ docs/ui-redesign/screens/after/key-pages/owner-order-am-dark-1440.webp         |   Bin 0 -> 30712 bytes
+ docs/ui-redesign/screens/after/key-pages/owner-order-am-dark-390.webp          |   Bin 0 -> 14638 bytes
+ docs/ui-redesign/screens/after/key-pages/owner-order-am-light-1440.webp        |   Bin 0 -> 31758 bytes
+ docs/ui-redesign/screens/after/key-pages/owner-order-am-light-390.webp         |   Bin 0 -> 15232 bytes
+ docs/ui-redesign/screens/after/key-pages/owner-order-en-dark-1440.webp         |   Bin 0 -> 37508 bytes
+ docs/ui-redesign/screens/after/key-pages/owner-order-en-dark-390.webp          |   Bin 0 -> 16196 bytes
+ docs/ui-redesign/screens/after/key-pages/owner-order-en-light-1440.webp        |   Bin 0 -> 38298 bytes
+ docs/ui-redesign/screens/after/key-pages/owner-order-en-light-390.webp         |   Bin 0 -> 16700 bytes
+ docs/ui-redesign/screens/after/matrix.json                                     | 12036 +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ docs/ui-redesign/screens/after/mobile-metrics.json                             |    54 +
+ docs/ui-redesign/screens/after/mobile-warm-metrics.json                        |    54 +
+ docs/ui-redesign/screens/after/orca-spoken.md                                  |    18 +
+ docs/ui-redesign/screens/after/zoom.json                                       |   302 ++
+ docs/ui-redesign/screens/amharic-journey/buyer-delivered.webp                  |   Bin 0 -> 13060 bytes
+ docs/ui-redesign/screens/amharic-journey/buyer-paid.webp                       |   Bin 0 -> 13358 bytes
+ docs/ui-redesign/screens/amharic-journey/journey.json                          |    10 +
+ docs/ui-redesign/screens/amharic-journey/owner-assigned.webp                   |   Bin 0 -> 15826 bytes
+ docs/ui-redesign/screens/before/digital-1440-dark.webp                         |   Bin 0 -> 43494 bytes
+ docs/ui-redesign/screens/before/digital-1440-light.webp                        |   Bin 0 -> 42938 bytes
+ docs/ui-redesign/screens/before/digital-390-dark.webp                          |   Bin 0 -> 23264 bytes
+ docs/ui-redesign/screens/before/digital-390-light.webp                         |   Bin 0 -> 23262 bytes
+ docs/ui-redesign/screens/before/gallery/about.webp                             |   Bin 0 -> 54448 bytes
+ docs/ui-redesign/screens/before/gallery/account.webp                           |   Bin 0 -> 67372 bytes
+ docs/ui-redesign/screens/before/gallery/affiliate-dashboard.webp               |   Bin 0 -> 73248 bytes
+ docs/ui-redesign/screens/before/gallery/affiliate-public.webp                  |   Bin 0 -> 70076 bytes
+ docs/ui-redesign/screens/before/gallery/appearance.webp                        |   Bin 0 -> 23398 bytes
+ docs/ui-redesign/screens/before/gallery/bundle.webp                            |   Bin 0 -> 88622 bytes
+ docs/ui-redesign/screens/before/gallery/bundles.webp                           |   Bin 0 -> 66284 bytes
+ docs/ui-redesign/screens/before/gallery/cart-empty.webp                        |   Bin 0 -> 47092 bytes
+ docs/ui-redesign/screens/before/gallery/cart.webp                              |   Bin 0 -> 58738 bytes
+ docs/ui-redesign/screens/before/gallery/category.webp                          |   Bin 0 -> 64010 bytes
+ docs/ui-redesign/screens/before/gallery/challenge-recovery.webp                |   Bin 0 -> 22450 bytes
+ docs/ui-redesign/screens/before/gallery/challenge.webp                         |   Bin 0 -> 21142 bytes
+ docs/ui-redesign/screens/before/gallery/checkout-empty.webp                    |   Bin 0 -> 45180 bytes
+ docs/ui-redesign/screens/before/gallery/checkout-outside.webp                  |   Bin 0 -> 59112 bytes
+ docs/ui-redesign/screens/before/gallery/checkout.webp                          |   Bin 0 -> 55864 bytes
+ docs/ui-redesign/screens/before/gallery/confirm-password.webp                  |   Bin 0 -> 24570 bytes
+ docs/ui-redesign/screens/before/gallery/contact.webp                           |   Bin 0 -> 53908 bytes
+ docs/ui-redesign/screens/before/gallery/delivery.webp                          |   Bin 0 -> 52426 bytes
+ docs/ui-redesign/screens/before/gallery/digital-detail.webp                    |   Bin 0 -> 88288 bytes
+ docs/ui-redesign/screens/before/gallery/digital.webp                           |   Bin 0 -> 95060 bytes
+ docs/ui-redesign/screens/before/gallery/error-403.webp                         |   Bin 0 -> 24984 bytes
+ docs/ui-redesign/screens/before/gallery/error-404.webp                         |   Bin 0 -> 26260 bytes
+ docs/ui-redesign/screens/before/gallery/error-419.webp                         |   Bin 0 -> 31130 bytes
+ docs/ui-redesign/screens/before/gallery/error-429.webp                         |   Bin 0 -> 29068 bytes
+ docs/ui-redesign/screens/before/gallery/error-500.webp                         |   Bin 0 -> 33440 bytes
+ docs/ui-redesign/screens/before/gallery/error-503.webp                         |   Bin 0 -> 34176 bytes
+ docs/ui-redesign/screens/before/gallery/forgot.webp                            |   Bin 0 -> 23572 bytes
+ docs/ui-redesign/screens/before/gallery/guest-order.webp                       |   Bin 0 -> 77388 bytes
+ docs/ui-redesign/screens/before/gallery/home.webp                              |   Bin 0 -> 104958 bytes
+ docs/ui-redesign/screens/before/gallery/login.webp                             |   Bin 0 -> 30118 bytes
+ docs/ui-redesign/screens/before/gallery/operations.webp                        |   Bin 0 -> 53422 bytes
+ docs/ui-redesign/screens/before/gallery/order-manual.webp                      |   Bin 0 -> 71118 bytes
+ docs/ui-redesign/screens/before/gallery/order-pending.webp                     |   Bin 0 -> 74350 bytes
+ docs/ui-redesign/screens/before/gallery/order-verified.webp                    |   Bin 0 -> 72778 bytes
+ docs/ui-redesign/screens/before/gallery/owner-affiliates.webp                  |   Bin 0 -> 59042 bytes
+ docs/ui-redesign/screens/before/gallery/owner-bundles.webp                     |   Bin 0 -> 62314 bytes
+ docs/ui-redesign/screens/before/gallery/owner-commissions.webp                 |   Bin 0 -> 65320 bytes
+ docs/ui-redesign/screens/before/gallery/owner-files.webp                       |   Bin 0 -> 70506 bytes
+ docs/ui-redesign/screens/before/gallery/owner-history.webp                     |   Bin 0 -> 57306 bytes
+ docs/ui-redesign/screens/before/gallery/owner-homepage.webp                    |   Bin 0 -> 64442 bytes
+ docs/ui-redesign/screens/before/gallery/owner-jobs.webp                        |   Bin 0 -> 58896 bytes
+ docs/ui-redesign/screens/before/gallery/owner-order.webp                       |   Bin 0 -> 66290 bytes
+ docs/ui-redesign/screens/before/gallery/owner-orders.webp                      |   Bin 0 -> 59728 bytes
+ docs/ui-redesign/screens/before/gallery/owner-prizes.webp                      |   Bin 0 -> 61244 bytes
+ docs/ui-redesign/screens/before/gallery/owner-products.webp                    |   Bin 0 -> 74182 bytes
+ docs/ui-redesign/screens/before/gallery/owner-promotions.webp                  |   Bin 0 -> 60354 bytes
+ docs/ui-redesign/screens/before/gallery/owner-redemptions.webp                 |   Bin 0 -> 63082 bytes
+ docs/ui-redesign/screens/before/gallery/owner-reports.webp                     |   Bin 0 -> 75876 bytes
+ docs/ui-redesign/screens/before/gallery/owner-review.webp                      |   Bin 0 -> 63632 bytes
+ docs/ui-redesign/screens/before/gallery/owner-settings.webp                    |   Bin 0 -> 77092 bytes
+ docs/ui-redesign/screens/before/gallery/owner-staff.webp                       |   Bin 0 -> 60862 bytes
+ docs/ui-redesign/screens/before/gallery/owner-zones.webp                       |   Bin 0 -> 61066 bytes
+ docs/ui-redesign/screens/before/gallery/owner.webp                             |   Bin 0 -> 75216 bytes
+ docs/ui-redesign/screens/before/gallery/physical.webp                          |   Bin 0 -> 76672 bytes
+ docs/ui-redesign/screens/before/gallery/privacy.webp                           |   Bin 0 -> 80172 bytes
+ docs/ui-redesign/screens/before/gallery/profile.webp                           |   Bin 0 -> 36436 bytes
+ docs/ui-redesign/screens/before/gallery/register.webp                          |   Bin 0 -> 27404 bytes
+ docs/ui-redesign/screens/before/gallery/reset.webp                             |   Bin 0 -> 23252 bytes
+ docs/ui-redesign/screens/before/gallery/search-empty.webp                      |   Bin 0 -> 63564 bytes
+ docs/ui-redesign/screens/before/gallery/search.webp                            |   Bin 0 -> 87774 bytes
+ docs/ui-redesign/screens/before/gallery/security.webp                          |   Bin 0 -> 42768 bytes
+ docs/ui-redesign/screens/before/gallery/service.webp                           |   Bin 0 -> 101524 bytes
+ docs/ui-redesign/screens/before/gallery/services.webp                          |   Bin 0 -> 132802 bytes
+ docs/ui-redesign/screens/before/gallery/shop.webp                              |   Bin 0 -> 92268 bytes
+ docs/ui-redesign/screens/before/gallery/spin-customer.webp                     |   Bin 0 -> 74126 bytes
+ docs/ui-redesign/screens/before/gallery/spin-public.webp                       |   Bin 0 -> 71244 bytes
+ docs/ui-redesign/screens/before/gallery/support.webp                           |   Bin 0 -> 66274 bytes
+ docs/ui-redesign/screens/before/gallery/verify-email.webp                      |   Bin 0 -> 19762 bytes
+ docs/ui-redesign/screens/before/home-1440-dark.webp                            |   Bin 0 -> 58468 bytes
+ docs/ui-redesign/screens/before/home-1440-light.webp                           |   Bin 0 -> 58506 bytes
+ docs/ui-redesign/screens/before/home-390-dark.webp                             |   Bin 0 -> 26822 bytes
+ docs/ui-redesign/screens/before/home-390-light.webp                            |   Bin 0 -> 26974 bytes
+ docs/ui-redesign/screens/before/matrix.json                                    |  8162 +++++++++++++++++++++++++++++++++++++++++
+ docs/ui-redesign/screens/before/mobile-metrics.json                            |    54 +
+ docs/ui-redesign/screens/before/mobile-warm-metrics.json                       |    54 +
+ docs/ui-redesign/screens/before/owner-order-1440-dark.webp                     |   Bin 0 -> 27826 bytes
+ docs/ui-redesign/screens/before/owner-order-1440-light.webp                    |   Bin 0 -> 28172 bytes
+ docs/ui-redesign/screens/before/owner-order-390-dark.webp                      |   Bin 0 -> 17388 bytes
+ docs/ui-redesign/screens/before/owner-order-390-light.webp                     |   Bin 0 -> 17628 bytes
+ docs/ui-redesign/screens/before/zoom.json                                      |   272 ++
+ docs/ui-redesign/screens/edge-states/cart-cap.webp                             |   Bin 0 -> 90482 bytes
+ docs/ui-redesign/screens/edge-states/editor-invalid.webp                       |   Bin 0 -> 72076 bytes
+ docs/ui-redesign/screens/edge-states/expired-offer.webp                        |   Bin 0 -> 113126 bytes
+ docs/ui-redesign/screens/edge-states/matrix.json                               |   870 +++++
+ docs/ui-redesign/screens/edge-states/payment-options.webp                      |   Bin 0 -> 79270 bytes
+ docs/ui-redesign/screens/edge-states/payment-unconfigured.webp                 |   Bin 0 -> 77148 bytes
+ docs/ui-redesign/screens/edge-states/sold-out.webp                             |   Bin 0 -> 108678 bytes
+ docs/ui-redesign/screens/edge-states/spin-guest.webp                           |   Bin 0 -> 81020 bytes
+ docs/ui-redesign/screens/edge-states/spin-off.webp                             |   Bin 0 -> 79514 bytes
+ docs/ui-redesign/screens/motion/hero-no-preference-0.jpg                       |   Bin 0 -> 37104 bytes
+ docs/ui-redesign/screens/motion/hero-no-preference-280.jpg                     |   Bin 0 -> 39047 bytes
+ docs/ui-redesign/screens/motion/hero-reduce-0.jpg                              |   Bin 0 -> 40743 bytes
+ docs/ui-redesign/screens/motion/hero-reduce-280.jpg                            |   Bin 0 -> 39030 bytes
+ docs/ui-redesign/screens/motion/motion.json                                    |    46 +
+ docs/ui-redesign/screens/phases/phase2/after/gallery/digital-detail.webp       |   Bin 0 -> 98048 bytes
+ docs/ui-redesign/screens/phases/phase2/after/gallery/home.webp                 |   Bin 0 -> 114444 bytes
+ docs/ui-redesign/screens/phases/phase2/after/gallery/owner-order.webp          |   Bin 0 -> 73258 bytes
+ docs/ui-redesign/screens/phases/phase2/after/matrix.json                       |   362 ++
+ docs/ui-redesign/screens/phases/phase2/before/gallery/digital-detail.webp      |   Bin 0 -> 88288 bytes
+ docs/ui-redesign/screens/phases/phase2/before/gallery/home.webp                |   Bin 0 -> 104958 bytes
+ docs/ui-redesign/screens/phases/phase2/before/gallery/owner-order.webp         |   Bin 0 -> 66290 bytes
+ docs/ui-redesign/screens/phases/phase2/before/matrix.json                      |   362 ++
+ docs/ui-redesign/screens/phases/phase3/after/gallery/bundle.webp               |   Bin 0 -> 96762 bytes
+ docs/ui-redesign/screens/phases/phase3/after/gallery/digital.webp              |   Bin 0 -> 97698 bytes
+ docs/ui-redesign/screens/phases/phase3/after/gallery/service.webp              |   Bin 0 -> 106842 bytes
+ docs/ui-redesign/screens/phases/phase3/after/gallery/shop.webp                 |   Bin 0 -> 97518 bytes
+ docs/ui-redesign/screens/phases/phase3/after/matrix.json                       |   482 +++
+ docs/ui-redesign/screens/phases/phase3/before/gallery/bundle.webp              |   Bin 0 -> 97800 bytes
+ docs/ui-redesign/screens/phases/phase3/before/gallery/digital.webp             |   Bin 0 -> 99922 bytes
+ docs/ui-redesign/screens/phases/phase3/before/gallery/service.webp             |   Bin 0 -> 107030 bytes
+ docs/ui-redesign/screens/phases/phase3/before/gallery/shop.webp                |   Bin 0 -> 95360 bytes
+ docs/ui-redesign/screens/phases/phase3/before/matrix.json                      |   482 +++
+ docs/ui-redesign/screens/phases/phase4/after/gallery/cart.webp                 |   Bin 0 -> 63032 bytes
+ docs/ui-redesign/screens/phases/phase4/after/gallery/checkout-outside.webp     |   Bin 0 -> 59770 bytes
+ docs/ui-redesign/screens/phases/phase4/after/gallery/order-manual.webp         |   Bin 0 -> 66936 bytes
+ docs/ui-redesign/screens/phases/phase4/after/gallery/order-verified.webp       |   Bin 0 -> 66264 bytes
+ docs/ui-redesign/screens/phases/phase4/after/matrix.json                       |   578 +++
+ docs/ui-redesign/screens/phases/phase4/before/gallery/cart.webp                |   Bin 0 -> 62846 bytes
+ docs/ui-redesign/screens/phases/phase4/before/gallery/checkout-outside.webp    |   Bin 0 -> 60568 bytes
+ docs/ui-redesign/screens/phases/phase4/before/gallery/order-manual.webp        |   Bin 0 -> 64250 bytes
+ docs/ui-redesign/screens/phases/phase4/before/gallery/order-verified.webp      |   Bin 0 -> 64156 bytes
+ docs/ui-redesign/screens/phases/phase4/before/matrix.json                      |   482 +++
+ docs/ui-redesign/screens/phases/phase5/after/gallery/account.webp              |   Bin 0 -> 57552 bytes
+ docs/ui-redesign/screens/phases/phase5/after/gallery/affiliate-dashboard.webp  |   Bin 0 -> 71766 bytes
+ docs/ui-redesign/screens/phases/phase5/after/gallery/login.webp                |   Bin 0 -> 52448 bytes
+ docs/ui-redesign/screens/phases/phase5/after/gallery/privacy.webp              |   Bin 0 -> 83978 bytes
+ docs/ui-redesign/screens/phases/phase5/after/gallery/profile.webp              |   Bin 0 -> 56476 bytes
+ docs/ui-redesign/screens/phases/phase5/after/gallery/spin-customer.webp        |   Bin 0 -> 71754 bytes
+ docs/ui-redesign/screens/phases/phase5/after/matrix.json                       |   866 +++++
+ docs/ui-redesign/screens/phases/phase5/before/gallery/account.webp             |   Bin 0 -> 66736 bytes
+ docs/ui-redesign/screens/phases/phase5/before/gallery/affiliate-dashboard.webp |   Bin 0 -> 74712 bytes
+ docs/ui-redesign/screens/phases/phase5/before/gallery/login.webp               |   Bin 0 -> 36886 bytes
+ docs/ui-redesign/screens/phases/phase5/before/gallery/privacy.webp             |   Bin 0 -> 85508 bytes
+ docs/ui-redesign/screens/phases/phase5/before/gallery/profile.webp             |   Bin 0 -> 40154 bytes
+ docs/ui-redesign/screens/phases/phase5/before/gallery/spin-customer.webp       |   Bin 0 -> 75588 bytes
+ docs/ui-redesign/screens/phases/phase5/before/matrix.json                      |   866 +++++
+ docs/ui-redesign/screens/phases/phase6/after/gallery/delivery.webp             |   Bin 0 -> 51508 bytes
+ docs/ui-redesign/screens/phases/phase6/after/gallery/operations.webp           |   Bin 0 -> 64628 bytes
+ docs/ui-redesign/screens/phases/phase6/after/gallery/owner-order.webp          |   Bin 0 -> 73420 bytes
+ docs/ui-redesign/screens/phases/phase6/after/gallery/owner-products.webp       |   Bin 0 -> 67618 bytes
+ docs/ui-redesign/screens/phases/phase6/after/gallery/owner.webp                |   Bin 0 -> 70832 bytes
+ docs/ui-redesign/screens/phases/phase6/after/matrix.json                       |   722 ++++
+ docs/ui-redesign/screens/phases/phase6/before/gallery/delivery.webp            |   Bin 0 -> 52824 bytes
+ docs/ui-redesign/screens/phases/phase6/before/gallery/operations.webp          |   Bin 0 -> 62414 bytes
+ docs/ui-redesign/screens/phases/phase6/before/gallery/owner-order.webp         |   Bin 0 -> 73258 bytes
+ docs/ui-redesign/screens/phases/phase6/before/gallery/owner-products.webp      |   Bin 0 -> 73942 bytes
+ docs/ui-redesign/screens/phases/phase6/before/gallery/owner.webp               |   Bin 0 -> 73860 bytes
+ docs/ui-redesign/screens/phases/phase6/before/matrix.json                      |   722 ++++
+ docs/ui-redesign/screens/phases/phase7/after/gallery/bundle.webp               |   Bin 0 -> 96762 bytes
+ docs/ui-redesign/screens/phases/phase7/after/gallery/home.webp                 |   Bin 0 -> 120920 bytes
+ docs/ui-redesign/screens/phases/phase7/after/gallery/shop.webp                 |   Bin 0 -> 97570 bytes
+ docs/ui-redesign/screens/phases/phase7/after/matrix.json                       |   434 +++
+ docs/ui-redesign/screens/phases/phase7/before/gallery/bundle.webp              |   Bin 0 -> 96762 bytes
+ docs/ui-redesign/screens/phases/phase7/before/gallery/home.webp                |   Bin 0 -> 120920 bytes
+ docs/ui-redesign/screens/phases/phase7/before/gallery/shop.webp                |   Bin 0 -> 97570 bytes
+ docs/ui-redesign/screens/phases/phase7/before/matrix.json                      |   434 +++
+ docs/ui-redesign/screens/phases/phase8/README.md                               |    11 +
+ docs/ui-redesign/system.md                                                     |    23 +
+ docs/ui-redesign/translation-review.md                                         |   775 ++++
+ docs/ui-redesign/visual-verification.md                                        |    40 +
+ public/fonts/store/Bricolage-LICENSE.txt                                       |    93 +
+ public/fonts/store/bricolage-latin.woff2                                       |   Bin 0 -> 41344 bytes
+ public/images/store/studio-still-life-1380.avif                                |   Bin 0 -> 61094 bytes
+ public/images/store/studio-still-life-1380.webp                                |   Bin 0 -> 202370 bytes
+ public/images/store/studio-still-life-480.avif                                 |   Bin 0 -> 15870 bytes
+ public/images/store/studio-still-life-480.webp                                 |   Bin 0 -> 37568 bytes
+ public/images/store/studio-still-life-850.avif                                 |   Bin 0 -> 31401 bytes
+ public/images/store/studio-still-life-850.webp                                 |   Bin 0 -> 86322 bytes
+ resources/css/account.css                                                      |    64 +
+ resources/css/app.css                                                          |    83 +-
+ resources/css/catalog.css                                                      |   263 ++
+ resources/css/discovery-motion.css                                             |    77 +
+ resources/css/discovery.css                                                    |   203 ++
+ resources/css/purchase.css                                                     |   155 +
+ resources/css/store.css                                                        |   717 +---
+ resources/css/system.css                                                       |   132 +
+ resources/css/tokens.css                                                       |   139 +
+ resources/js/app.tsx                                                           |     2 +-
+ resources/js/components/alert-error.tsx                                        |    18 +-
+ resources/js/components/app-content.tsx                                        |    22 -
+ resources/js/components/app-header.tsx                                         |   248 --
+ resources/js/components/app-logo-icon.tsx                                      |     6 -
+ resources/js/components/app-logo.tsx                                           |    20 -
+ resources/js/components/app-shell.tsx                                          |    21 -
+ resources/js/components/app-sidebar-header.tsx                                 |    18 -
+ resources/js/components/app-sidebar.tsx                                        |    65 -
+ resources/js/components/appearance-tabs.tsx                                    |    13 +-
+ resources/js/components/commerce/Workspace.tsx                                 |   100 +-
+ resources/js/components/commerce/workspace.css                                 |   254 +-
+ resources/js/components/delete-user.tsx                                        |    79 +-
+ resources/js/components/input-error.tsx                                        |     7 +-
+ resources/js/components/manage-passkeys.tsx                                    |    38 +-
+ resources/js/components/manage-two-factor.tsx                                  |    79 +-
+ resources/js/components/nav-footer.tsx                                         |    49 -
+ resources/js/components/nav-main.tsx                                           |    36 -
+ resources/js/components/nav-user.tsx                                           |    58 -
+ resources/js/components/passkey-item.tsx                                       |    68 +-
+ resources/js/components/passkey-register.tsx                                   |    56 +-
+ resources/js/components/passkey-verify.tsx                                     |    41 +-
+ resources/js/components/password-input.tsx                                     |    29 +-
+ resources/js/components/store/CartCount.tsx                                    |    14 +
+ resources/js/components/store/Fields.tsx                                       |    45 +
+ resources/js/components/store/OrderSummary.tsx                                 |    69 +-
+ resources/js/components/store/ProductCard.tsx                                  |    58 +-
+ resources/js/components/store/QuantityStepper.tsx                              |    13 +
+ resources/js/components/store/SectionTabs.tsx                                  |    11 +
+ resources/js/components/store/Status.tsx                                       |    53 +
+ resources/js/components/store/StoreLayout.tsx                                  |    29 +-
+ resources/js/components/store/format.ts                                        |    17 +
+ resources/js/components/store/system.tsx                                       |    27 +
+ resources/js/components/text-link.tsx                                          |     2 +-
+ resources/js/components/two-factor-recovery-codes.tsx                          |    96 +-
+ resources/js/components/two-factor-setup-modal.tsx                             |   131 +-
+ resources/js/components/ui/alert.tsx                                           |     6 +-
+ resources/js/components/ui/badge.tsx                                           |     4 +-
+ resources/js/components/ui/button.tsx                                          |     4 +-
+ resources/js/components/ui/checkbox.tsx                                        |     2 +-
+ resources/js/components/ui/dialog.tsx                                          |   192 +-
+ resources/js/components/ui/dropdown-menu.tsx                                   |     6 +-
+ resources/js/components/ui/input.tsx                                           |     4 +-
+ resources/js/components/ui/navigation-menu.tsx                                 |   168 -
+ resources/js/components/ui/placeholder-pattern.tsx                             |    20 -
+ resources/js/components/ui/select.tsx                                          |     4 +-
+ resources/js/components/ui/sheet.tsx                                           |     2 +-
+ resources/js/components/ui/sidebar.tsx                                         |   719 ----
+ resources/js/components/ui/spinner.tsx                                         |    24 +-
+ resources/js/components/ui/toggle.tsx                                          |     2 +-
+ resources/js/components/ui/tooltip.tsx                                         |     2 +-
+ resources/js/components/user-info.tsx                                          |    32 -
+ resources/js/components/user-menu-content.tsx                                  |    63 -
+ resources/js/hooks/use-flash-toast.ts                                          |     3 +-
+ resources/js/layouts/app-layout.tsx                                            |    22 +-
+ resources/js/layouts/app/app-header-layout.tsx                                 |    16 -
+ resources/js/layouts/app/app-sidebar-layout.tsx                                |    20 -
+ resources/js/layouts/auth/auth-card-layout.tsx                                 |    50 -
+ resources/js/layouts/auth/auth-simple-layout.tsx                               |    42 +-
+ resources/js/layouts/auth/auth-split-layout.tsx                                |    46 -
+ resources/js/layouts/settings/layout.tsx                                       |    89 +-
+ resources/js/locales/account.ts                                                |     8 +-
+ resources/js/locales/operations.ts                                             |   242 ++
+ resources/js/locales/security.ts                                               |    78 +
+ resources/js/pages/auth/confirm-password.tsx                                   |     4 +-
+ resources/js/pages/auth/forgot-password.tsx                                    |     6 +-
+ resources/js/pages/auth/login.tsx                                              |    10 +-
+ resources/js/pages/auth/register.tsx                                           |    16 +-
+ resources/js/pages/auth/reset-password.tsx                                     |    12 +-
+ resources/js/pages/auth/two-factor-challenge.tsx                               |    71 +-
+ resources/js/pages/auth/verify-email.tsx                                       |     2 +-
+ resources/js/pages/dashboard.tsx                                               |    60 +-
+ resources/js/pages/manage/Delivery.tsx                                         |    20 +-
+ resources/js/pages/manage/Order.tsx                                            |    90 +-
+ resources/js/pages/manage/Orders.tsx                                           |    19 +-
+ resources/js/pages/manage/affiliate.tsx                                        |    11 +-
+ resources/js/pages/manage/editor.tsx                                           |   418 +--
+ resources/js/pages/manage/owner.tsx                                            |   481 ++-
+ resources/js/pages/manage/shared.tsx                                           |    45 +-
+ resources/js/pages/manage/spin.tsx                                             |    13 +-
+ resources/js/pages/manage/workspace.css                                        |   548 ++-
+ resources/js/pages/operations.tsx                                              |    66 +-
+ resources/js/pages/settings/appearance.tsx                                     |    10 +-
+ resources/js/pages/settings/profile.tsx                                        |    14 +-
+ resources/js/pages/settings/security.tsx                                       |    14 +-
+ resources/js/pages/store/Browse.tsx                                            |   189 +-
+ resources/js/pages/store/Cart.tsx                                              |   138 +-
+ resources/js/pages/store/Checkout.tsx                                          |   377 +-
+ resources/js/pages/store/Home.tsx                                              |   244 +-
+ resources/js/pages/store/Info.tsx                                              |     6 +-
+ resources/js/pages/store/Order.tsx                                             |   307 +-
+ resources/js/pages/store/Product.tsx                                           |   196 +-
+ tests/Browser/design-tokens.mjs                                                |   103 +
+ tests/Browser/design-tokens.spec.ts                                            |    16 +
+ tests/Browser/store.spec.ts                                                    |    64 +-
+ tests/Browser/store.spec.ts-snapshots/digital-1440-dark-am-linux.png           |   Bin 0 -> 269045 bytes
+ tests/Browser/store.spec.ts-snapshots/digital-1440-dark-linux.png              |   Bin 290058 -> 262466 bytes
+ tests/Browser/store.spec.ts-snapshots/digital-1440-light-am-linux.png          |   Bin 0 -> 269159 bytes
+ tests/Browser/store.spec.ts-snapshots/digital-1440-light-linux.png             |   Bin 290034 -> 262502 bytes
+ tests/Browser/store.spec.ts-snapshots/digital-390-dark-am-linux.png            |   Bin 0 -> 120811 bytes
+ tests/Browser/store.spec.ts-snapshots/digital-390-dark-linux.png               |   Bin 105050 -> 115472 bytes
+ tests/Browser/store.spec.ts-snapshots/digital-390-light-am-linux.png           |   Bin 0 -> 120537 bytes
+ tests/Browser/store.spec.ts-snapshots/digital-390-light-linux.png              |   Bin 104975 -> 115270 bytes
+ tests/Browser/store.spec.ts-snapshots/home-1440-dark-am-linux.png              |   Bin 0 -> 477439 bytes
+ tests/Browser/store.spec.ts-snapshots/home-1440-dark-linux.png                 |   Bin 545878 -> 481663 bytes
+ tests/Browser/store.spec.ts-snapshots/home-1440-light-am-linux.png             |   Bin 0 -> 476713 bytes
+ tests/Browser/store.spec.ts-snapshots/home-1440-light-linux.png                |   Bin 546417 -> 481692 bytes
+ tests/Browser/store.spec.ts-snapshots/home-390-dark-am-linux.png               |   Bin 0 -> 146512 bytes
+ tests/Browser/store.spec.ts-snapshots/home-390-dark-linux.png                  |   Bin 164606 -> 140256 bytes
+ tests/Browser/store.spec.ts-snapshots/home-390-light-am-linux.png              |   Bin 0 -> 146487 bytes
+ tests/Browser/store.spec.ts-snapshots/home-390-light-linux.png                 |   Bin 164847 -> 139968 bytes
+ tests/Browser/store.spec.ts-snapshots/owner-order-1440-dark-am-linux.png       |   Bin 0 -> 87143 bytes
+ tests/Browser/store.spec.ts-snapshots/owner-order-1440-dark-linux.png          |   Bin 81786 -> 103115 bytes
+ tests/Browser/store.spec.ts-snapshots/owner-order-1440-light-am-linux.png      |   Bin 0 -> 86823 bytes
+ tests/Browser/store.spec.ts-snapshots/owner-order-1440-light-linux.png         |   Bin 81463 -> 102413 bytes
+ tests/Browser/store.spec.ts-snapshots/owner-order-390-dark-am-linux.png        |   Bin 0 -> 43813 bytes
+ tests/Browser/store.spec.ts-snapshots/owner-order-390-dark-linux.png           |   Bin 50865 -> 48539 bytes
+ tests/Browser/store.spec.ts-snapshots/owner-order-390-light-am-linux.png       |   Bin 0 -> 43660 bytes
+ tests/Browser/store.spec.ts-snapshots/owner-order-390-light-linux.png          |   Bin 50082 -> 47922 bytes
+ tests/Browser/visual/amharic.mjs                                               |   120 +
+ tests/Browser/visual/capture.mjs                                               |   448 +++
+ tests/Browser/visual/catalog-fixtures.php                                      |    69 +
+ tests/Browser/visual/edge-states.mjs                                           |   388 ++
+ tests/Browser/visual/measure.mjs                                               |   155 +
+ tests/Browser/visual/motion.mjs                                                |    86 +
+ tests/Browser/visual/zoom-driver/manifest.json                                 |     8 +
+ tests/Browser/visual/zoom-driver/worker.js                                     |     2 +
+ tests/Browser/visual/zoom.mjs                                                  |   103 +
+ 493 files changed, 36237 insertions(+), 4975 deletions(-)

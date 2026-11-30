@@ -1,3 +1,4 @@
+import AlertError from "@/components/alert-error";
 import { useAccountText } from "@/locales/account";
 import { KeyRound, Trash2 } from "lucide-react";
 import { useState } from "react";
@@ -15,16 +16,26 @@ import type { Passkey } from "@/types/auth";
 
 type Props = {
     passkey: Passkey;
-    onDelete: (id: number, onError: () => void) => void;
+    onDelete: (
+        id: number,
+        onError: (errors: Record<string, string>) => void,
+        onFinish: () => void,
+    ) => void;
 };
 
 export default function PasskeyItem({ passkey, onDelete }: Props) {
     const msg = useAccountText();
     const [isDeleting, setIsDeleting] = useState(false);
 
+    const [deleteErrors, setDeleteErrors] = useState<string[]>([]);
     const handleDelete = () => {
+        setDeleteErrors([]);
         setIsDeleting(true);
-        onDelete(passkey.id, () => setIsDeleting(false));
+        onDelete(
+            passkey.id,
+            (errors) => setDeleteErrors(Object.values(errors)),
+            () => setIsDeleting(false),
+        );
     };
 
     return (
@@ -54,7 +65,11 @@ export default function PasskeyItem({ passkey, onDelete }: Props) {
                 </div>
             </div>
 
-            <Dialog>
+            <Dialog
+                onOpenChange={(open) => {
+                    if (!open) setDeleteErrors([]);
+                }}
+            >
                 <DialogTrigger asChild>
                     <Button
                         variant="ghost"
@@ -72,6 +87,7 @@ export default function PasskeyItem({ passkey, onDelete }: Props) {
                             'Are you sure you want to remove the ":name" passkey? You will no longer be able to use it to sign in.',
                         ).replace(":name", () => passkey.name)}
                     </DialogDescription>
+                    {deleteErrors.length > 0 && <AlertError errors={deleteErrors} />}
                     <DialogFooter className="gap-2">
                         <DialogClose asChild>
                             <Button variant="secondary">{msg("Cancel")}</Button>

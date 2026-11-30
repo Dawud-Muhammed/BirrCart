@@ -93,7 +93,7 @@
     border-radius: 50%;
     background: var(--bc-forest);
     color: var(--bc-on-forest);
-    border: 1px solid var(--bc-gold);
+    border: var(--bc-border-width) solid var(--bc-gold);
     outline: 1px solid var(--bc-forest);
     outline-offset: 2px;
     font: 650 var(--bc-text-lg)/1 var(--bc-serif);
@@ -171,7 +171,7 @@
 .bc-detail-buy .bc-add-form > div:empty { display: none; }
 .bc-detail-delivery, .bc-detail-facts dd { color: var(--bc-muted); }
 .bc-detail-delivery { font-size: var(--bc-text-sm); }
-.bc-detail-facts { gap: var(--bc-s3); margin-top: var(--bc-s2); padding-top: var(--bc-s4); border-top: 1px solid var(--bc-rule); }
+.bc-detail-facts { gap: var(--bc-s3); margin-top: var(--bc-s2); padding-top: var(--bc-s4); border-top: var(--bc-border-width) solid var(--bc-rule); }
 .bc-detail-facts > div { display: grid; grid-template-columns: minmax(6em, .4fr) minmax(0, 1fr); gap: var(--bc-s3); }
 .bc-detail-facts dt { font-weight: 650; }
 .bc-detail-facts dd { margin: 0; }

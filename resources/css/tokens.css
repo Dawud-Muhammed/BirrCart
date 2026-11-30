@@ -34,6 +34,7 @@
 }
 
 :root {
+    color-scheme: light;
     --bc-paper: #faf9f5;
     --bc-surface: #ffffff;
     --bc-ink: #1c322c;
@@ -74,6 +75,11 @@
     --bc-s9: 3rem; --bc-s10: 4rem; --bc-s11: 5rem; --bc-s12: 7rem;
     --bc-gap: clamp(1rem, 3.5vw, 4rem);
     --bc-section-space: clamp(2.4rem, 5vw, 5rem);
+    --bc-panel-inset: clamp(var(--bc-s4), 2vw, var(--bc-s6));
+    --bc-panel-gap: clamp(var(--bc-s6), 4.7vw, var(--bc-s11));
+    --bc-page-start: clamp(var(--bc-s7), 4vw, var(--bc-s10));
+    --bc-footer-space: clamp(var(--bc-s9), 6vw, var(--bc-s12));
+    --bc-border-width: 1px;
     --bc-container: 82rem;
     --bc-reading: 68ch;
     --bc-form: 30rem;
@@ -89,6 +95,7 @@
     --bc-tight: -.05em;
 }
 .dark {
+    color-scheme: dark;
     --bc-paper: #142521;
     --bc-surface: #1d302a;
     --bc-ink: #edf3e9;
@@ -126,3 +133,7 @@
     --text-xl: var(--bc-text-xl); --text-2xl: var(--bc-text-2xl); --text-3xl: var(--bc-text-3xl);
     --container-store: var(--bc-container); --spacing-touch: var(--bc-target);
 }
+
+@theme inline { --container-dialog: calc(100% - var(--bc-s7)); }
+@utility grid-cols-notice { grid-template-columns: 0 minmax(0, 1fr); }
+@utility grid-cols-notice-icon { grid-template-columns: var(--bc-icon-sm) minmax(0, 1fr); }

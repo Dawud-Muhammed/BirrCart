@@ -38,10 +38,12 @@ export default function Register({ passwordRules }: Props) {
                                     tabIndex={1}
                                     autoComplete="name"
                                     name="name"
+                                    aria-invalid={!!errors.name}
+                                    aria-describedby={errors.name ? "register-name-error" : undefined}
                                     placeholder={msg("Full name")}
                                 />
                                 <InputError
-                                    message={errors.name}
+                                    id="register-name-error" message={errors.name}
                                     className="mt-2"
                                 />
                             </div>
@@ -55,9 +57,11 @@ export default function Register({ passwordRules }: Props) {
                                     tabIndex={2}
                                     autoComplete="email"
                                     name="email"
+                                    aria-invalid={!!errors.email}
+                                    aria-describedby={errors.email ? "register-email-error" : undefined}
                                     placeholder="email@example.com"
                                 />
-                                <InputError message={errors.email} />
+                                <InputError id="register-email-error" message={errors.email} />
                             </div>
 
                             <div className="grid gap-2">
@@ -68,10 +72,12 @@ export default function Register({ passwordRules }: Props) {
                                     tabIndex={3}
                                     autoComplete="new-password"
                                     name="password"
+                                    aria-invalid={!!errors.password}
+                                    aria-describedby={errors.password ? "register-password-error" : undefined}
                                     placeholder={msg("Password")}
                                     passwordrules={passwordRules}
                                 />
-                                <InputError message={errors.password} />
+                                <InputError id="register-password-error" message={errors.password} />
                             </div>
 
                             <div className="grid gap-2">
@@ -82,11 +88,13 @@ export default function Register({ passwordRules }: Props) {
                                     tabIndex={4}
                                     autoComplete="new-password"
                                     name="password_confirmation"
+                                    aria-invalid={!!errors.password_confirmation}
+                                    aria-describedby={errors.password_confirmation ? "register-password_confirmation-error" : undefined}
                                     placeholder={msg("Confirm password")}
                                     passwordrules={passwordRules}
                                 />
                                 <InputError
-                                    message={errors.password_confirmation}
+                                    id="register-password_confirmation-error" message={errors.password_confirmation}
                                 />
                             </div>
 

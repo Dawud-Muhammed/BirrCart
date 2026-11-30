@@ -58,6 +58,8 @@ export default function Profile(
                                     className="mt-1 block w-full"
                                     defaultValue={auth.user.name}
                                     name="name"
+                                    aria-invalid={!!errors.name}
+                                    aria-describedby={errors.name ? "profile-name-error" : undefined}
                                     required
                                     autoComplete="name"
                                     placeholder={msg("Full name")}
@@ -65,7 +67,7 @@ export default function Profile(
 
                                 <InputError
                                     className="mt-2"
-                                    message={errors.name}
+                                    id="profile-name-error" message={errors.name}
                                 />
                             </div>
 
@@ -78,6 +80,8 @@ export default function Profile(
                                     className="mt-1 block w-full"
                                     defaultValue={auth.user.email}
                                     name="email"
+                                    aria-invalid={!!errors.email}
+                                    aria-describedby={errors.email ? "profile-email-error" : undefined}
                                     required
                                     autoComplete="username"
                                     placeholder={msg("Email address")}
@@ -85,7 +89,7 @@ export default function Profile(
 
                                 <InputError
                                     className="mt-2"
-                                    message={errors.email}
+                                    id="profile-email-error" message={errors.email}
                                 />
                             </div>
 
@@ -96,13 +100,13 @@ export default function Profile(
                                             <Link
                                                 href={send()}
                                                 as="button"
-                                                className="text-foreground underline decoration-neutral-300 underline-offset-4 transition-colors duration-300 ease-out hover:decoration-current! dark:decoration-neutral-500"
+                                                className="text-foreground underline decoration-muted-foreground underline-offset-4 transition-colors hover:decoration-current"
                                             >{msg("Click here to re-send the verification email.")}</Link>
                                         </p>
 
                                         {status ===
                                             'verification-link-sent' && (
-                                            <div className="mt-2 text-sm font-medium text-green-600">{msg("A new verification link has been sent to your email address.")}</div>
+                                            <div role="status" className="mt-2 text-sm font-medium bc-success-message">{msg("A new verification link has been sent to your email address.")}</div>
                                         )}
                                     </div>
                                 )}

@@ -77,6 +77,16 @@ export default function Home({
         row.scrollBy({ left: direction * row.clientWidth * 0.75, behavior: 'instant' });
     }
 
+    function revealCategory(link: HTMLElement) {
+        const row = track.current;
+        if (!row || row.scrollWidth <= row.clientWidth) return;
+        const bounds = row.getBoundingClientRect();
+        const item = link.getBoundingClientRect();
+        if (item.left < bounds.left || item.right > bounds.right) {
+            row.scrollBy({ left: item.left - bounds.left - row.clientLeft, behavior: 'instant' });
+        }
+    }
+
     function collection(title: string, list: Product[], link: string, label: string) {
         return (
             list.length > 0 && (
@@ -244,7 +254,7 @@ export default function Home({
                             );
                             return (
                                 <li key={kind}>
-                                    <Link href={href} className="bc-department">
+                                    <Link href={href} className="bc-department" onFocus={event => revealCategory(event.currentTarget)}>
                                         <span
                                             className="bc-department-pic"
                                             aria-hidden="true"

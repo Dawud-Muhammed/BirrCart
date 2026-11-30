@@ -1,6 +1,6 @@
 # Design audit and starting point
 
-The starting commit is `a4df4cc` on `development`. The redesign branch is `ui/redesign`. All three owner-supplied screenshots were present. They show compact, image-led storefronts with a clear offer, easy-to-find search, category shortcuts and orderly product grids. The shared motion reference shows a product at large scale with the purchase controls kept together. BirrCart uses that hierarchy with its own merchandise, type and imagery. The references themselves stay in the owner’s untracked folder. [Product-page reference](https://www.pinterest.com/pin/1116540932641249425/)
+The starting commit is `a4df4cc` on `development`. The redesign branch is `ui/redesign`. All three owner-supplied screenshots were present. They show compact, image-led storefronts with a clear offer, easy-to-find search, category shortcuts and orderly product grids. The shared motion reference shows a product at large scale with the purchase controls kept together. BirrCart uses that hierarchy with its own merchandise, type and imagery. The reference files were reviewed locally and excluded from Git. [Product-page reference](https://www.pinterest.com/pin/1116540932641249425/)
 
 | Observed in the current interface | Design decision |
 |---|---|

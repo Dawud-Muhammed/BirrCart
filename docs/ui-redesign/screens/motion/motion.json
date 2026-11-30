@@ -1,0 +1,46 @@
+[
+  {
+    "motion": "no-preference",
+    "supported": true,
+    "samples": [
+      {
+        "scroll": 0,
+        "clip": "circle(35% at 52% 52%)",
+        "animation": "bc-offer-window",
+        "seal": "matrix(1, 0, 0, 1, 0, 0)",
+        "heading": "The Studio Desk Pack"
+      },
+      {
+        "scroll": 280,
+        "clip": "circle(112% at 52% 52%)",
+        "animation": "bc-offer-window",
+        "seal": "matrix(-0.5, 0.866025, -0.866025, -0.5, 0, 0)",
+        "heading": "The Studio Desk Pack"
+      }
+    ],
+    "categoryButtons": 2,
+    "keyboardAdvance": true
+  },
+  {
+    "motion": "reduce",
+    "supported": true,
+    "samples": [
+      {
+        "scroll": 0,
+        "clip": "none",
+        "animation": "none",
+        "seal": "none",
+        "heading": "The Studio Desk Pack"
+      },
+      {
+        "scroll": 280,
+        "clip": "none",
+        "animation": "none",
+        "seal": "none",
+        "heading": "The Studio Desk Pack"
+      }
+    ],
+    "categoryButtons": 2,
+    "keyboardAdvance": true
+  }
+]

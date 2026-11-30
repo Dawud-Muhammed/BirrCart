@@ -31,10 +31,15 @@ export default function ManagePasskeys(props: Props) {
     const msg = useAccountText();
     const passkeys = props.passkeys ?? [];
 
-    const handleDelete = (id: number, onError: () => void) => {
+    const handleDelete = (
+        id: number,
+        onError: (errors: Record<string, string>) => void,
+        onFinish: () => void,
+    ) => {
         router.delete(destroy.url(id), {
             preserveScroll: true,
             onError,
+            onFinish,
         });
     };
 

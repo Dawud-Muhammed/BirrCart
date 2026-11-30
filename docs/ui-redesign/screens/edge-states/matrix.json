@@ -1,0 +1,870 @@
+{
+  "build": "assets/app-CPkcCeA1.js",
+  "source": "Local compiled React screens with synthetic Inertia and validation responses. All browser requests intercepted.",
+  "results": [
+    {
+      "id": "sold-out",
+      "locale": "en",
+      "theme": "light",
+      "width": 390,
+      "height": 844,
+      "assertions": "passed",
+      "overflow": false
+    },
+    {
+      "id": "sold-out",
+      "locale": "en",
+      "theme": "light",
+      "width": 768,
+      "height": 1024,
+      "assertions": "passed",
+      "overflow": false
+    },
+    {
+      "id": "sold-out",
+      "locale": "en",
+      "theme": "light",
+      "width": 1440,
+      "height": 900,
+      "assertions": "passed",
+      "overflow": false
+    },
+    {
+      "id": "sold-out",
+      "locale": "en",
+      "theme": "dark",
+      "width": 390,
+      "height": 844,
+      "assertions": "passed",
+      "overflow": false
+    },
+    {
+      "id": "sold-out",
+      "locale": "en",
+      "theme": "dark",
+      "width": 768,
+      "height": 1024,
+      "assertions": "passed",
+      "overflow": false
+    },
+    {
+      "id": "sold-out",
+      "locale": "en",
+      "theme": "dark",
+      "width": 1440,
+      "height": 900,
+      "assertions": "passed",
+      "overflow": false
+    },
+    {
+      "id": "sold-out",
+      "locale": "am",
+      "theme": "light",
+      "width": 390,
+      "height": 844,
+      "assertions": "passed",
+      "overflow": false
+    },
+    {
+      "id": "sold-out",
+      "locale": "am",
+      "theme": "light",
+      "width": 768,
+      "height": 1024,
+      "assertions": "passed",
+      "overflow": false
+    },
+    {
+      "id": "sold-out",
+      "locale": "am",
+      "theme": "light",
+      "width": 1440,
+      "height": 900,
+      "assertions": "passed",
+      "overflow": false
+    },
+    {
+      "id": "sold-out",
+      "locale": "am",
+      "theme": "dark",
+      "width": 390,
+      "height": 844,
+      "assertions": "passed",
+      "overflow": false
+    },
+    {
+      "id": "sold-out",
+      "locale": "am",
+      "theme": "dark",
+      "width": 768,
+      "height": 1024,
+      "assertions": "passed",
+      "overflow": false
+    },
+    {
+      "id": "sold-out",
+      "locale": "am",
+      "theme": "dark",
+      "width": 1440,
+      "height": 900,
+      "assertions": "passed",
+      "overflow": false
+    },
+    {
+      "id": "cart-cap",
+      "locale": "en",
+      "theme": "light",
+      "width": 390,
+      "height": 844,
+      "assertions": "passed",
+      "overflow": false
+    },
+    {
+      "id": "cart-cap",
+      "locale": "en",
+      "theme": "light",
+      "width": 768,
+      "height": 1024,
+      "assertions": "passed",
+      "overflow": false
+    },
+    {
+      "id": "cart-cap",
+      "locale": "en",
+      "theme": "light",
+      "width": 1440,
+      "height": 900,
+      "assertions": "passed",
+      "overflow": false
+    },
+    {
+      "id": "cart-cap",
+      "locale": "en",
+      "theme": "dark",
+      "width": 390,
+      "height": 844,
+      "assertions": "passed",
+      "overflow": false
+    },
+    {
+      "id": "cart-cap",
+      "locale": "en",
+      "theme": "dark",
+      "width": 768,
+      "height": 1024,
+      "assertions": "passed",
+      "overflow": false
+    },
+    {
+      "id": "cart-cap",
+      "locale": "en",
+      "theme": "dark",
+      "width": 1440,
+      "height": 900,
+      "assertions": "passed",
+      "overflow": false
+    },
+    {
+      "id": "cart-cap",
+      "locale": "am",
+      "theme": "light",
+      "width": 390,
+      "height": 844,
+      "assertions": "passed",
+      "overflow": false
+    },
+    {
+      "id": "cart-cap",
+      "locale": "am",
+      "theme": "light",
+      "width": 768,
+      "height": 1024,
+      "assertions": "passed",
+      "overflow": false
+    },
+    {
+      "id": "cart-cap",
+      "locale": "am",
+      "theme": "light",
+      "width": 1440,
+      "height": 900,
+      "assertions": "passed",
+      "overflow": false
+    },
+    {
+      "id": "cart-cap",
+      "locale": "am",
+      "theme": "dark",
+      "width": 390,
+      "height": 844,
+      "assertions": "passed",
+      "overflow": false
+    },
+    {
+      "id": "cart-cap",
+      "locale": "am",
+      "theme": "dark",
+      "width": 768,
+      "height": 1024,
+      "assertions": "passed",
+      "overflow": false
+    },
+    {
+      "id": "cart-cap",
+      "locale": "am",
+      "theme": "dark",
+      "width": 1440,
+      "height": 900,
+      "assertions": "passed",
+      "overflow": false
+    },
+    {
+      "id": "expired-offer",
+      "locale": "en",
+      "theme": "light",
+      "width": 390,
+      "height": 844,
+      "assertions": "passed",
+      "overflow": false
+    },
+    {
+      "id": "expired-offer",
+      "locale": "en",
+      "theme": "light",
+      "width": 768,
+      "height": 1024,
+      "assertions": "passed",
+      "overflow": false
+    },
+    {
+      "id": "expired-offer",
+      "locale": "en",
+      "theme": "light",
+      "width": 1440,
+      "height": 900,
+      "assertions": "passed",
+      "overflow": false
+    },
+    {
+      "id": "expired-offer",
+      "locale": "en",
+      "theme": "dark",
+      "width": 390,
+      "height": 844,
+      "assertions": "passed",
+      "overflow": false
+    },
+    {
+      "id": "expired-offer",
+      "locale": "en",
+      "theme": "dark",
+      "width": 768,
+      "height": 1024,
+      "assertions": "passed",
+      "overflow": false
+    },
+    {
+      "id": "expired-offer",
+      "locale": "en",
+      "theme": "dark",
+      "width": 1440,
+      "height": 900,
+      "assertions": "passed",
+      "overflow": false
+    },
+    {
+      "id": "expired-offer",
+      "locale": "am",
+      "theme": "light",
+      "width": 390,
+      "height": 844,
+      "assertions": "passed",
+      "overflow": false
+    },
+    {
+      "id": "expired-offer",
+      "locale": "am",
+      "theme": "light",
+      "width": 768,
+      "height": 1024,
+      "assertions": "passed",
+      "overflow": false
+    },
+    {
+      "id": "expired-offer",
+      "locale": "am",
+      "theme": "light",
+      "width": 1440,
+      "height": 900,
+      "assertions": "passed",
+      "overflow": false
+    },
+    {
+      "id": "expired-offer",
+      "locale": "am",
+      "theme": "dark",
+      "width": 390,
+      "height": 844,
+      "assertions": "passed",
+      "overflow": false
+    },
+    {
+      "id": "expired-offer",
+      "locale": "am",
+      "theme": "dark",
+      "width": 768,
+      "height": 1024,
+      "assertions": "passed",
+      "overflow": false
+    },
+    {
+      "id": "expired-offer",
+      "locale": "am",
+      "theme": "dark",
+      "width": 1440,
+      "height": 900,
+      "assertions": "passed",
+      "overflow": false
+    },
+    {
+      "id": "spin-off",
+      "locale": "en",
+      "theme": "light",
+      "width": 390,
+      "height": 844,
+      "assertions": "passed",
+      "overflow": false
+    },
+    {
+      "id": "spin-off",
+      "locale": "en",
+      "theme": "light",
+      "width": 768,
+      "height": 1024,
+      "assertions": "passed",
+      "overflow": false
+    },
+    {
+      "id": "spin-off",
+      "locale": "en",
+      "theme": "light",
+      "width": 1440,
+      "height": 900,
+      "assertions": "passed",
+      "overflow": false
+    },
+    {
+      "id": "spin-off",
+      "locale": "en",
+      "theme": "dark",
+      "width": 390,
+      "height": 844,
+      "assertions": "passed",
+      "overflow": false
+    },
+    {
+      "id": "spin-off",
+      "locale": "en",
+      "theme": "dark",
+      "width": 768,
+      "height": 1024,
+      "assertions": "passed",
+      "overflow": false
+    },
+    {
+      "id": "spin-off",
+      "locale": "en",
+      "theme": "dark",
+      "width": 1440,
+      "height": 900,
+      "assertions": "passed",
+      "overflow": false
+    },
+    {
+      "id": "spin-off",
+      "locale": "am",
+      "theme": "light",
+      "width": 390,
+      "height": 844,
+      "assertions": "passed",
+      "overflow": false
+    },
+    {
+      "id": "spin-off",
+      "locale": "am",
+      "theme": "light",
+      "width": 768,
+      "height": 1024,
+      "assertions": "passed",
+      "overflow": false
+    },
+    {
+      "id": "spin-off",
+      "locale": "am",
+      "theme": "light",
+      "width": 1440,
+      "height": 900,
+      "assertions": "passed",
+      "overflow": false
+    },
+    {
+      "id": "spin-off",
+      "locale": "am",
+      "theme": "dark",
+      "width": 390,
+      "height": 844,
+      "assertions": "passed",
+      "overflow": false
+    },
+    {
+      "id": "spin-off",
+      "locale": "am",
+      "theme": "dark",
+      "width": 768,
+      "height": 1024,
+      "assertions": "passed",
+      "overflow": false
+    },
+    {
+      "id": "spin-off",
+      "locale": "am",
+      "theme": "dark",
+      "width": 1440,
+      "height": 900,
+      "assertions": "passed",
+      "overflow": false
+    },
+    {
+      "id": "spin-guest",
+      "locale": "en",
+      "theme": "light",
+      "width": 390,
+      "height": 844,
+      "assertions": "passed",
+      "overflow": false
+    },
+    {
+      "id": "spin-guest",
+      "locale": "en",
+      "theme": "light",
+      "width": 768,
+      "height": 1024,
+      "assertions": "passed",
+      "overflow": false
+    },
+    {
+      "id": "spin-guest",
+      "locale": "en",
+      "theme": "light",
+      "width": 1440,
+      "height": 900,
+      "assertions": "passed",
+      "overflow": false
+    },
+    {
+      "id": "spin-guest",
+      "locale": "en",
+      "theme": "dark",
+      "width": 390,
+      "height": 844,
+      "assertions": "passed",
+      "overflow": false
+    },
+    {
+      "id": "spin-guest",
+      "locale": "en",
+      "theme": "dark",
+      "width": 768,
+      "height": 1024,
+      "assertions": "passed",
+      "overflow": false
+    },
+    {
+      "id": "spin-guest",
+      "locale": "en",
+      "theme": "dark",
+      "width": 1440,
+      "height": 900,
+      "assertions": "passed",
+      "overflow": false
+    },
+    {
+      "id": "spin-guest",
+      "locale": "am",
+      "theme": "light",
+      "width": 390,
+      "height": 844,
+      "assertions": "passed",
+      "overflow": false
+    },
+    {
+      "id": "spin-guest",
+      "locale": "am",
+      "theme": "light",
+      "width": 768,
+      "height": 1024,
+      "assertions": "passed",
+      "overflow": false
+    },
+    {
+      "id": "spin-guest",
+      "locale": "am",
+      "theme": "light",
+      "width": 1440,
+      "height": 900,
+      "assertions": "passed",
+      "overflow": false
+    },
+    {
+      "id": "spin-guest",
+      "locale": "am",
+      "theme": "dark",
+      "width": 390,
+      "height": 844,
+      "assertions": "passed",
+      "overflow": false
+    },
+    {
+      "id": "spin-guest",
+      "locale": "am",
+      "theme": "dark",
+      "width": 768,
+      "height": 1024,
+      "assertions": "passed",
+      "overflow": false
+    },
+    {
+      "id": "spin-guest",
+      "locale": "am",
+      "theme": "dark",
+      "width": 1440,
+      "height": 900,
+      "assertions": "passed",
+      "overflow": false
+    },
+    {
+      "id": "payment-unconfigured",
+      "locale": "en",
+      "theme": "light",
+      "width": 390,
+      "height": 844,
+      "assertions": "passed",
+      "overflow": false
+    },
+    {
+      "id": "payment-unconfigured",
+      "locale": "en",
+      "theme": "light",
+      "width": 768,
+      "height": 1024,
+      "assertions": "passed",
+      "overflow": false
+    },
+    {
+      "id": "payment-unconfigured",
+      "locale": "en",
+      "theme": "light",
+      "width": 1440,
+      "height": 900,
+      "assertions": "passed",
+      "overflow": false
+    },
+    {
+      "id": "payment-unconfigured",
+      "locale": "en",
+      "theme": "dark",
+      "width": 390,
+      "height": 844,
+      "assertions": "passed",
+      "overflow": false
+    },
+    {
+      "id": "payment-unconfigured",
+      "locale": "en",
+      "theme": "dark",
+      "width": 768,
+      "height": 1024,
+      "assertions": "passed",
+      "overflow": false
+    },
+    {
+      "id": "payment-unconfigured",
+      "locale": "en",
+      "theme": "dark",
+      "width": 1440,
+      "height": 900,
+      "assertions": "passed",
+      "overflow": false
+    },
+    {
+      "id": "payment-unconfigured",
+      "locale": "am",
+      "theme": "light",
+      "width": 390,
+      "height": 844,
+      "assertions": "passed",
+      "overflow": false
+    },
+    {
+      "id": "payment-unconfigured",
+      "locale": "am",
+      "theme": "light",
+      "width": 768,
+      "height": 1024,
+      "assertions": "passed",
+      "overflow": false
+    },
+    {
+      "id": "payment-unconfigured",
+      "locale": "am",
+      "theme": "light",
+      "width": 1440,
+      "height": 900,
+      "assertions": "passed",
+      "overflow": false
+    },
+    {
+      "id": "payment-unconfigured",
+      "locale": "am",
+      "theme": "dark",
+      "width": 390,
+      "height": 844,
+      "assertions": "passed",
+      "overflow": false
+    },
+    {
+      "id": "payment-unconfigured",
+      "locale": "am",
+      "theme": "dark",
+      "width": 768,
+      "height": 1024,
+      "assertions": "passed",
+      "overflow": false
+    },
+    {
+      "id": "payment-unconfigured",
+      "locale": "am",
+      "theme": "dark",
+      "width": 1440,
+      "height": 900,
+      "assertions": "passed",
+      "overflow": false
+    },
+    {
+      "id": "payment-options",
+      "locale": "en",
+      "theme": "light",
+      "width": 390,
+      "height": 844,
+      "assertions": "passed",
+      "overflow": false
+    },
+    {
+      "id": "payment-options",
+      "locale": "en",
+      "theme": "light",
+      "width": 768,
+      "height": 1024,
+      "assertions": "passed",
+      "overflow": false
+    },
+    {
+      "id": "payment-options",
+      "locale": "en",
+      "theme": "light",
+      "width": 1440,
+      "height": 900,
+      "assertions": "passed",
+      "overflow": false
+    },
+    {
+      "id": "payment-options",
+      "locale": "en",
+      "theme": "dark",
+      "width": 390,
+      "height": 844,
+      "assertions": "passed",
+      "overflow": false
+    },
+    {
+      "id": "payment-options",
+      "locale": "en",
+      "theme": "dark",
+      "width": 768,
+      "height": 1024,
+      "assertions": "passed",
+      "overflow": false
+    },
+    {
+      "id": "payment-options",
+      "locale": "en",
+      "theme": "dark",
+      "width": 1440,
+      "height": 900,
+      "assertions": "passed",
+      "overflow": false
+    },
+    {
+      "id": "payment-options",
+      "locale": "am",
+      "theme": "light",
+      "width": 390,
+      "height": 844,
+      "assertions": "passed",
+      "overflow": false
+    },
+    {
+      "id": "payment-options",
+      "locale": "am",
+      "theme": "light",
+      "width": 768,
+      "height": 1024,
+      "assertions": "passed",
+      "overflow": false
+    },
+    {
+      "id": "payment-options",
+      "locale": "am",
+      "theme": "light",
+      "width": 1440,
+      "height": 900,
+      "assertions": "passed",
+      "overflow": false
+    },
+    {
+      "id": "payment-options",
+      "locale": "am",
+      "theme": "dark",
+      "width": 390,
+      "height": 844,
+      "assertions": "passed",
+      "overflow": false
+    },
+    {
+      "id": "payment-options",
+      "locale": "am",
+      "theme": "dark",
+      "width": 768,
+      "height": 1024,
+      "assertions": "passed",
+      "overflow": false
+    },
+    {
+      "id": "payment-options",
+      "locale": "am",
+      "theme": "dark",
+      "width": 1440,
+      "height": 900,
+      "assertions": "passed",
+      "overflow": false
+    },
+    {
+      "id": "editor-invalid",
+      "locale": "en",
+      "theme": "light",
+      "width": 390,
+      "height": 844,
+      "assertions": "passed",
+      "overflow": false
+    },
+    {
+      "id": "editor-invalid",
+      "locale": "en",
+      "theme": "light",
+      "width": 768,
+      "height": 1024,
+      "assertions": "passed",
+      "overflow": false
+    },
+    {
+      "id": "editor-invalid",
+      "locale": "en",
+      "theme": "light",
+      "width": 1440,
+      "height": 900,
+      "assertions": "passed",
+      "overflow": false
+    },
+    {
+      "id": "editor-invalid",
+      "locale": "en",
+      "theme": "dark",
+      "width": 390,
+      "height": 844,
+      "assertions": "passed",
+      "overflow": false
+    },
+    {
+      "id": "editor-invalid",
+      "locale": "en",
+      "theme": "dark",
+      "width": 768,
+      "height": 1024,
+      "assertions": "passed",
+      "overflow": false
+    },
+    {
+      "id": "editor-invalid",
+      "locale": "en",
+      "theme": "dark",
+      "width": 1440,
+      "height": 900,
+      "assertions": "passed",
+      "overflow": false
+    },
+    {
+      "id": "editor-invalid",
+      "locale": "am",
+      "theme": "light",
+      "width": 390,
+      "height": 844,
+      "assertions": "passed",
+      "overflow": false
+    },
+    {
+      "id": "editor-invalid",
+      "locale": "am",
+      "theme": "light",
+      "width": 768,
+      "height": 1024,
+      "assertions": "passed",
+      "overflow": false
+    },
+    {
+      "id": "editor-invalid",
+      "locale": "am",
+      "theme": "light",
+      "width": 1440,
+      "height": 900,
+      "assertions": "passed",
+      "overflow": false
+    },
+    {
+      "id": "editor-invalid",
+      "locale": "am",
+      "theme": "dark",
+      "width": 390,
+      "height": 844,
+      "assertions": "passed",
+      "overflow": false
+    },
+    {
+      "id": "editor-invalid",
+      "locale": "am",
+      "theme": "dark",
+      "width": 768,
+      "height": 1024,
+      "assertions": "passed",
+      "overflow": false
+    },
+    {
+      "id": "editor-invalid",
+      "locale": "am",
+      "theme": "dark",
+      "width": 1440,
+      "height": 900,
+      "assertions": "passed",
+      "overflow": false
+    }
+  ]
+}

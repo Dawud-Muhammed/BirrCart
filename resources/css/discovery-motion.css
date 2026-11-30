@@ -14,6 +14,10 @@
             animation-timeline: --offer-exit;
             animation-range: exit 0% exit 80%;
         }
+        /* Preserve the rounded crop without establishing a scroll container. */
+        .bc-discover .bc-cover {
+            overflow: clip;
+        }
         .bc-discover .bc-cover img {
             animation: bc-cover-settle var(--bc-slow) var(--bc-ease) both;
             animation-timeline: view();

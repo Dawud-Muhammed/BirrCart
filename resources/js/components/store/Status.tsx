@@ -12,6 +12,7 @@ const statusNames: Record<string, [string, string]> = {
     payment_failed: ["Payment failed", "ክፍያው አልተሳካም"],
     payment_rejected: ["Payment rejected", "ክፍያው ውድቅ ተደርጓል"],
     cancellation_requested: ["Cancellation requested", "ስረዛ ተጠይቋል"],
+    assignment_revoked: ["Delivery assignment revoked", "የማድረስ ምደባው ተሰርዟል"],
     assignment_changed: ["Delivery assignment changed", "የማድረስ ምደባው ተቀይሯል"],
     awaiting_assignment: ["Awaiting assignment", "ምደባ በመጠበቅ ላይ"],
     ready_for_delivery: ["Ready for delivery", "ለማድረስ ዝግጁ"],
@@ -41,7 +42,7 @@ export function EventLabel({ value }: { value: string }) {
 }
 
 const complete = new Set(['verified', 'payment_verified', 'completed', 'delivered', 'approved', 'paid', 'service_completed']);
-const attention = new Set(['failed', 'rejected', 'payment_failed', 'payment_rejected', 'refund_evidence_recorded', 'refunded', 'expired', 'cancelled']);
+const attention = new Set(['failed', 'rejected', 'suspended', 'payment_failed', 'payment_rejected', 'refund_evidence_recorded', 'refunded', 'expired', 'cancelled']);
 const pending = new Set(['pending', 'pending_payment', 'awaiting_assignment', 'cancellation_requested']);
 
 export function StatusPill({ value }: { value: string }) {

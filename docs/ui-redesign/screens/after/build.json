@@ -1,0 +1,19 @@
+{
+  "screen": "Home",
+  "assets": [
+    {
+      "asset": "assets/app-CaCT-Urq.css",
+      "sha256": "e4928e323fa8c1ba8ee8fee6f4e8a82ded73e47ece28cb5d1c4c7b6b9093658b"
+    },
+    {
+      "asset": "assets/app-CPkcCeA1.js",
+      "sha256": "9d8bbc3297960df5161c42502f1ea1866b99ac268115633af9ce4b29a0b9110d"
+    },
+    {
+      "asset": "assets/Home-nRIZT0YK.js",
+      "sha256": "0af266c51b659df9523ec254cca35f91d71389f1dbc66dd07ac423b78bc0086b"
+    }
+  ],
+  "playwright": "1.65.1",
+  "axeCore": "4.14.1"
+}

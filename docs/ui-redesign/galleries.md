@@ -1,0 +1,74 @@
+# Before and after galleries
+
+Each cell opens a contact sheet. The first row of every sheet is English light, the second English dark, the third Amharic light and the fourth Amharic dark. Each row progresses from 390 to 768 to 1440 CSS pixels. Dynamic references and timestamps in account and operations examples use masked synthetic data.
+
+| Screen or state | Original viewport | Final viewport | Final full page |
+|---|---|---|---|
+| home | [Before](screens/before/gallery/home.webp) | [After](screens/after/gallery/home.webp) | [All content](screens/after/full-gallery/home.webp) |
+| shop | [Before](screens/before/gallery/shop.webp) | [After](screens/after/gallery/shop.webp) | [All content](screens/after/full-gallery/shop.webp) |
+| digital | [Before](screens/before/gallery/digital.webp) | [After](screens/after/gallery/digital.webp) | [All content](screens/after/full-gallery/digital.webp) |
+| services | [Before](screens/before/gallery/services.webp) | [After](screens/after/gallery/services.webp) | [All content](screens/after/full-gallery/services.webp) |
+| search | [Before](screens/before/gallery/search.webp) | [After](screens/after/gallery/search.webp) | [All content](screens/after/full-gallery/search.webp) |
+| search-empty | [Before](screens/before/gallery/search-empty.webp) | [After](screens/after/gallery/search-empty.webp) | [All content](screens/after/full-gallery/search-empty.webp) |
+| category | [Before](screens/before/gallery/category.webp) | [After](screens/after/gallery/category.webp) | [All content](screens/after/full-gallery/category.webp) |
+| bundles | [Before](screens/before/gallery/bundles.webp) | [After](screens/after/gallery/bundles.webp) | [All content](screens/after/full-gallery/bundles.webp) |
+| physical | [Before](screens/before/gallery/physical.webp) | [After](screens/after/gallery/physical.webp) | [All content](screens/after/full-gallery/physical.webp) |
+| digital-detail | [Before](screens/before/gallery/digital-detail.webp) | [After](screens/after/gallery/digital-detail.webp) | [All content](screens/after/full-gallery/digital-detail.webp) |
+| service | [Before](screens/before/gallery/service.webp) | [After](screens/after/gallery/service.webp) | [All content](screens/after/full-gallery/service.webp) |
+| bundle | [Before](screens/before/gallery/bundle.webp) | [After](screens/after/gallery/bundle.webp) | [All content](screens/after/full-gallery/bundle.webp) |
+| cart-empty | [Before](screens/before/gallery/cart-empty.webp) | [After](screens/after/gallery/cart-empty.webp) | [All content](screens/after/full-gallery/cart-empty.webp) |
+| checkout-empty | [Before](screens/before/gallery/checkout-empty.webp) | [After](screens/after/gallery/checkout-empty.webp) | [All content](screens/after/full-gallery/checkout-empty.webp) |
+| about | [Before](screens/before/gallery/about.webp) | [After](screens/after/gallery/about.webp) | [All content](screens/after/full-gallery/about.webp) |
+| contact | [Before](screens/before/gallery/contact.webp) | [After](screens/after/gallery/contact.webp) | [All content](screens/after/full-gallery/contact.webp) |
+| privacy | [Before](screens/before/gallery/privacy.webp) | [After](screens/after/gallery/privacy.webp) | [All content](screens/after/full-gallery/privacy.webp) |
+| support | [Before](screens/before/gallery/support.webp) | [After](screens/after/gallery/support.webp) | [All content](screens/after/full-gallery/support.webp) |
+| login | [Before](screens/before/gallery/login.webp) | [After](screens/after/gallery/login.webp) | [All content](screens/after/full-gallery/login.webp) |
+| register | [Before](screens/before/gallery/register.webp) | [After](screens/after/gallery/register.webp) | [All content](screens/after/full-gallery/register.webp) |
+| forgot | [Before](screens/before/gallery/forgot.webp) | [After](screens/after/gallery/forgot.webp) | [All content](screens/after/full-gallery/forgot.webp) |
+| reset | [Before](screens/before/gallery/reset.webp) | [After](screens/after/gallery/reset.webp) | [All content](screens/after/full-gallery/reset.webp) |
+| affiliate-public | [Before](screens/before/gallery/affiliate-public.webp) | [After](screens/after/gallery/affiliate-public.webp) | [All content](screens/after/full-gallery/affiliate-public.webp) |
+| spin-public | [Before](screens/before/gallery/spin-public.webp) | [After](screens/after/gallery/spin-public.webp) | [All content](screens/after/full-gallery/spin-public.webp) |
+| cart | [Before](screens/before/gallery/cart.webp) | [After](screens/after/gallery/cart.webp) | [All content](screens/after/full-gallery/cart.webp) |
+| checkout | [Before](screens/before/gallery/checkout.webp) | [After](screens/after/gallery/checkout.webp) | [All content](screens/after/full-gallery/checkout.webp) |
+| checkout-outside | [Before](screens/before/gallery/checkout-outside.webp) | [After](screens/after/gallery/checkout-outside.webp) | [All content](screens/after/full-gallery/checkout-outside.webp) |
+| verify-email | [Before](screens/before/gallery/verify-email.webp) | [After](screens/after/gallery/verify-email.webp) | [All content](screens/after/full-gallery/verify-email.webp) |
+| challenge | [Before](screens/before/gallery/challenge.webp) | [After](screens/after/gallery/challenge.webp) | [All content](screens/after/full-gallery/challenge.webp) |
+| challenge-recovery | [Before](screens/before/gallery/challenge-recovery.webp) | [After](screens/after/gallery/challenge-recovery.webp) | [All content](screens/after/full-gallery/challenge-recovery.webp) |
+| confirm-password | [Before](screens/before/gallery/confirm-password.webp) | [After](screens/after/gallery/confirm-password.webp) | [All content](screens/after/full-gallery/confirm-password.webp) |
+| account | [Before](screens/before/gallery/account.webp) | [After](screens/after/gallery/account.webp) | [All content](screens/after/full-gallery/account.webp) |
+| profile | [Before](screens/before/gallery/profile.webp) | [After](screens/after/gallery/profile.webp) | [All content](screens/after/full-gallery/profile.webp) |
+| appearance | [Before](screens/before/gallery/appearance.webp) | [After](screens/after/gallery/appearance.webp) | [All content](screens/after/full-gallery/appearance.webp) |
+| security | [Before](screens/before/gallery/security.webp) | [After](screens/after/gallery/security.webp) | [All content](screens/after/full-gallery/security.webp) |
+| order-pending | [Before](screens/before/gallery/order-pending.webp) | [After](screens/after/gallery/order-pending.webp) | [All content](screens/after/full-gallery/order-pending.webp) |
+| order-manual | [Before](screens/before/gallery/order-manual.webp) | [After](screens/after/gallery/order-manual.webp) | [All content](screens/after/full-gallery/order-manual.webp) |
+| order-verified | [Before](screens/before/gallery/order-verified.webp) | [After](screens/after/gallery/order-verified.webp) | [All content](screens/after/full-gallery/order-verified.webp) |
+| guest-order | [Before](screens/before/gallery/guest-order.webp) | [After](screens/after/gallery/guest-order.webp) | [All content](screens/after/full-gallery/guest-order.webp) |
+| affiliate-dashboard | [Before](screens/before/gallery/affiliate-dashboard.webp) | [After](screens/after/gallery/affiliate-dashboard.webp) | [All content](screens/after/full-gallery/affiliate-dashboard.webp) |
+| spin-customer | [Before](screens/before/gallery/spin-customer.webp) | [After](screens/after/gallery/spin-customer.webp) | [All content](screens/after/full-gallery/spin-customer.webp) |
+| delivery | [Before](screens/before/gallery/delivery.webp) | [After](screens/after/gallery/delivery.webp) | [All content](screens/after/full-gallery/delivery.webp) |
+| owner | [Before](screens/before/gallery/owner.webp) | [After](screens/after/gallery/owner.webp) | [All content](screens/after/full-gallery/owner.webp) |
+| operations | [Before](screens/before/gallery/operations.webp) | [After](screens/after/gallery/operations.webp) | [All content](screens/after/full-gallery/operations.webp) |
+| owner-orders | [Before](screens/before/gallery/owner-orders.webp) | [After](screens/after/gallery/owner-orders.webp) | [All content](screens/after/full-gallery/owner-orders.webp) |
+| owner-order | [Before](screens/before/gallery/owner-order.webp) | [After](screens/after/gallery/owner-order.webp) | [All content](screens/after/full-gallery/owner-order.webp) |
+| owner-review | [Before](screens/before/gallery/owner-review.webp) | [After](screens/after/gallery/owner-review.webp) | [All content](screens/after/full-gallery/owner-review.webp) |
+| owner-reports | [Before](screens/before/gallery/owner-reports.webp) | [After](screens/after/gallery/owner-reports.webp) | [All content](screens/after/full-gallery/owner-reports.webp) |
+| owner-products | [Before](screens/before/gallery/owner-products.webp) | [After](screens/after/gallery/owner-products.webp) | [All content](screens/after/full-gallery/owner-products.webp) |
+| owner-bundles | [Before](screens/before/gallery/owner-bundles.webp) | [After](screens/after/gallery/owner-bundles.webp) | [All content](screens/after/full-gallery/owner-bundles.webp) |
+| owner-promotions | [Before](screens/before/gallery/owner-promotions.webp) | [After](screens/after/gallery/owner-promotions.webp) | [All content](screens/after/full-gallery/owner-promotions.webp) |
+| owner-files | [Before](screens/before/gallery/owner-files.webp) | [After](screens/after/gallery/owner-files.webp) | [All content](screens/after/full-gallery/owner-files.webp) |
+| owner-zones | [Before](screens/before/gallery/owner-zones.webp) | [After](screens/after/gallery/owner-zones.webp) | [All content](screens/after/full-gallery/owner-zones.webp) |
+| owner-homepage | [Before](screens/before/gallery/owner-homepage.webp) | [After](screens/after/gallery/owner-homepage.webp) | [All content](screens/after/full-gallery/owner-homepage.webp) |
+| owner-affiliates | [Before](screens/before/gallery/owner-affiliates.webp) | [After](screens/after/gallery/owner-affiliates.webp) | [All content](screens/after/full-gallery/owner-affiliates.webp) |
+| owner-commissions | [Before](screens/before/gallery/owner-commissions.webp) | [After](screens/after/gallery/owner-commissions.webp) | [All content](screens/after/full-gallery/owner-commissions.webp) |
+| owner-prizes | [Before](screens/before/gallery/owner-prizes.webp) | [After](screens/after/gallery/owner-prizes.webp) | [All content](screens/after/full-gallery/owner-prizes.webp) |
+| owner-redemptions | [Before](screens/before/gallery/owner-redemptions.webp) | [After](screens/after/gallery/owner-redemptions.webp) | [All content](screens/after/full-gallery/owner-redemptions.webp) |
+| owner-settings | [Before](screens/before/gallery/owner-settings.webp) | [After](screens/after/gallery/owner-settings.webp) | [All content](screens/after/full-gallery/owner-settings.webp) |
+| owner-staff | [Before](screens/before/gallery/owner-staff.webp) | [After](screens/after/gallery/owner-staff.webp) | [All content](screens/after/full-gallery/owner-staff.webp) |
+| owner-history | [Before](screens/before/gallery/owner-history.webp) | [After](screens/after/gallery/owner-history.webp) | [All content](screens/after/full-gallery/owner-history.webp) |
+| owner-jobs | [Before](screens/before/gallery/owner-jobs.webp) | [After](screens/after/gallery/owner-jobs.webp) | [All content](screens/after/full-gallery/owner-jobs.webp) |
+| error-403 | [Before](screens/before/gallery/error-403.webp) | [After](screens/after/gallery/error-403.webp) | [All content](screens/after/full-gallery/error-403.webp) |
+| error-404 | [Before](screens/before/gallery/error-404.webp) | [After](screens/after/gallery/error-404.webp) | [All content](screens/after/full-gallery/error-404.webp) |
+| error-419 | [Before](screens/before/gallery/error-419.webp) | [After](screens/after/gallery/error-419.webp) | [All content](screens/after/full-gallery/error-419.webp) |
+| error-429 | [Before](screens/before/gallery/error-429.webp) | [After](screens/after/gallery/error-429.webp) | [All content](screens/after/full-gallery/error-429.webp) |
+| error-500 | [Before](screens/before/gallery/error-500.webp) | [After](screens/after/gallery/error-500.webp) | [All content](screens/after/full-gallery/error-500.webp) |
+| error-503 | [Before](screens/before/gallery/error-503.webp) | [After](screens/after/gallery/error-503.webp) | [All content](screens/after/full-gallery/error-503.webp) |

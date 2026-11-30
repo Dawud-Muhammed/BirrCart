@@ -55,7 +55,7 @@ export default function Spin({
                 <div className="bc-program-grid">
                     <section className="bc-card bc-spin">
                         <div aria-hidden="true" className="bc-wheel">
-                            <Gift size={42} />
+                            <Gift aria-hidden="true" />
                         </div>
                         <h2>{t('Your free spin', 'የእርስዎ ነፃ ዕድል')}</h2>
                         <p>

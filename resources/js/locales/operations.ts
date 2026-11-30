@@ -41,6 +41,8 @@ const amharic: Record<string, string> = {
     "Sales group": "የሽያጭ ምድብ",
     "Sales (ETB)": "ሽያጭ (ብር)",
     chapa: "ቻፓ",
+    reward: "የሽልማት ክፍያ",
+    store: "የሱቁ ሽልማት",
     manual: "የባንክ ዝውውር",
     demo: "ማሳያ",
     sandbox: "የሙከራ ክፍያ",

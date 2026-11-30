@@ -5,6 +5,8 @@ export const securityAm: Record<string, string> = {
     "Passkey not recognized. It may have been removed from your account.": "የመግቢያ ቁልፉ አልታወቀም። ከመለያዎ ተሰርዞ ሊሆን ይችላል።",
     "Password updated.": "የይለፍ ቃልዎ ተዘምኗል።",
     "Profile updated.": "የመገለጫ መረጃዎ ተዘምኗል።",
+    "Unable to verify passkey. Please try again.": "የመግቢያ ቁልፉን ማረጋገጥ አልተቻለም። እባክዎ ደግመው ይሞክሩ።",
+    "Unable to register this passkey.": "ይህን የመግቢያ ቁልፍ መመዝገብ አልተቻለም።",
     Passkeys: "የመግቢያ ቁልፎች",
     "Manage your passkeys for passwordless sign-in": "ያለይለፍ ቃል ለመግባት የሚጠቀሙባቸውን ቁልፎች ያስተዳድሩ።",
     "No passkeys yet": "እስካሁን የመግቢያ ቁልፍ አልጨመሩም",

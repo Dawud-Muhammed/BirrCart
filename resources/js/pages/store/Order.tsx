@@ -167,6 +167,8 @@ export default function Order({
                                                     "ለግምገማ የዝውውር መለያ",
                                                 )}
                                                 <input
+                                                    aria-invalid={!!evidence.errors.evidence}
+                                                    aria-describedby={evidence.errors.evidence ? "reference-error" : undefined}
                                                     minLength={3}
                                                     maxLength={300}
                                                     required
@@ -194,8 +196,8 @@ export default function Order({
                                                     )}
                                                 </p>
                                             )}
-                                            {Object.values(evidence.errors).map((v) => (
-                                                <p key={v} className="bc-error">
+                                            {Object.entries(evidence.errors).map(([key, v]) => (
+                                                <p key={key} id={key === "evidence" ? "reference-error" : undefined} role="alert" className="bc-error">
                                                     {v}
                                                 </p>
                                             ))}
@@ -206,7 +208,7 @@ export default function Order({
                             {Object.values(pay.errors)
                                 .filter((v): v is string => typeof v === "string")
                                 .map((v) => (
-                                    <p key={v} className="bc-error">
+                                    <p key={v} role="alert" className="bc-error">
                                         {v}
                                     </p>
                                 ))}

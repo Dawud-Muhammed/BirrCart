@@ -1,3 +1,4 @@
+import AlertError from "@/components/alert-error";
 import { useAccountText } from "@/locales/account";
 import { Form } from "@inertiajs/react";
 import { ShieldCheck } from "lucide-react";
@@ -63,10 +64,19 @@ export default function ManageTwoFactor(props: Props) {
 
                     <div className="relative inline">
                         <Form {...disable.form()}>
-                            {({ processing }) => (
-                                <Button variant="destructive" type="submit" disabled={processing}>
-                                    {msg("Disable 2FA")}
-                                </Button>
+                            {({ processing, errors: actionErrors }) => (
+                                <>
+                                    <Button
+                                        variant="destructive"
+                                        type="submit"
+                                        disabled={processing}
+                                    >
+                                        {msg("Disable 2FA")}
+                                    </Button>
+                                    {Object.keys(actionErrors).length > 0 && (
+                                        <AlertError errors={Object.values(actionErrors)} />
+                                    )}
+                                </>
                             )}
                         </Form>
                     </div>
@@ -93,10 +103,15 @@ export default function ManageTwoFactor(props: Props) {
                             </Button>
                         ) : (
                             <Form {...enable.form()} onSuccess={() => setShowSetupModal(true)}>
-                                {({ processing }) => (
-                                    <Button type="submit" disabled={processing}>
-                                        {msg("Enable 2FA")}
-                                    </Button>
+                                {({ processing, errors: actionErrors }) => (
+                                    <>
+                                        <Button type="submit" disabled={processing}>
+                                            {msg("Enable 2FA")}
+                                        </Button>
+                                        {Object.keys(actionErrors).length > 0 && (
+                                            <AlertError errors={Object.values(actionErrors)} />
+                                        )}
+                                    </>
                                 )}
                             </Form>
                         )}

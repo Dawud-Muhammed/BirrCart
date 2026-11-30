@@ -18,11 +18,11 @@ body { font-family: var(--bc-sans); background: var(--bc-paper); color: var(--bc
 .bc-tools button { padding-inline: var(--bc-s2); }
 .bc-tools .bc-theme { width: var(--bc-target); justify-content: center; }
 .bc-header { gap: var(--bc-s5); min-height: calc(var(--bc-target) + var(--bc-s7)); }
-.bc-store .bc-masthead { border-bottom: 1px solid var(--bc-rule); }
+.bc-store .bc-masthead { border-bottom: var(--bc-border-width) solid var(--bc-rule); }
 .bc-brand { color: var(--bc-ink) !important; font: 750 var(--bc-logo-size)/1 var(--bc-display); letter-spacing: var(--bc-tight); align-items: center; gap: var(--bc-s2); }
 .bc-logomark { width: var(--bc-s8); height: var(--bc-s8); display: grid; place-items: center; font: 700 var(--bc-text-xl)/1 var(--bc-sans);
     letter-spacing: normal; color: var(--bc-on-forest); background: var(--bc-forest); border-radius: var(--bc-radius-card) 0 var(--bc-radius-card) 0; }
-.bc-global-search { flex: 1 1 auto; min-width: 0; max-width: 19rem; display: flex; align-items: center; background: var(--bc-cream); border: 1px solid var(--bc-rule); border-radius: var(--bc-radius-pill); padding-left: var(--bc-s4); }
+.bc-global-search { flex: 1 1 auto; min-width: 0; max-width: 19rem; display: flex; align-items: center; background: var(--bc-cream); border: var(--bc-border-width) solid var(--bc-rule); border-radius: var(--bc-radius-pill); padding-left: var(--bc-s4); }
 .bc-global-search input { min-width: 0; width: 100%; border: 0; padding: 0; background: transparent; color: var(--bc-ink); font: inherit; }
 .bc-global-search input::placeholder { color: var(--bc-muted); opacity: 1; }
 .bc-global-search button, .bc-icon { display: inline-grid; place-items: center; width: var(--bc-target); height: var(--bc-target); min-width: var(--bc-target); border-radius: var(--bc-radius-input); }
@@ -57,7 +57,7 @@ body { font-family: var(--bc-sans); background: var(--bc-paper); color: var(--bc
 .bc-state[data-tone=attention] { background: var(--bc-error-tint); color: var(--bc-error); }
 .bc-state[data-tone=waiting] { background: var(--bc-wait-tint); color: var(--bc-wait); }
 .bc-empty-state { padding: var(--bc-s7); display: grid; justify-items: start; gap: var(--bc-s3); background: var(--bc-cream); border-radius: var(--bc-radius-card); }
-.bc-stepper { display: inline-flex; align-items: center; border: 1px solid var(--bc-field-edge); width: max-content; border-radius: var(--bc-radius-input); }
+.bc-stepper { display: inline-flex; align-items: center; border: var(--bc-border-width) solid var(--bc-field-edge); width: max-content; border-radius: var(--bc-radius-input); }
 .bc-stepper button { display: grid; place-items: center; width: var(--bc-target); height: var(--bc-target); }
 .bc-stepper button:disabled { cursor: default; opacity: .5; }
 .bc-stepper output { min-width: var(--bc-s5); text-align: center; font-variant-numeric: tabular-nums; }
@@ -96,3 +96,37 @@ body { font-family: var(--bc-sans); background: var(--bc-paper); color: var(--bc
     display: inline-flex; align-items: center; min-height: var(--bc-target); min-width: var(--bc-target);
 }
 .bc-top, .bc-footer, .ops-panel[data-variant=highlight] { --bc-focus: var(--bc-gold); }
+
+.bc-finder .bc-field :is(input,select,textarea), .bc-store :is(.bc-field input,.bc-field select,.bc-field textarea,.bc-input), .bc-global-search { border-color: var(--bc-field-edge); }
+.bc-store :is(input,textarea)::placeholder { color: var(--bc-muted); opacity: 1; }
+.bc-store summary:focus-visible, .bc-store [tabindex]:focus-visible { outline: medium solid var(--bc-focus); outline-offset: var(--bc-s1); }
+.bc-store summary { min-height: var(--bc-target); align-content: center; }
+.bc-store [data-slot=checkbox] {
+    display: inline-grid; place-items: center; position: relative;
+    inline-size: var(--bc-target); block-size: var(--bc-target); min-inline-size: var(--bc-target);
+    background: transparent; border: 0; box-shadow: none;
+}
+.bc-store [data-slot=checkbox]::before {
+    content: ''; grid-area: 1 / 1; inline-size: var(--bc-icon); block-size: var(--bc-icon);
+    border: var(--bc-border-width) solid var(--bc-field-edge); border-radius: var(--bc-radius-input); background: var(--bc-surface);
+}
+.bc-store [data-slot=checkbox][data-state=checked]::before { background: var(--bc-green); border-color: var(--bc-green); }
+.bc-store [data-slot=checkbox-indicator] { grid-area: 1 / 1; position: relative; color: var(--bc-on-green); }
+
+:where(.bc-store, .bc-drawer) svg.lucide:is([width="15"], [width="16"]) {
+    width: var(--bc-icon-sm);
+    height: var(--bc-icon-sm);
+}
+:where(.bc-store, .bc-drawer) svg.lucide[width="18"] {
+    width: var(--bc-icon);
+    height: var(--bc-icon);
+}
+
+/* Pending states remain visible when their initial feedback has ended. */
+.animate-spin, .animate-pulse {
+    animation-duration: var(--bc-slow);
+    animation-iteration-count: 3;
+}
+@media (prefers-reduced-motion: reduce) {
+    .animate-spin, .animate-pulse { animation: none; }
+}

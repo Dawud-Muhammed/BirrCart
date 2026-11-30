@@ -67,12 +67,14 @@ export default function Security(props: Props) {
                                     id="current_password"
                                     ref={currentPasswordInput}
                                     name="current_password"
+                                    aria-invalid={!!errors.current_password}
+                                    aria-describedby={errors.current_password ? "security-current_password-error" : undefined}
                                     className="mt-1 block w-full"
                                     autoComplete="current-password"
                                     placeholder={msg("Current password")}
                                 />
 
-                                <InputError message={errors.current_password} />
+                                <InputError id="security-current_password-error" message={errors.current_password} />
                             </div>
 
                             <div className="grid gap-2">
@@ -82,13 +84,15 @@ export default function Security(props: Props) {
                                     id="password"
                                     ref={passwordInput}
                                     name="password"
+                                    aria-invalid={!!errors.password}
+                                    aria-describedby={errors.password ? "security-password-error" : undefined}
                                     className="mt-1 block w-full"
                                     autoComplete="new-password"
                                     placeholder={msg("New password")}
                                     passwordrules={props.passwordRules}
                                 />
 
-                                <InputError message={errors.password} />
+                                <InputError id="security-password-error" message={errors.password} />
                             </div>
 
                             <div className="grid gap-2">
@@ -97,6 +101,8 @@ export default function Security(props: Props) {
                                 <PasswordInput
                                     id="password_confirmation"
                                     name="password_confirmation"
+                                    aria-invalid={!!errors.password_confirmation}
+                                    aria-describedby={errors.password_confirmation ? "security-password_confirmation-error" : undefined}
                                     className="mt-1 block w-full"
                                     autoComplete="new-password"
                                     placeholder={msg("Confirm password")}
@@ -104,7 +110,7 @@ export default function Security(props: Props) {
                                 />
 
                                 <InputError
-                                    message={errors.password_confirmation}
+                                    id="security-password_confirmation-error" message={errors.password_confirmation}
                                 />
                             </div>
 

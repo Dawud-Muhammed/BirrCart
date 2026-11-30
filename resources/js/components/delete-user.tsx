@@ -28,8 +28,8 @@ export default function DeleteUser() {
                 title={msg("Delete account")}
                 description={msg("Close your login and remove your profile details")}
             />
-            <div className="space-y-4 rounded-lg border border-red-100 bg-red-50 p-4 dark:border-red-200/10 dark:bg-red-700/10">
-                <div className="relative space-y-0.5 text-red-600 dark:text-red-100">
+            <div className="bc-danger-notice space-y-4">
+                <div className="space-y-0.5">
                     <p className="font-medium">{msg("Warning")}</p>
                     <p className="text-sm">
                         {msg("Please proceed with caution, this cannot be undone.")}
@@ -71,12 +71,21 @@ export default function DeleteUser() {
                                         <PasswordInput
                                             id="password"
                                             name="password"
+                                            aria-invalid={!!errors.password}
+                                            aria-describedby={
+                                                errors.password
+                                                    ? "delete-user-password-error"
+                                                    : undefined
+                                            }
                                             ref={passwordInput}
                                             placeholder={msg("Password")}
                                             autoComplete="current-password"
                                         />
 
-                                        <InputError message={errors.password} />
+                                        <InputError
+                                            id="delete-user-password-error"
+                                            message={errors.password}
+                                        />
                                     </div>
 
                                     <DialogFooter className="gap-2">

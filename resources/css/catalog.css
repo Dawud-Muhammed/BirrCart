@@ -44,7 +44,7 @@
     place-items: center;
     inline-size: var(--bc-target);
     min-block-size: var(--bc-target);
-    border: 1px solid var(--bc-rule);
+    border: var(--bc-border-width) solid var(--bc-rule);
     border-radius: var(--bc-radius-pill);
     color: var(--bc-ink);
 }

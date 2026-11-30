@@ -36,12 +36,14 @@ export default function ConfirmPassword() {
                             <PasswordInput
                                 id="password"
                                 name="password"
+                                aria-invalid={!!errors.password}
+                                aria-describedby={errors.password ? "confirm-password-password-error" : undefined}
                                 placeholder={msg("Password")}
                                 autoComplete="current-password"
                                 autoFocus
                             />
 
-                            <InputError message={errors.password} />
+                            <InputError id="confirm-password-password-error" message={errors.password} />
                         </div>
 
                         <div className="flex items-center">

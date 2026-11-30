@@ -79,15 +79,20 @@ export default function TwoFactorRecoveryCodes({
                             options={{ preserveScroll: true }}
                             onSuccess={fetchRecoveryCodes}
                         >
-                            {({ processing }) => (
-                                <Button
-                                    variant="secondary"
-                                    type="submit"
-                                    disabled={processing}
-                                    aria-describedby="regenerate-warning"
-                                >
-                                    <RefreshCw /> {msg("Regenerate codes")}
-                                </Button>
+                            {({ processing, errors: actionErrors }) => (
+                                <>
+                                    <Button
+                                        variant="secondary"
+                                        type="submit"
+                                        disabled={processing}
+                                        aria-describedby="regenerate-warning"
+                                    >
+                                        <RefreshCw /> {msg("Regenerate codes")}
+                                    </Button>
+                                    {Object.keys(actionErrors).length > 0 && (
+                                        <AlertError errors={Object.values(actionErrors)} />
+                                    )}
+                                </>
                             )}
                         </Form>
                     )}

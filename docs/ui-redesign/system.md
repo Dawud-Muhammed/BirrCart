@@ -7,3 +7,17 @@ The palette, theme aliases, type scale, container widths, responsive scale, spac
 Shared React primitives live in `resources/js/components/store/system.tsx` and `components/ui`. The shell provides search, navigation, language, theme, account, cart and conditional support contacts. The same formatted amount, status, heading, empty result, stepper and activity choices are used through discovery, purchase and fulfillment. Forms use native controls or the existing Radix primitives. Receipt and staff workspaces favor an easy-to-read amount, clear status and long labels that wrap.
 
 No UI package, animation library or runtime font service was added.
+
+## Components in use
+
+| Need | Implementation |
+|---|---|
+| Primary, secondary and destructive actions | The store action classes and shared Radix-compatible Button use semantic foreground, surface, border and focus tokens. Destructive confirmations retain their existing wording. |
+| Fields and errors | FormField associates the native control and its label. Shared Input, Select, Checkbox, PasswordInput and InputError handle identity and account forms. Existing Inertia forms retain values on validation failures. |
+| Commerce cards and details | ProductCard owns the image, kind, name, amount and optional offer. Price and the store context use the same ETB formatter. QuantityStepper observes the caller’s limits and exposes both controls by name. |
+| Navigation and headings | The shell, page and section headings, breadcrumbs, SectionTabs and catalog pagination retain ordinary links and real destinations. The mobile drawer uses Radix dialog focus management. |
+| Feedback | The status label, icon and tone are shared between receipts and operations. Timeline, inline alerts, Toast, Skeleton and empty-state components cover progress, validation and loading. |
+| Operational density | The same shell holds the merchant sections and delivery workspaces. FormField and tables with row and column headers group operational data. |
+| Motion | Home uses the photo mask and seal, shop shelves settle, multiple packs can stack, and the category strip supports explicit controls and focus. Reduced-motion preferences use static content. The count responds once to an increase. |
+
+The token check in the browser suite scans handwritten presentation CSS and React source. It flags hard-coded hex colors, individual text sizes and arbitrary Tailwind design values. The existing CI browser command runs it with the other acceptance tests. [Home, digital detail and order examples](screens/phases/phase2/after/gallery/)
