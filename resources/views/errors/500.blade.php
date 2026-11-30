@@ -1,0 +1,1 @@
+@include('errors.store', ['code' => 500, 'en' => 'We could not load this page', 'am' => 'ገጹን መክፈት አልቻልንም', 'hint' => 'Try again shortly. If you were checking out, review your order before attempting another payment.', 'hintAm' => 'ትንሽ ቆይተው ይሞክሩ። ከመክፈልዎ በፊት ትዕዛዝዎን ያረጋግጡ።'])

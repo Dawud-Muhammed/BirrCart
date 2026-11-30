@@ -14,7 +14,11 @@ final class StoreDemoSeeder extends Seeder
         if (! app()->environment(['local', 'testing', 'staging'])) {
             throw new \RuntimeException('Demo inventory may only be seeded locally, in tests or staging.');
         }
-        DB::transaction(function (): void {
+        $disk = config('filesystems.default');
+        if (! in_array($disk, ['local', 's3'], true)) {
+            throw new \RuntimeException('Demo files require a private local or S3 disk.');
+        }
+        DB::transaction(function () use ($disk): void {
             $notebook = $this->add('studio-notebook', 'Studio Notes', 'ስቱዲዮ ማስታወሻ', 'physical', 'Stationery', 45000,
                 'A forest-green clothbound A5 notebook with cream lined pages and a gold-stamped cover.',
                 'በጥቁር አረንጓዴ ጨርቅ የተሸፈነ፣ ባለመስመር ገጾችና ወርቃማ ሽፋን ያለው የA5 ማስታወሻ።', stock: 30);
@@ -35,11 +39,13 @@ final class StoreDemoSeeder extends Seeder
                 $ids[$slug] = $id;
                 $path = 'catalog/demo/'.$slug.'.pdf';
                 $bytes = file_get_contents(database_path('demo/'.$slug.'.pdf'));
-                if ($bytes === false || ! Storage::disk('local')->put($path, $bytes)) {
+                if ($bytes === false || ! Storage::disk($disk)->put($path, $bytes, ['visibility' => 'private'])) {
                     throw new \RuntimeException('Could not seed the private sample PDF.');
                 }
                 if (! DB::table('digital_files')->where('product_id', $id)->where('path', $path)->exists()) {
-                    DB::table('digital_files')->insert(['product_id' => $id, 'disk' => 'local', 'path' => $path, 'name' => $name.'.pdf', 'active' => true, 'created_at' => now(), 'updated_at' => now()]);
+                    DB::table('digital_files')->insert(['product_id' => $id, 'disk' => $disk, 'path' => $path, 'name' => $name.'.pdf', 'active' => true, 'created_at' => now(), 'updated_at' => now()]);
+                } else {
+                    DB::table('digital_files')->where('product_id', $id)->where('path', $path)->where('disk', '!=', $disk)->update(['disk' => $disk, 'updated_at' => now()]);
                 }
             }
             if (! isset($ids['weekly-planner'], $ids['content-calendar'], $ids['stock-worksheet'])) {

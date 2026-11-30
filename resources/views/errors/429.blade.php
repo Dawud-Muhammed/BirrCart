@@ -1,0 +1,1 @@
+@include('errors.store', ['code' => 429, 'en' => 'Please try again shortly', 'am' => 'ትንሽ ቆይተው ይሞክሩ', 'hint' => 'Too many requests arrived at once. Give the store a moment.', 'hintAm' => 'ብዙ ጥያቄዎች በአንድ ጊዜ ደርሰዋል።'])

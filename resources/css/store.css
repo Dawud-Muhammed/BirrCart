@@ -1120,3 +1120,21 @@
         transition: none !important;
     }
 }
+.bc-theme .bc-theme-sun,
+.dark .bc-theme .bc-theme-moon {
+    display: none;
+}
+.dark .bc-theme .bc-theme-sun {
+    display: block;
+}
+@media (max-width: 460px) {
+    .bc-bag-word {
+        display: none;
+    }
+    .bc-header {
+        gap: 0.35rem;
+    }
+    .bc-bag {
+        padding-inline: 0.5rem;
+    }
+}

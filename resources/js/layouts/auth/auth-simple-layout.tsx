@@ -1,3 +1,4 @@
+import { useAccountText } from '@/locales/account';
 import { Link } from '@inertiajs/react';
 import AppLogoIcon from '@/components/app-logo-icon';
 import { home } from '@/routes';
@@ -8,6 +9,7 @@ export default function AuthSimpleLayout({
     title,
     description,
 }: AuthLayoutProps) {
+    const msg = useAccountText();
     return (
         <div className="flex min-h-svh flex-col items-center justify-center gap-6 bg-background p-6 md:p-10">
             <div className="w-full max-w-sm">
@@ -24,9 +26,9 @@ export default function AuthSimpleLayout({
                         </Link>
 
                         <div className="space-y-2 text-center">
-                            <h1 className="text-xl font-medium">{title}</h1>
+                            <h1 className="text-xl font-medium">{msg(title)}</h1>
                             <p className="text-center text-sm text-muted-foreground">
-                                {description}
+                                {msg(description)}
                             </p>
                         </div>
                     </div>

@@ -9,6 +9,8 @@ use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Str;
 use Inertia\Inertia;
 use Inertia\Response;
 
@@ -50,9 +52,22 @@ class ProfileController extends Controller
     {
         $user = $request->user();
 
+        abort_if($user->role === 'owner', 403, __('Transfer store ownership before closing this account.'));
+        DB::transaction(function () use ($user) {
+            $user->forceFill([
+                'name' => 'Closed account', 'email' => 'closed-'.Str::uuid().'@invalid.example',
+                'password' => Str::random(80), 'remember_token' => null,
+                'role' => 'customer', 'two_factor_secret' => null, 'two_factor_recovery_codes' => null,
+                'two_factor_confirmed_at' => null, 'email_verified_at' => null,
+            ])->save();
+            $user->passkeys()->delete();
+            DB::table('sessions')->where('user_id', $user->id)->delete();
+            DB::table('affiliates')->where('user_id', $user->id)->update(['status' => 'suspended']);
+            DB::table('shipments')->where('staff_id', $user->id)->whereNotIn('status', ['delivered', 'cancelled'])
+                ->update(['staff_id' => null, 'status' => 'ready', 'updated_at' => now()]);
+            $user->delete();
+        });
         Auth::logout();
-
-        $user->delete();
 
         $request->session()->invalidate();
         $request->session()->regenerateToken();

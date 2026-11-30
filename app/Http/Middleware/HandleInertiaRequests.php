@@ -3,6 +3,7 @@
 namespace App\Http\Middleware;
 
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Inertia\Middleware;
 
 class HandleInertiaRequests extends Middleware
@@ -35,7 +36,7 @@ class HandleInertiaRequests extends Middleware
      */
     public function share(Request $request): array
     {
-        $settings = \Illuminate\Support\Facades\DB::table('program_settings')->where('id', 1)->firstOrFail();
+        $settings = DB::table('program_settings')->where('id', 1)->firstOrFail();
 
         return [
             ...parent::share($request),

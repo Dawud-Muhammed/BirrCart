@@ -1,0 +1,1 @@
+@include('errors.store', ['code' => 503, 'en' => 'The store is temporarily unavailable', 'am' => 'ሱቁ ለጊዜው አይገኝም', 'hint' => 'Please return shortly. Existing orders can be checked from your account once service resumes.', 'hintAm' => 'አገልግሎቱ ሲመለስ ትዕዛዞችዎን በመለያዎ ላይ ይመልከቱ።'])

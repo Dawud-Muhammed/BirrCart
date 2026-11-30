@@ -201,11 +201,8 @@ export function StoreLayout({
                                     updateAppearance(isDark ? 'light' : 'dark')
                                 }
                             >
-                                {isDark ? (
-                                    <Sun size={16} />
-                                ) : (
-                                    <Moon size={16} />
-                                )}
+                                <Sun size={16} className="bc-theme-sun" />
+                                <Moon size={16} className="bc-theme-moon" />
                             </button>
                         </div>
                     </div>

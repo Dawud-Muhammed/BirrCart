@@ -1,3 +1,4 @@
+import { useAccountText } from '@/locales/account';
 import AuthLayoutTemplate from '@/layouts/auth/auth-simple-layout';
 
 export default function AuthLayout({
@@ -9,8 +10,9 @@ export default function AuthLayout({
     description?: string;
     children: React.ReactNode;
 }) {
+    const msg = useAccountText();
     return (
-        <AuthLayoutTemplate title={title} description={description}>
+        <AuthLayoutTemplate title={msg(title)} description={msg(description)}>
             {children}
         </AuthLayoutTemplate>
     );

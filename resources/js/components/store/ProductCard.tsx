@@ -41,19 +41,38 @@ export function ProductImage({
             </div>
         );
     const hero = product.image === '/images/store/studio-desk-pack.webp';
+    const sample =
+        /^\/images\/store\/(studio-desk-pack|studio-notebook|brand-studio|weekly-planner|application-log|study-plan|content-calendar|client-brief|stock-worksheet)\.webp$/.test(
+            product.image,
+        );
+    const thumb = product.image.replace(/\.webp$/, '-thumb.webp');
+    const originalWidth = hero
+        ? 1440
+        : ['studio-notebook', 'brand-studio'].some((s) =>
+                product.image?.endsWith('/' + s + '.webp'),
+            )
+          ? 900
+          : 800;
+    const sourceSet = sample
+        ? [
+              thumb + ' 420w',
+              ...(hero
+                  ? ['/images/store/studio-desk-pack-small.webp 840w']
+                  : []),
+              product.image + ' ' + originalWidth + 'w',
+          ].join(', ')
+        : undefined;
     return (
         <img
-            src={
-                hero && !priority
-                    ? '/images/store/studio-desk-pack-small.webp'
-                    : product.image
-            }
-            srcSet={
-                hero
-                    ? '/images/store/studio-desk-pack-small.webp 840w, /images/store/studio-desk-pack.webp 1440w'
+            src={sample && !priority ? thumb : product.image}
+            srcSet={sourceSet}
+            sizes={
+                sample
+                    ? priority
+                        ? '(max-width: 650px) 100vw, 55vw'
+                        : '(max-width: 840px) 46vw, 31vw'
                     : undefined
             }
-            sizes={hero ? '(max-width: 700px) 100vw, 55vw' : undefined}
             alt={t(product.name, product.name_am)}
             loading={priority ? 'eager' : 'lazy'}
             fetchPriority={priority ? 'high' : undefined}

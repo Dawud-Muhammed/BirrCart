@@ -1,0 +1,1 @@
+@include('errors.store', ['code' => 419, 'en' => 'Your session expired', 'am' => 'የመግቢያ ጊዜዎ አልፏል', 'hint' => 'Refresh the page and sign in again. Check your orders before resubmitting a payment.', 'hintAm' => 'ገጹን ያድሱና በድጋሚ ይግቡ። ክፍያ ከመድገምዎ በፊት ትዕዛዞችዎን ይመልከቱ።'])
