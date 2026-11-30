@@ -3,6 +3,7 @@ import { readFile } from 'node:fs/promises';
 import { expect, test } from '@playwright/test';
 import type { Page } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
+import { formatAddis } from '../../resources/js/components/store/format';
 
 type Login = { email: string; password: string; recovery: string | null };
 
@@ -174,11 +175,15 @@ test('a referred mobile order unlocks the file and reaches delivered through sep
                         }
                     }
                 }, ref);
+                // Keep the localized date at a fixed width across runs and CI time zones.
+                await owner.locator('time').evaluateAll((timestamps, displayedDate) => {
+                    for (const element of timestamps) element.textContent = displayedDate;
+                }, formatAddis('2026-11-19T08:45:00Z', lang));
                 await expect(owner).toHaveScreenshot(
                     'owner-order-' + width + '-' + theme + suffix + '.png',
                     {
                         mask: [
-                            owner.locator('time, .ops-panel small'),
+                            owner.locator('.ops-panel small'),
                             owner.getByText(/^Last checked ·/),
                             owner
                                 .locator('.ops-panel li p')
