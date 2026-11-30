@@ -33,13 +33,14 @@ final class Chapa
             }
             DB::table('payment_attempts')->where('id', $attempt->id)->update(['initialization_requested_at' => now()]);
             $name = explode(' ', trim($order->name), 2);
+            $storeUrl = rtrim((string) config('app.url'), '/');
             try {
                 $response = $this->client($attempt)->post('transaction/initialize', [
                     'amount' => intdiv($order->total_minor, 100).'.'.str_pad((string) ($order->total_minor % 100), 2, '0', STR_PAD_LEFT),
                     'currency' => $order->currency, 'tx_ref' => $attempt->reference,
                     'email' => $order->email, 'first_name' => $name[0], 'last_name' => $name[1] ?? $name[0],
-                    'callback_url' => route('commerce.callback', $attempt->reference),
-                    'return_url' => route('commerce.order', $order->reference),
+                    'callback_url' => $storeUrl.route('commerce.callback', $attempt->reference, absolute: false),
+                    'return_url' => $storeUrl.route('commerce.order', $order->reference, absolute: false),
                 ]);
                 $url = $response->json('data.checkout_url');
                 if ($response->successful() && $response->json('status') === 'success' && is_string($url)

@@ -6,6 +6,7 @@ use App\Commerce\Checkout;
 use App\Commerce\OrderLifecycle;
 use App\Jobs\ReconcilePayment;
 use App\Models\User;
+use Illuminate\Http\Client\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Queue;
@@ -155,6 +156,7 @@ it('checks Chapa on the server and refuses mismatched, pending and unavailable r
 });
 
 it('closes hosted checkout after commit before releasing reserved inventory', function () {
+    config(['app.url' => 'https://shop.example.test/']);
     config(['commerce.chapa_enabled' => true, 'commerce.chapa_mode' => 'test', 'commerce.chapa_secret' => 'CHASECK_TEST-synthetic']);
     $customer = User::factory()->create();
     $owner = User::factory()->create(['role' => 'owner', 'two_factor_confirmed_at' => now()]);
@@ -170,6 +172,8 @@ it('closes hosted checkout after commit before releasing reserved inventory', fu
     $this->actingAs($customer)->post('/orders/'.$ref.'/pay')->assertRedirect('https://checkout.chapa.co/checkout/payment/synthetic');
     $this->post('/orders/'.$ref.'/pay')->assertRedirect('https://checkout.chapa.co/checkout/payment/synthetic');
     Http::assertSentCount(1);
+    Http::assertSent(fn (Request $request) => $request['callback_url'] === 'https://shop.example.test/payments/chapa/'.$ref.'/callback'
+        && $request['return_url'] === 'https://shop.example.test/orders/'.$ref);
     Queue::fake();
     $this->actingAs($owner)->withSession(['mfa.user_id' => $owner->id])->post('/owner/orders/'.$ref.'/close', ['action' => 'cancel', 'reason' => 'Customer requested cancellation'])->assertRedirect();
     expect(DB::table('orders')->value('status'))->toBe('pending_payment')->and(DB::table('products')->where('id', $this->physical)->value('stock'))->toBe(1);
