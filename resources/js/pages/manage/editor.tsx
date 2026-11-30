@@ -147,6 +147,7 @@ function catalogFields(
                     'weekly_pack',
                     'featured',
                     'recommended',
+                    'review',
                 ]),
                 product(options, 'Linked product', 'product_id', true),
                 text('title', 'Heading in English'),
@@ -164,7 +165,7 @@ function catalogFields(
                 text('name', 'Download filename including extension'),
                 {
                     key: 'file',
-                    label: 'Private file (up to 25 MB)',
+                    label: 'Private file (up to 4 MiB)',
                     type: 'file',
                 },
             ];

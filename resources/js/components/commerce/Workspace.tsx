@@ -71,6 +71,19 @@ export function Mutation({
 }
 
 const statusNames: Record<string, [string, string]> = {
+    order_created: ["Order placed", "ትዕዛዝ ተመዝግቧል"],
+    payment_verified: ["Payment verified", "ክፍያ ተረጋግጧል"],
+    payment_failed: ["Payment failed", "ክፍያው አልተሳካም"],
+    payment_rejected: ["Payment rejected", "ክፍያው ውድቅ ተደርጓል"],
+    cancellation_requested: ["Cancellation requested", "ስረዛ ተጠይቋል"],
+    assignment_changed: ["Delivery assignment changed", "የማድረስ ምደባው ተቀይሯል"],
+    awaiting_assignment: ["Awaiting assignment", "ምደባ በመጠበቅ ላይ"],
+    ready_for_delivery: ["Ready for delivery", "ለማድረስ ዝግጁ"],
+    service_processing: ["Service started", "አገልግሎት ተጀምሯል"],
+    service_completed: ["Service completed", "አገልግሎት ተጠናቋል"],
+    evidence_submitted: ["Payment evidence submitted", "የክፍያ ማስረጃ ቀርቧል"],
+    refund_evidence_recorded: ["Refund evidence recorded", "የተመላሽ ክፍያ ማስረጃ ተመዝግቧል"],
+    download_unavailable: ["Download unavailable", "ፋይሉን ማውረድ አልተቻለም"],
     pending_payment: ["Pending payment", "ክፍያ በመጠበቅ ላይ"],
     pending: ["Pending", "በጥበቃ ላይ"],
     processing: ["Processing", "በሂደት ላይ"],
@@ -85,10 +98,18 @@ const statusNames: Record<string, [string, string]> = {
     failed: ["Failed attempt", "ማድረስ አልተቻለም"],
 };
 
-export function Status({ value }: { value: string }) {
+export function EventName({ value }: { value: string }) {
     const { t } = useStore();
     const text = statusNames[value] ?? [value.replaceAll("_", " "), value.replaceAll("_", " ")];
-    return <span className="ops-status">{t(...text)}</span>;
+    return t(...text);
+}
+
+export function Status({ value }: { value: string }) {
+    return (
+        <span className="ops-status">
+            <EventName value={value} />
+        </span>
+    );
 }
 
 export function localTime(value: string, lang: string) {

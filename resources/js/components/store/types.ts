@@ -15,7 +15,7 @@ export interface Product {
     quantity?: number;
 }
 export interface HomeSection {
-    slot: 'banner' | 'weekly_pack' | 'featured' | 'recommended';
+    slot: 'banner' | 'weekly_pack' | 'featured' | 'recommended' | 'review';
     title?: string;
     title_am?: string;
     body?: string;

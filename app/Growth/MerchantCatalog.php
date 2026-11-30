@@ -52,8 +52,8 @@ final class MerchantCatalog
                 'zones' => ['name' => ['required', 'string', 'max:150', Rule::unique('delivery_zones')->ignore($id)], 'name_am' => 'required|string|max:150', 'fee_minor' => 'required|integer|min:0|max:10000000'],
                 'promotions' => ['name' => 'required|string|max:180', 'product_id' => 'required|integer|exists:products,id', 'price_minor' => 'required|integer|min:1|max:1000000000',
                     'starts_at' => 'required|date', 'ends_at' => 'required|date|after:starts_at'],
-                'homepage' => ['slot' => ['required', Rule::in(['banner', 'weekly_pack', 'featured', 'recommended'])], 'product_id' => 'nullable|integer|exists:products,id',
-                    'title' => 'required|string|max:200', 'title_am' => 'required|string|max:200', 'body' => 'nullable|string|max:4500', 'body_am' => 'nullable|string|max:4500',
+                'homepage' => ['slot' => ['required', Rule::in(['banner', 'weekly_pack', 'featured', 'recommended', 'review'])], 'product_id' => 'nullable|integer|exists:products,id',
+                    'title' => 'required|string|max:200', 'title_am' => 'required|string|max:200', 'body' => 'required_if:slot,review|nullable|string|max:4500', 'body_am' => 'required_if:slot,review|nullable|string|max:4500',
                     'position' => 'required|integer|min:0|max:999', 'starts_at' => 'nullable|date', 'ends_at' => ['nullable', 'date', Rule::when($request->filled('starts_at'), 'after:starts_at')]],
                 'prizes' => ['name' => 'required|string|max:180', 'name_am' => 'required|string|max:180', 'kind' => ['required', Rule::in(['discount', 'product_offer', 'none'])],
                     'weight' => 'required|integer|min:1|max:10000', 'value_minor' => [Rule::requiredIf($request->input('kind') !== 'none'), 'nullable', 'integer', 'min:1', 'max:100000000'],
@@ -129,11 +129,11 @@ final class MerchantCatalog
     private function file(Request $request, int $actor): void
     {
         $data = $request->validate(['product_id' => ['required', 'integer', Rule::exists('products', 'id')->where('kind', 'digital')],
-            'file' => 'required|file|mimes:pdf,zip,txt,csv,png,jpg,webp|max:25600',
+            'file' => 'required|file|mimes:pdf,zip,txt,csv,png,jpg,webp|max:4096',
             'replace_id' => ['nullable', 'integer', Rule::exists('digital_files', 'id')->where('product_id', $request->integer('product_id'))],
             'name' => ['required', 'string', 'max:180', 'regex:~^[^/\\\\\p{C}]+$~u']]);
         $disk = config('filesystems.default');
-        abort_if($disk === 'public', 503);
+        abort_unless(in_array($disk, ['local', 's3'], true), 503);
         $upload = $request->file('file');
         $path = $upload->store('products/'.$data['product_id'], ['disk' => $disk, 'visibility' => 'private']);
         if ($path === false) {

@@ -1,5 +1,12 @@
 import { Banknote, PackageCheck } from "lucide-react";
-import { Mutation, Panel, Status, Workspace, localTime } from "@/components/commerce/Workspace";
+import {
+    EventName,
+    Mutation,
+    Panel,
+    Status,
+    Workspace,
+    localTime,
+} from "@/components/commerce/Workspace";
 import { useStore } from "@/components/store/StoreLayout";
 
 interface OrderRecord {
@@ -70,7 +77,8 @@ export default function Order({
             <div className="ops-info">
                 <span className="ops-ref">{order.reference}</span>
                 <p>
-                    {localTime(order.created_at, lang)} · {order.name}
+                    <time dateTime={order.created_at}>{localTime(order.created_at, lang)}</time> ·{" "}
+                    {order.name}
                 </p>
                 <Status value={order.status} />
             </div>
@@ -251,7 +259,9 @@ export default function Order({
                         <ol>
                             {history.map((h, i) => (
                                 <li key={i}>
-                                    <strong>{h.event.replaceAll("_", " ")}</strong>
+                                    <strong>
+                                        <EventName value={h.event} />
+                                    </strong>
                                     {h.actor ? " · " + h.actor : ""}
                                     <br />
                                     <small>{localTime(h.created_at, lang)}</small>

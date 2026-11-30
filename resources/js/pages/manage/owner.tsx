@@ -186,6 +186,9 @@ function ReportView({ report, full }: { report: Reports; full: boolean }) {
             </section>
             {full && (
                 <>
+                    <a className="bc-text-link" href="/owner/reports/export">
+                        Download sales report (CSV)
+                    </a>
                     <p className="bc-note">
                         Item, category, bundle and promotion figures use
                         order-line prices before order-wide rewards. Affiliate

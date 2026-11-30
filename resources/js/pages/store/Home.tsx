@@ -37,6 +37,7 @@ export default function Home({
         .filter((s) => s.slot === 'recommended' && s.product)
         .map((s) => s.product!);
     const banners = sections.filter((s) => s.slot === 'banner' && s.title);
+    const reviews = sections.filter((s) => s.slot === 'review' && s.body);
     const categories = [
         {
             name: t('Physical goods', 'ዕቃዎች'),
@@ -183,6 +184,17 @@ export default function Home({
                     deals,
                     '/shop?sort=price-asc',
                     t('Browse the shop', 'ሱቁን ይጎብኙ'),
+                )}
+                {reviews.length > 0 && (
+                    <section className="bc-section">
+                        <h2>{t('Customer reviews', 'የደንበኞች አስተያየቶች')}</h2>
+                        {reviews.map((review, i) => (
+                            <figure className="bc-card" key={i}>
+                                <blockquote>{t(review.body ?? '', review.body_am)}</blockquote>
+                                <figcaption>{t(review.title ?? '', review.title_am)}</figcaption>
+                            </figure>
+                        ))}
+                    </section>
                 )}
                 {collection(
                     t('Recommended for you', 'ለእርስዎ የተመረጡ'),

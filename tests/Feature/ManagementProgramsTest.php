@@ -166,3 +166,39 @@ test('owner approval checks current prize probabilities and eligibility blocks u
     $this->actingAs($buyer)->post('/spin-and-win')->assertSessionHasErrors('spin');
     expect(DB::table('spins')->count())->toBe(0);
 });
+
+test('sales export and queue operations are restricted to the owner with a verified session', function () {
+    $export = '/owner/reports/export';
+    $jobs = '/owner/manage/jobs';
+    foreach ([$export, $jobs] as $path) {
+        $this->get($path)->assertRedirect(route('login'));
+    }
+    foreach (['customer', 'delivery'] as $role) {
+        $this->actingAs(User::factory()->create(['role' => $role]));
+        $this->get($export)->assertForbidden();
+        $this->get($jobs)->assertForbidden();
+        $this->post($jobs)->assertForbidden();
+    }
+    $owner = User::factory()->create(['role' => 'owner', 'two_factor_confirmed_at' => now()]);
+    $this->actingAs($owner)->get($export)->assertRedirect(route('login'));
+    $this->actingAs($owner)->withSession(['mfa.user_id' => $owner->id]);
+    $this->get($jobs)->assertOk();
+    $order = growthTestOrder();
+    $product = DB::table('products')->insertGetId(['slug' => 'paper', 'name' => 'Paper', 'category' => 'Office', 'kind' => 'physical', 'price_minor' => 10000]);
+    DB::table('order_lines')->insert(['order_id' => $order, 'product_id' => $product, 'name' => 'Paper', 'category' => 'Office', 'kind' => 'physical',
+        'quantity' => 1, 'unit_minor' => 10000, 'total_minor' => 10000, 'components' => '[]']);
+    DB::table('orders')->where('id', $order)->update(['paid_at' => now(), 'payment_status' => 'verified']);
+    $csv = $this->get($export)->assertOk()->assertDownload()->streamedContent();
+    expect($csv)->toContain('Paper,1,10000')->toContain('santim')->not->toContain('buyer@example.test');
+});
+
+test('an owner can schedule an attributed customer review in both languages', function () {
+    $owner = User::factory()->create(['role' => 'owner', 'two_factor_confirmed_at' => now()]);
+    $this->actingAs($owner)->withSession(['mfa.user_id' => $owner->id])->post('/owner/manage/homepage', [
+        'slot' => 'review', 'active' => true, 'title' => 'Test reviewer', 'title_am' => 'ደንበኛ', 'body' => 'Sample comment', 'body_am' => 'አስተያየት',
+        'position' => 1, 'starts_at' => now()->addDay()->toIso8601String(),
+    ])->assertSessionHasNoErrors();
+    $this->get('/')->assertInertia(fn (Assert $page) => $page->has('sections', 0));
+    $this->travel(2)->days();
+    $this->get('/')->assertInertia(fn (Assert $page) => $page->where('sections.0.slot', 'review')->where('sections.0.body_am', 'አስተያየት'));
+});
