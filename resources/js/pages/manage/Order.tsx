@@ -1,4 +1,5 @@
-import { Banknote, PackageCheck } from "lucide-react";
+import { PackageCheck } from "lucide-react";
+import { Timeline } from "@/components/store/system";
 import {
     EventName,
     Mutation,
@@ -74,39 +75,38 @@ export default function Order({
             back="/owner/orders"
             backLabel={t("All orders", "ሁሉም ትዕዛዞች")}
         >
-            <div className="ops-info">
-                <span className="ops-ref">{order.reference}</span>
-                <p>
-                    <time dateTime={order.created_at}>{localTime(order.created_at, lang)}</time> ·{" "}
-                    {order.name}
-                </p>
+            <div className="ops-record-heading">
+                <dl className="ops-facts">
+                    <div><dt>{t("Order number", "የትዕዛዝ ቁጥር")}</dt><dd className="ops-ref">{order.reference}</dd></div>
+                    <div><dt>{t("Customer", "ደንበኛ")}</dt><dd>{order.name}</dd></div>
+                    <div><dt>{t("Placed", "የታዘዘበት ቀን")}</dt><dd><time dateTime={order.created_at}>{localTime(order.created_at, lang)}</time></dd></div>
+                </dl>
                 <Status value={order.status} />
             </div>
             <div className="ops-grid">
                 <div className="ops-column">
-                    <Panel title={t("Payment", "ክፍያ")}>
-                        <div className="ops-key">
-                            <Banknote size={25} />
+                    <Panel title={t("Payment", "ክፍያ")} variant="highlight">
+                        <div className="ops-key ops-balance">
                             <strong>{money(order.total_minor)}</strong>
-                            <Status value={order.payment_status} />
+                            <Status value={order.payment_status === 'failed' ? 'payment_failed' : order.payment_status} />
                         </div>
-                        <p>
-                            {payment.method} · {payment.mode}
-                        </p>
+                        <dl className="ops-facts">
+                            <div><dt>{t("Method", "የክፍያ ዘዴ")}</dt><dd>{payment.method}</dd></div>
+                            <div><dt>{t("Mode", "የክፍያ ሁነታ")}</dt><dd>{payment.mode}</dd></div>
+                        </dl>
                         {payment.provider_reference && (
-                            <p className="ops-ref">{payment.provider_reference}</p>
+                            <p className="ops-ref">{t("Provider reference", "የክፍያ አቅራቢ ማጣቀሻ")}<br />{payment.provider_reference}</p>
                         )}
                         {payment.evidence && (
                             <p>
-                                {t("Buyer evidence", "የደንበኛ ማስረጃ")} · {payment.evidence}
+                                {t("Buyer evidence", "የደንበኛ ማስረጃ")}<br />{payment.evidence}
                             </p>
                         )}
                         {payment.review_note && <p>{payment.review_note}</p>}
                         {payment.issue && <p role="status">{payment.issue.replaceAll("_", " ")}</p>}
                         {payment.last_checked_at && (
                             <p>
-                                {t("Last checked", "መጨረሻ የተፈተሸው")} ·{" "}
-                                {localTime(payment.last_checked_at, lang)}
+                                {t("Last checked", "መጨረሻ የተፈተሸው")}{" "}<time dateTime={payment.last_checked_at}>{localTime(payment.last_checked_at, lang)}</time>
                             </p>
                         )}
                         {pending && payment.method === "chapa" && (
@@ -178,13 +178,13 @@ export default function Order({
                     {shipment && (
                         <Panel title={t("Delivery assignment", "የማድረስ ምደባ")}>
                             <div className="ops-key">
-                                <PackageCheck size={23} />
+                                <PackageCheck aria-hidden="true" />
                                 <Status value={shipment.status} />
                             </div>
                             <p>
                                 <strong>{order.name}</strong>
                                 <br />
-                                {order.zone_name} · {order.address}
+                                {[order.zone_name, order.address].filter(Boolean).join(", ")}
                                 <br />
                                 {order.phone}
                             </p>
@@ -256,19 +256,19 @@ export default function Order({
                         <p>{order.email}</p>
                     </Panel>
                     <Panel title={t("History", "ታሪክ")}>
-                        <ol>
+                        <Timeline>
                             {history.map((h, i) => (
                                 <li key={i}>
                                     <strong>
                                         <EventName value={h.event} />
                                     </strong>
-                                    {h.actor ? " · " + h.actor : ""}
+                                    {h.actor && <span className="ops-actor">{h.actor}</span>}
                                     <br />
-                                    <small>{localTime(h.created_at, lang)}</small>
+                                    <time dateTime={h.created_at}>{localTime(h.created_at, lang)}</time>
                                     {h.note && <p>{h.note}</p>}
                                 </li>
                             ))}
-                        </ol>
+                        </Timeline>
                     </Panel>
                     {((pending && policies.cancel) || (paid && policies.refund)) && (
                         <Panel title={t("Order adjustments", "የትዕዛዝ ማስተካከያዎች")}>

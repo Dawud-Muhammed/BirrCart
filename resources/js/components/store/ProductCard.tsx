@@ -8,6 +8,7 @@ import {
 } from 'lucide-react';
 import { useState } from 'react';
 import { useStore } from './StoreLayout';
+import { Price } from './system';
 import type { Product } from './types';
 
 export function Kind({ kind }: { kind: Product['kind'] }) {
@@ -29,15 +30,19 @@ export function Kind({ kind }: { kind: Product['kind'] }) {
 export function ProductImage({
     product,
     priority = false,
+    decorative = false,
+    sizes,
 }: {
     product: Pick<Product, 'image' | 'name' | 'name_am'>;
     priority?: boolean;
+    decorative?: boolean;
+    sizes?: string;
 }) {
     const { t } = useStore();
     if (!product.image)
         return (
-            <div className="bc-no-image">
-                <Package size={42} />
+            <div className="bc-no-image" aria-hidden={decorative || undefined}>
+                <Package aria-hidden="true" />
             </div>
         );
     const hero = product.image === '/images/store/studio-desk-pack.webp';
@@ -66,28 +71,27 @@ export function ProductImage({
         <img
             src={sample && !priority ? thumb : product.image}
             srcSet={sourceSet}
-            sizes={
+            sizes={sizes ?? (
                 sample
                     ? priority
                         ? '(max-width: 650px) 100vw, 55vw'
                         : '(max-width: 840px) 46vw, 31vw'
                     : undefined
-            }
-            alt={t(product.name, product.name_am)}
+            )}
+            alt={decorative ? '' : t(product.name, product.name_am)}
             loading={priority ? 'eager' : 'lazy'}
             fetchPriority={priority ? 'high' : undefined}
-            width={hero ? 1440 : 800}
-            height={hero ? 960 : 600}
+            width={sample ? originalWidth : 800}
+            height={hero ? 960 : sample ? originalWidth * 0.75 : 600}
         />
     );
 }
 export function ProductPrice({ product }: { product: Product }) {
-    const { money } = useStore();
     return (
         <span className="bc-price">
-            {money(product.selling_minor)}{' '}
+            <Price minor={product.selling_minor} />{' '}
             {product.price_minor > product.selling_minor && (
-                <del>{money(product.price_minor)}</del>
+                <del><Price minor={product.price_minor} /></del>
             )}
         </span>
     );
@@ -98,7 +102,7 @@ export function ProductCard({ product }: { product: Product }) {
         <article className="bc-product-card">
             <Link href={'/products/' + product.slug}>
                 <div className="bc-product-art">
-                    <ProductImage product={product} />
+                    <ProductImage product={product} decorative />
                 </div>
                 <div className="bc-card-body">
                     <Kind kind={product.kind} />
@@ -141,7 +145,7 @@ export function AddToCart({ product }: { product: Product }) {
             <div aria-live="polite">
                 {added && (
                     <Link className="bc-text-link" href="/cart">
-                        {t('Added · View cart', 'ተጨምሯል · ጋሪዎን ይመልከቱ')}
+                        {t('Added to cart. View cart', 'ወደ ጋሪ ተጨምሯል። ጋሪዎን ይመልከቱ')}
                     </Link>
                 )}
                 {Object.values(form.errors).map((s) => (

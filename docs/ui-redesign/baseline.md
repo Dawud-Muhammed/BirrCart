@@ -14,3 +14,5 @@ Three new cold Chromium loads for each page used a 390 × 844 viewport, a fourfo
 | Weekly Planner | 1.176 s | 0.0007 | 337,265 B | 165,371 B | 120 ms |
 
 The raw samples are in [mobile-metrics.json](screens/before/mobile-metrics.json). Repeat with `node tests/Browser/visual/measure.mjs <output-directory>` against the loopback store. Use the same build configuration and do not share the machine with active compilation during a performance comparison.
+
+The [full contact sheets](screens/before/gallery) cover 68 route and state variants with 816 viewport captures. The [matrix](screens/before/matrix.json) records zero horizontal overflow at 390, 768 and 1440 CSS pixels. Six Amharic captures of a genuine unmatched route returned an English 404. The merchant overview, operational metrics and management-section headings stayed in English in the original Amharic session.

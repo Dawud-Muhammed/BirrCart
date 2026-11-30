@@ -12,6 +12,7 @@ import {
     X,
 } from 'lucide-react';
 import { useEffect, type ReactNode } from 'react';
+import { formatMoney } from './format';
 import { useAppearance } from '@/hooks/use-appearance';
 
 interface StoreUser {
@@ -35,13 +36,7 @@ export function useStore() {
     const lang = props.locale === 'am' ? 'am' : 'en';
     const t = (english: string, amharic?: string | null) =>
         lang === 'am' && amharic ? amharic : english;
-    const money = (minor: number) =>
-        new Intl.NumberFormat(lang === 'am' ? 'am-ET' : 'en-ET', {
-            minimumFractionDigits: minor % 100 ? 2 : 0,
-            maximumFractionDigits: 2,
-        }).format(minor / 100) +
-        ' ' +
-        t('ETB', 'ብር');
+    const money = (minor: number) => formatMoney(minor, lang);
     return {
         t,
         lang,
@@ -56,14 +51,9 @@ export function useStore() {
 
 export function Brand() {
     return (
-        <Link href="/" className="bc-brand" aria-label="BirrCart">
-            <span className="bc-mark" aria-hidden="true">
-                <i />
-                <i />
-                <i />
-                <i />
-            </span>
-            BirrCart<span className="bc-brand-stop">.</span>
+        <Link href="/" className="bc-brand">
+            <span className="bc-logomark">ብር</span>{' '}
+            <span className="bc-wordmark">BirrCart</span>
         </Link>
     );
 }
@@ -170,7 +160,7 @@ export function StoreLayout({
             <a className="bc-skip" href="#main-store">
                 {t('Skip to content', 'ወደ ይዘቱ ይሂዱ')}
             </a>
-            <header>
+            <header className="bc-masthead">
                 <div className="bc-top">
                     <div className="bc-wrap bc-top-inner">
                         <span>
@@ -212,6 +202,10 @@ export function StoreLayout({
                 </div>
                 <div className="bc-header bc-wrap">
                     <Brand />
+                    <form className="bc-global-search" action="/search" method="get" role="search">
+                        <input name="q" type="search" aria-label={t('Search the store', 'ሱቁን ይፈልጉ')} placeholder={t('Search the store', 'ሱቁን ይፈልጉ')} />
+                        <button type="submit" aria-label={t('Search', 'ይፈልጉ')}><Search aria-hidden="true" /></button>
+                    </form>
                     <nav
                         className="bc-desktop-nav"
                         aria-label={t('Main navigation', 'ዋና ዝርዝር')}
@@ -238,7 +232,7 @@ export function StoreLayout({
                             <span className="bc-bag-word">
                                 {t('Cart', 'ጋሪ')}
                             </span>{' '}
-                            <b>{cartCount}</b>
+                            <b key={cartCount}>{cartCount}</b>
                         </Link>
                         <Dialog.Root>
                             <Dialog.Trigger

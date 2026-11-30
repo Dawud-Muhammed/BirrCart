@@ -23,6 +23,15 @@ async function signIn(page: Page, account: Login) {
     await expect(page).toHaveURL(/\/account$/);
 }
 
+async function setLanguage(page: Page, lang: 'en' | 'am') {
+    await page.getByRole('button', {
+        name: lang === 'am' ? 'አማርኛ' : 'English',
+        exact: true,
+    }).click();
+    await expect(page.locator('html')).toHaveAttribute('lang', lang);
+    await page.evaluate(() => document.fonts.ready);
+}
+
 async function fits(page: Page) {
     expect(
         await page.evaluate(
@@ -148,18 +157,24 @@ test('a referred mobile order unlocks the file and reaches delivered through sep
         for (const theme of ['light', 'dark'] as const) {
             await applyTheme(owner, theme);
             // Only generated references and event timestamps vary between fixture runs.
-            await expect(owner).toHaveScreenshot(
-                'owner-order-' + width + '-' + theme + '.png',
-                {
-                    mask: [
-                        owner.locator('.ops-ref, time, .ops-panel small'),
-                        owner.getByText(/^Last checked ·/),
-                        owner
-                            .locator('.ops-panel li p')
-                            .filter({ hasText: /^— → \d+$/ }),
-                    ],
-                },
-            );
+            for (const lang of ['en', 'am'] as const) {
+                const suffix = lang === 'am' ? '-am' : '';
+                if (lang === 'am') await setLanguage(owner, lang);
+                await fits(owner);
+                await expect(owner).toHaveScreenshot(
+                    'owner-order-' + width + '-' + theme + suffix + '.png',
+                    {
+                        mask: [
+                            owner.locator('.ops-ref, time, .ops-panel small'),
+                            owner.getByText(/^Last checked ·/),
+                            owner
+                                .locator('.ops-panel li p')
+                                .filter({ hasText: /^— → \d+$/ }),
+                        ],
+                    },
+                );
+            }
+            await setLanguage(owner, 'en');
         }
     }
     await owner.context().close();
@@ -248,14 +263,21 @@ test('storefront first HTML, themes, keyboard, translations and responsive layou
                     ).toEqual([]);
                     const tree = await page.locator('main').ariaSnapshot();
                     expect(tree).toMatch(/heading .*level=1/);
-                    await expect(page).toHaveScreenshot(
-                        (url === '/' ? 'home' : 'digital') +
-                            '-' +
-                            width +
-                            '-' +
-                            theme +
-                            '.png',
-                    );
+                    for (const lang of ['en', 'am'] as const) {
+                        const suffix = lang === 'am' ? '-am' : '';
+                        if (lang === 'am') await setLanguage(page, lang);
+                        await fits(page);
+                        await expect(page).toHaveScreenshot(
+                            (url === '/' ? 'home' : 'digital') +
+                                '-' +
+                                width +
+                                '-' +
+                                theme +
+                                suffix +
+                                '.png',
+                        );
+                    }
+                    await setLanguage(page, 'en');
                 }
         }
     }

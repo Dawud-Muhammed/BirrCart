@@ -1,0 +1,127 @@
+@font-face {
+    font-family: 'BC Display';
+    src: url('/fonts/store/bricolage-latin.woff2') format('woff2');
+    font-weight: 200 800;
+    font-display: swap;
+}
+@font-face {
+    font-family: 'BC Sans';
+    src: url('/fonts/store/dm-sans.woff2') format('woff2');
+    font-weight: 100 1000;
+    font-display: swap;
+}
+@font-face {
+    font-family: 'BC Ethiopic';
+    src: url('/fonts/store/noto-sans-ethiopic.woff2') format('woff2');
+    font-display: swap;
+    unicode-range: U+1200-139F, U+2D80-2DDF, U+AB00-AB2F;
+}
+@font-face {
+    font-family: 'BC Sans Fallback';
+    src: local('Arial'), local('Liberation Sans');
+    size-adjust: 104%;
+    ascent-override: 94%;
+    descent-override: 25%;
+    line-gap-override: 0%;
+}
+@font-face {
+    font-family: 'BC Display Fallback';
+    src: local('Arial'), local('Liberation Sans');
+    size-adjust: 100%;
+    ascent-override: 94%;
+    descent-override: 25%;
+    line-gap-override: 0%;
+}
+
+:root {
+    --bc-paper: #faf9f5;
+    --bc-surface: #ffffff;
+    --bc-ink: #1c322c;
+    --bc-forest: #174637;
+    --bc-gold: #e2bf68;
+    --bc-on-forest: #fbfaf4;
+    --bc-green: var(--bc-forest);
+    --bc-on-green: var(--bc-on-forest);
+    --bc-muted: #4c635b;
+    --bc-rule: #cbd3c9;
+    --bc-field-edge: #798a80;
+    --bc-tint: #e6ede5;
+    --bc-cream: #f0efe7;
+    --bc-error: #942d38;
+    --bc-error-tint: #f8e9e9;
+    --bc-success: #245342;
+    --bc-success-tint: #e2ede5;
+    --bc-wait: #624618;
+    --bc-wait-tint: #f4ecd7;
+    --bc-focus: #226c59;
+    --bc-overlay: rgb(13 35 28 / 50%);
+    --bc-elevation: 0 12px 36px rgb(16 45 32 / 14%);
+    --bc-sans: 'BC Sans', 'BC Ethiopic', 'BC Sans Fallback', sans-serif;
+    --bc-display: 'BC Display', 'BC Ethiopic', 'BC Display Fallback', sans-serif;
+    --bc-serif: var(--bc-display);
+    --bc-text-xs: .8125rem;
+    --bc-text-sm: .9375rem;
+    --bc-text-base: 1rem;
+    --bc-text-lg: clamp(1.1rem, 1.6vw, 1.3rem);
+    --bc-text-xl: clamp(1.35rem, 2vw, 1.75rem);
+    --bc-text-2xl: clamp(1.7rem, 3.4vw, 2.75rem);
+    --bc-text-3xl: clamp(2.1rem, 5vw, 4.35rem);
+    --bc-text-display: clamp(2.85rem, 6.2vw, 6rem);
+    --bc-logo-size: clamp(1.65rem, 2.2vw, 2.2rem);
+    --bc-s1: .25rem; --bc-s2: .5rem; --bc-s3: .75rem; --bc-s4: 1rem;
+    --bc-s5: 1.25rem; --bc-s6: 1.5rem; --bc-s7: 2rem; --bc-s8: 2.5rem;
+    --bc-s9: 3rem; --bc-s10: 4rem; --bc-s11: 5rem; --bc-s12: 7rem;
+    --bc-gap: clamp(1rem, 3.5vw, 4rem);
+    --bc-section-space: clamp(2.4rem, 5vw, 5rem);
+    --bc-container: 82rem;
+    --bc-reading: 68ch;
+    --bc-form: 30rem;
+    --bc-target: 2.75rem;
+    --bc-radius-input: .35rem;
+    --bc-radius-card: .75rem;
+    --bc-radius-pill: 999rem;
+    --bc-stroke: 1.7;
+    --bc-icon-sm: 1rem; --bc-icon: 1.25rem; --bc-icon-lg: 1.5rem;
+    --bc-fast: 140ms; --bc-medium: 260ms; --bc-slow: 540ms;
+    --bc-ease: cubic-bezier(.22,.74,.28,1);
+    --bc-z-skip: 50; --bc-z-drawer: 40; --bc-z-overlay: 35; --bc-z-nav: 5;
+    --bc-tight: -.05em;
+}
+.dark {
+    --bc-paper: #142521;
+    --bc-surface: #1d302a;
+    --bc-ink: #edf3e9;
+    --bc-green: #bbdfc3;
+    --bc-on-green: #152e24;
+    --bc-muted: #b5c8bb;
+    --bc-rule: #415b4f;
+    --bc-field-edge: #829c89;
+    --bc-tint: #293e34;
+    --bc-cream: #22362f;
+    --bc-error: #ffb5be;
+    --bc-error-tint: #452c32;
+    --bc-success: #c3e6ca;
+    --bc-success-tint: #294738;
+    --bc-wait: #f0d795;
+    --bc-wait-tint: #3f3826;
+    --bc-focus: #e2bf68;
+}
+:root, .dark {
+    --background: var(--bc-paper); --foreground: var(--bc-ink);
+    --card: var(--bc-surface); --card-foreground: var(--bc-ink);
+    --popover: var(--bc-surface); --popover-foreground: var(--bc-ink);
+    --primary: var(--bc-green); --primary-foreground: var(--bc-on-green);
+    --secondary: var(--bc-tint); --secondary-foreground: var(--bc-ink);
+    --muted: var(--bc-cream); --muted-foreground: var(--bc-muted);
+    --accent: var(--bc-tint); --accent-foreground: var(--bc-ink);
+    --destructive: var(--bc-error); --destructive-foreground: var(--bc-error);
+    --border: var(--bc-rule); --input: var(--bc-field-edge); --ring: var(--bc-focus);
+    --radius: var(--bc-radius-input);
+}
+@theme inline {
+    --font-sans: var(--bc-sans); --font-display: var(--bc-display);
+    --breakpoint-sm: 40rem; --breakpoint-md: 48rem; --breakpoint-lg: 64rem;
+    --text-xs: var(--bc-text-xs); --text-sm: var(--bc-text-sm); --text-base: var(--bc-text-base); --text-lg: var(--bc-text-lg);
+    --text-xl: var(--bc-text-xl); --text-2xl: var(--bc-text-2xl); --text-3xl: var(--bc-text-3xl);
+    --container-store: var(--bc-container); --spacing-touch: var(--bc-target);
+}

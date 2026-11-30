@@ -14,6 +14,7 @@ import {
     ProductImage,
     ProductPrice,
 } from '../../components/store/ProductCard';
+import { SectionHeader } from '../../components/store/system';
 import type { HomeSection, Product } from '../../components/store/types';
 
 export default function Home({
@@ -73,12 +74,7 @@ export default function Home({
         return (
             list.length > 0 && (
                 <section className="bc-section">
-                    <div className="bc-heading-row">
-                        <h2>{title}</h2>
-                        <Link className="bc-text-link" href={link}>
-                            {label}
-                        </Link>
-                    </div>
+                    <SectionHeader title={title} action={<Link className="bc-text-link" href={link}>{label}</Link>} />
                     <div className="bc-card-grid">
                         {list.map((p) => (
                             <ProductCard key={p.id} product={p} />
@@ -110,41 +106,57 @@ export default function Home({
                     </div>
                 ))}
                 {hero && pack ? (
-                    <section className="bc-hero">
-                        <div className="bc-hero-copy">
-                            <div className="bc-kicker">
-                                <span />
+                    <section className="bc-offer">
+                        <div className="bc-offer-copy">
+                            <p className="bc-offer-label">
+                                <span aria-hidden="true" />
                                 {t('Weekly featured pack', 'የሳምንቱ የተመረጠ ጥቅል')}
-                            </div>
-                            <h1>
-                                {t(
-                                    pack.title || hero.name,
-                                    pack.title_am || hero.name_am,
-                                )}
-                            </h1>
-                            <p>
-                                {t(
-                                    pack.body || hero.description,
-                                    pack.body_am || hero.description_am,
-                                )}
                             </p>
-                            <div className="bc-hero-purchase">
-                                <Link
-                                    className="bc-button"
-                                    href={'/products/' + hero.slug}
-                                >
-                                    <Layers3 size={18} />
+                            <h1>{t(pack.title || hero.name, pack.title_am || hero.name_am)}</h1>
+                            <p className="bc-offer-description">
+                                {t(pack.body || hero.description, pack.body_am || hero.description_am)}
+                            </p>
+                            <div className="bc-offer-actions">
+                                <ProductPrice product={hero} />
+                                <Link className="bc-button" href={'/products/' + hero.slug}>
                                     {t('Shop the pack', 'ጥቅሉን ይመልከቱ')}
                                 </Link>
-                                <ProductPrice product={hero} />
                             </div>
                         </div>
-                        <Link
-                            className="bc-hero-art"
-                            href={'/products/' + hero.slug}
-                        >
-                            <ProductImage product={hero} priority />
-                        </Link>
+                        <figure className="bc-offer-figure">
+                            {hero.image === '/images/store/studio-desk-pack.webp' ? (
+                                <>
+                                    <picture className="bc-offer-exposure">
+                                        <source
+                                            type="image/avif"
+                                            srcSet="/images/store/studio-still-life-480.avif 480w, /images/store/studio-still-life-850.avif 850w, /images/store/studio-still-life-1380.avif 1380w"
+                                            sizes="(min-width: 48rem) 50vw, 100vw"
+                                        />
+                                        <img
+                                            src="/images/store/studio-still-life-850.webp"
+                                            srcSet="/images/store/studio-still-life-480.webp 480w, /images/store/studio-still-life-850.webp 850w, /images/store/studio-still-life-1380.webp 1380w"
+                                            sizes="(min-width: 48rem) 50vw, 100vw"
+                                            width={850}
+                                            height={680}
+                                            fetchPriority="high"
+                                            alt={t('A green journal and pen on a studio table', 'በስቱዲዮ ጠረጴዛ ላይ ያሉ አረንጓዴ ማስታወሻና እስክሪብቶ')}
+                                        />
+                                    </picture>
+                                    <figcaption className="bc-offer-caption">
+                                        {t('Studio still life', 'የስቱዲዮ ፎቶ')}
+                                    </figcaption>
+                                    <Link className="bc-offer-preview" href={'/products/' + hero.slug}>
+                                        <ProductImage product={hero} sizes="100px" decorative />
+                                        <span>{t('Pack preview', 'የጥቅሉ ምስል')}</span>
+                                    </Link>
+                                </>
+                            ) : (
+                                <Link className="bc-offer-exposure" href={'/products/' + hero.slug}>
+                                    <ProductImage product={hero} priority />
+                                </Link>
+                            )}
+                            <span className="bc-offer-seal" aria-hidden="true">ብር</span>
+                        </figure>
                     </section>
                 ) : (
                     <section className="bc-simple-hero">

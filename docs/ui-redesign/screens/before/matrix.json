@@ -1,0 +1,8162 @@
+[
+ {
+  "id": "home",
+  "lang": "en",
+  "theme": "light",
+  "width": 390,
+  "overflow": 0,
+  "title": "The Studio Desk Pack",
+  "mode": "light",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "home",
+  "lang": "en",
+  "theme": "light",
+  "width": 768,
+  "overflow": 0,
+  "title": "The Studio Desk Pack",
+  "mode": "light",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "home",
+  "lang": "en",
+  "theme": "light",
+  "width": 1440,
+  "overflow": 0,
+  "title": "The Studio Desk Pack",
+  "mode": "light",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "home",
+  "lang": "en",
+  "theme": "dark",
+  "width": 390,
+  "overflow": 0,
+  "title": "The Studio Desk Pack",
+  "mode": "dark",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "home",
+  "lang": "en",
+  "theme": "dark",
+  "width": 768,
+  "overflow": 0,
+  "title": "The Studio Desk Pack",
+  "mode": "dark",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "home",
+  "lang": "en",
+  "theme": "dark",
+  "width": 1440,
+  "overflow": 0,
+  "title": "The Studio Desk Pack",
+  "mode": "dark",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "shop",
+  "lang": "en",
+  "theme": "light",
+  "width": 390,
+  "overflow": 0,
+  "title": "The shop",
+  "mode": "light",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "shop",
+  "lang": "en",
+  "theme": "light",
+  "width": 768,
+  "overflow": 0,
+  "title": "The shop",
+  "mode": "light",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "shop",
+  "lang": "en",
+  "theme": "light",
+  "width": 1440,
+  "overflow": 0,
+  "title": "The shop",
+  "mode": "light",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "shop",
+  "lang": "en",
+  "theme": "dark",
+  "width": 390,
+  "overflow": 0,
+  "title": "The shop",
+  "mode": "dark",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "shop",
+  "lang": "en",
+  "theme": "dark",
+  "width": 768,
+  "overflow": 0,
+  "title": "The shop",
+  "mode": "dark",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "shop",
+  "lang": "en",
+  "theme": "dark",
+  "width": 1440,
+  "overflow": 0,
+  "title": "The shop",
+  "mode": "dark",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "digital",
+  "lang": "en",
+  "theme": "light",
+  "width": 390,
+  "overflow": 0,
+  "title": "Digital products",
+  "mode": "light",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "digital",
+  "lang": "en",
+  "theme": "light",
+  "width": 768,
+  "overflow": 0,
+  "title": "Digital products",
+  "mode": "light",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "digital",
+  "lang": "en",
+  "theme": "light",
+  "width": 1440,
+  "overflow": 0,
+  "title": "Digital products",
+  "mode": "light",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "digital",
+  "lang": "en",
+  "theme": "dark",
+  "width": 390,
+  "overflow": 0,
+  "title": "Digital products",
+  "mode": "dark",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "digital",
+  "lang": "en",
+  "theme": "dark",
+  "width": 768,
+  "overflow": 0,
+  "title": "Digital products",
+  "mode": "dark",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "digital",
+  "lang": "en",
+  "theme": "dark",
+  "width": 1440,
+  "overflow": 0,
+  "title": "Digital products",
+  "mode": "dark",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "services",
+  "lang": "en",
+  "theme": "light",
+  "width": 390,
+  "overflow": 0,
+  "title": "Studio services",
+  "mode": "light",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "services",
+  "lang": "en",
+  "theme": "light",
+  "width": 768,
+  "overflow": 0,
+  "title": "Studio services",
+  "mode": "light",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "services",
+  "lang": "en",
+  "theme": "light",
+  "width": 1440,
+  "overflow": 0,
+  "title": "Studio services",
+  "mode": "light",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "services",
+  "lang": "en",
+  "theme": "dark",
+  "width": 390,
+  "overflow": 0,
+  "title": "Studio services",
+  "mode": "dark",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "services",
+  "lang": "en",
+  "theme": "dark",
+  "width": 768,
+  "overflow": 0,
+  "title": "Studio services",
+  "mode": "dark",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "services",
+  "lang": "en",
+  "theme": "dark",
+  "width": 1440,
+  "overflow": 0,
+  "title": "Studio services",
+  "mode": "dark",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "search",
+  "lang": "en",
+  "theme": "light",
+  "width": 390,
+  "overflow": 0,
+  "title": "Search the store",
+  "mode": "light",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "search",
+  "lang": "en",
+  "theme": "light",
+  "width": 768,
+  "overflow": 0,
+  "title": "Search the store",
+  "mode": "light",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "search",
+  "lang": "en",
+  "theme": "light",
+  "width": 1440,
+  "overflow": 0,
+  "title": "Search the store",
+  "mode": "light",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "search",
+  "lang": "en",
+  "theme": "dark",
+  "width": 390,
+  "overflow": 0,
+  "title": "Search the store",
+  "mode": "dark",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "search",
+  "lang": "en",
+  "theme": "dark",
+  "width": 768,
+  "overflow": 0,
+  "title": "Search the store",
+  "mode": "dark",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "search",
+  "lang": "en",
+  "theme": "dark",
+  "width": 1440,
+  "overflow": 0,
+  "title": "Search the store",
+  "mode": "dark",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "search-empty",
+  "lang": "en",
+  "theme": "light",
+  "width": 390,
+  "overflow": 0,
+  "title": "Search the store",
+  "mode": "light",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "search-empty",
+  "lang": "en",
+  "theme": "light",
+  "width": 768,
+  "overflow": 0,
+  "title": "Search the store",
+  "mode": "light",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "search-empty",
+  "lang": "en",
+  "theme": "light",
+  "width": 1440,
+  "overflow": 0,
+  "title": "Search the store",
+  "mode": "light",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "search-empty",
+  "lang": "en",
+  "theme": "dark",
+  "width": 390,
+  "overflow": 0,
+  "title": "Search the store",
+  "mode": "dark",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "search-empty",
+  "lang": "en",
+  "theme": "dark",
+  "width": 768,
+  "overflow": 0,
+  "title": "Search the store",
+  "mode": "dark",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "search-empty",
+  "lang": "en",
+  "theme": "dark",
+  "width": 1440,
+  "overflow": 0,
+  "title": "Search the store",
+  "mode": "dark",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "category",
+  "lang": "en",
+  "theme": "light",
+  "width": 390,
+  "overflow": 0,
+  "title": "The shop",
+  "mode": "light",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "category",
+  "lang": "en",
+  "theme": "light",
+  "width": 768,
+  "overflow": 0,
+  "title": "The shop",
+  "mode": "light",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "category",
+  "lang": "en",
+  "theme": "light",
+  "width": 1440,
+  "overflow": 0,
+  "title": "The shop",
+  "mode": "light",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "category",
+  "lang": "en",
+  "theme": "dark",
+  "width": 390,
+  "overflow": 0,
+  "title": "The shop",
+  "mode": "dark",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "category",
+  "lang": "en",
+  "theme": "dark",
+  "width": 768,
+  "overflow": 0,
+  "title": "The shop",
+  "mode": "dark",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "category",
+  "lang": "en",
+  "theme": "dark",
+  "width": 1440,
+  "overflow": 0,
+  "title": "The shop",
+  "mode": "dark",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "bundles",
+  "lang": "en",
+  "theme": "light",
+  "width": 390,
+  "overflow": 0,
+  "title": "The shop",
+  "mode": "light",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "bundles",
+  "lang": "en",
+  "theme": "light",
+  "width": 768,
+  "overflow": 0,
+  "title": "The shop",
+  "mode": "light",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "bundles",
+  "lang": "en",
+  "theme": "light",
+  "width": 1440,
+  "overflow": 0,
+  "title": "The shop",
+  "mode": "light",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "bundles",
+  "lang": "en",
+  "theme": "dark",
+  "width": 390,
+  "overflow": 0,
+  "title": "The shop",
+  "mode": "dark",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "bundles",
+  "lang": "en",
+  "theme": "dark",
+  "width": 768,
+  "overflow": 0,
+  "title": "The shop",
+  "mode": "dark",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "bundles",
+  "lang": "en",
+  "theme": "dark",
+  "width": 1440,
+  "overflow": 0,
+  "title": "The shop",
+  "mode": "dark",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "physical",
+  "lang": "en",
+  "theme": "light",
+  "width": 390,
+  "overflow": 0,
+  "title": "Studio Notes",
+  "mode": "light",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "physical",
+  "lang": "en",
+  "theme": "light",
+  "width": 768,
+  "overflow": 0,
+  "title": "Studio Notes",
+  "mode": "light",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "physical",
+  "lang": "en",
+  "theme": "light",
+  "width": 1440,
+  "overflow": 0,
+  "title": "Studio Notes",
+  "mode": "light",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "physical",
+  "lang": "en",
+  "theme": "dark",
+  "width": 390,
+  "overflow": 0,
+  "title": "Studio Notes",
+  "mode": "dark",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "physical",
+  "lang": "en",
+  "theme": "dark",
+  "width": 768,
+  "overflow": 0,
+  "title": "Studio Notes",
+  "mode": "dark",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "physical",
+  "lang": "en",
+  "theme": "dark",
+  "width": 1440,
+  "overflow": 0,
+  "title": "Studio Notes",
+  "mode": "dark",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "digital-detail",
+  "lang": "en",
+  "theme": "light",
+  "width": 390,
+  "overflow": 0,
+  "title": "Weekly Planner",
+  "mode": "light",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "digital-detail",
+  "lang": "en",
+  "theme": "light",
+  "width": 768,
+  "overflow": 0,
+  "title": "Weekly Planner",
+  "mode": "light",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "digital-detail",
+  "lang": "en",
+  "theme": "light",
+  "width": 1440,
+  "overflow": 0,
+  "title": "Weekly Planner",
+  "mode": "light",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "digital-detail",
+  "lang": "en",
+  "theme": "dark",
+  "width": 390,
+  "overflow": 0,
+  "title": "Weekly Planner",
+  "mode": "dark",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "digital-detail",
+  "lang": "en",
+  "theme": "dark",
+  "width": 768,
+  "overflow": 0,
+  "title": "Weekly Planner",
+  "mode": "dark",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "digital-detail",
+  "lang": "en",
+  "theme": "dark",
+  "width": 1440,
+  "overflow": 0,
+  "title": "Weekly Planner",
+  "mode": "dark",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "service",
+  "lang": "en",
+  "theme": "light",
+  "width": 390,
+  "overflow": 0,
+  "title": "Brand Starter Session",
+  "mode": "light",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "service",
+  "lang": "en",
+  "theme": "light",
+  "width": 768,
+  "overflow": 0,
+  "title": "Brand Starter Session",
+  "mode": "light",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "service",
+  "lang": "en",
+  "theme": "light",
+  "width": 1440,
+  "overflow": 0,
+  "title": "Brand Starter Session",
+  "mode": "light",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "service",
+  "lang": "en",
+  "theme": "dark",
+  "width": 390,
+  "overflow": 0,
+  "title": "Brand Starter Session",
+  "mode": "dark",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "service",
+  "lang": "en",
+  "theme": "dark",
+  "width": 768,
+  "overflow": 0,
+  "title": "Brand Starter Session",
+  "mode": "dark",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "service",
+  "lang": "en",
+  "theme": "dark",
+  "width": 1440,
+  "overflow": 0,
+  "title": "Brand Starter Session",
+  "mode": "dark",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "bundle",
+  "lang": "en",
+  "theme": "light",
+  "width": 390,
+  "overflow": 0,
+  "title": "The Studio Desk Pack",
+  "mode": "light",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "bundle",
+  "lang": "en",
+  "theme": "light",
+  "width": 768,
+  "overflow": 0,
+  "title": "The Studio Desk Pack",
+  "mode": "light",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "bundle",
+  "lang": "en",
+  "theme": "light",
+  "width": 1440,
+  "overflow": 0,
+  "title": "The Studio Desk Pack",
+  "mode": "light",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "bundle",
+  "lang": "en",
+  "theme": "dark",
+  "width": 390,
+  "overflow": 0,
+  "title": "The Studio Desk Pack",
+  "mode": "dark",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "bundle",
+  "lang": "en",
+  "theme": "dark",
+  "width": 768,
+  "overflow": 0,
+  "title": "The Studio Desk Pack",
+  "mode": "dark",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "bundle",
+  "lang": "en",
+  "theme": "dark",
+  "width": 1440,
+  "overflow": 0,
+  "title": "The Studio Desk Pack",
+  "mode": "dark",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "cart-empty",
+  "lang": "en",
+  "theme": "light",
+  "width": 390,
+  "overflow": 0,
+  "title": "Your cart",
+  "mode": "light",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "cart-empty",
+  "lang": "en",
+  "theme": "light",
+  "width": 768,
+  "overflow": 0,
+  "title": "Your cart",
+  "mode": "light",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "cart-empty",
+  "lang": "en",
+  "theme": "light",
+  "width": 1440,
+  "overflow": 0,
+  "title": "Your cart",
+  "mode": "light",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "cart-empty",
+  "lang": "en",
+  "theme": "dark",
+  "width": 390,
+  "overflow": 0,
+  "title": "Your cart",
+  "mode": "dark",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "cart-empty",
+  "lang": "en",
+  "theme": "dark",
+  "width": 768,
+  "overflow": 0,
+  "title": "Your cart",
+  "mode": "dark",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "cart-empty",
+  "lang": "en",
+  "theme": "dark",
+  "width": 1440,
+  "overflow": 0,
+  "title": "Your cart",
+  "mode": "dark",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "checkout-empty",
+  "lang": "en",
+  "theme": "light",
+  "width": 390,
+  "overflow": 0,
+  "title": "Checkout",
+  "mode": "light",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "checkout-empty",
+  "lang": "en",
+  "theme": "light",
+  "width": 768,
+  "overflow": 0,
+  "title": "Checkout",
+  "mode": "light",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "checkout-empty",
+  "lang": "en",
+  "theme": "light",
+  "width": 1440,
+  "overflow": 0,
+  "title": "Checkout",
+  "mode": "light",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "checkout-empty",
+  "lang": "en",
+  "theme": "dark",
+  "width": 390,
+  "overflow": 0,
+  "title": "Checkout",
+  "mode": "dark",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "checkout-empty",
+  "lang": "en",
+  "theme": "dark",
+  "width": 768,
+  "overflow": 0,
+  "title": "Checkout",
+  "mode": "dark",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "checkout-empty",
+  "lang": "en",
+  "theme": "dark",
+  "width": 1440,
+  "overflow": 0,
+  "title": "Checkout",
+  "mode": "dark",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "about",
+  "lang": "en",
+  "theme": "light",
+  "width": 390,
+  "overflow": 0,
+  "title": "About BirrCart",
+  "mode": "light",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "about",
+  "lang": "en",
+  "theme": "light",
+  "width": 768,
+  "overflow": 0,
+  "title": "About BirrCart",
+  "mode": "light",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "about",
+  "lang": "en",
+  "theme": "light",
+  "width": 1440,
+  "overflow": 0,
+  "title": "About BirrCart",
+  "mode": "light",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "about",
+  "lang": "en",
+  "theme": "dark",
+  "width": 390,
+  "overflow": 0,
+  "title": "About BirrCart",
+  "mode": "dark",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "about",
+  "lang": "en",
+  "theme": "dark",
+  "width": 768,
+  "overflow": 0,
+  "title": "About BirrCart",
+  "mode": "dark",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "about",
+  "lang": "en",
+  "theme": "dark",
+  "width": 1440,
+  "overflow": 0,
+  "title": "About BirrCart",
+  "mode": "dark",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "contact",
+  "lang": "en",
+  "theme": "light",
+  "width": 390,
+  "overflow": 0,
+  "title": "Contact us",
+  "mode": "light",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "contact",
+  "lang": "en",
+  "theme": "light",
+  "width": 768,
+  "overflow": 0,
+  "title": "Contact us",
+  "mode": "light",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "contact",
+  "lang": "en",
+  "theme": "light",
+  "width": 1440,
+  "overflow": 0,
+  "title": "Contact us",
+  "mode": "light",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "contact",
+  "lang": "en",
+  "theme": "dark",
+  "width": 390,
+  "overflow": 0,
+  "title": "Contact us",
+  "mode": "dark",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "contact",
+  "lang": "en",
+  "theme": "dark",
+  "width": 768,
+  "overflow": 0,
+  "title": "Contact us",
+  "mode": "dark",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "contact",
+  "lang": "en",
+  "theme": "dark",
+  "width": 1440,
+  "overflow": 0,
+  "title": "Contact us",
+  "mode": "dark",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "privacy",
+  "lang": "en",
+  "theme": "light",
+  "width": 390,
+  "overflow": 0,
+  "title": "Privacy",
+  "mode": "light",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "privacy",
+  "lang": "en",
+  "theme": "light",
+  "width": 768,
+  "overflow": 0,
+  "title": "Privacy",
+  "mode": "light",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "privacy",
+  "lang": "en",
+  "theme": "light",
+  "width": 1440,
+  "overflow": 0,
+  "title": "Privacy",
+  "mode": "light",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "privacy",
+  "lang": "en",
+  "theme": "dark",
+  "width": 390,
+  "overflow": 0,
+  "title": "Privacy",
+  "mode": "dark",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "privacy",
+  "lang": "en",
+  "theme": "dark",
+  "width": 768,
+  "overflow": 0,
+  "title": "Privacy",
+  "mode": "dark",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "privacy",
+  "lang": "en",
+  "theme": "dark",
+  "width": 1440,
+  "overflow": 0,
+  "title": "Privacy",
+  "mode": "dark",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "support",
+  "lang": "en",
+  "theme": "light",
+  "width": 390,
+  "overflow": 0,
+  "title": "Store support",
+  "mode": "light",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "support",
+  "lang": "en",
+  "theme": "light",
+  "width": 768,
+  "overflow": 0,
+  "title": "Store support",
+  "mode": "light",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "support",
+  "lang": "en",
+  "theme": "light",
+  "width": 1440,
+  "overflow": 0,
+  "title": "Store support",
+  "mode": "light",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "support",
+  "lang": "en",
+  "theme": "dark",
+  "width": 390,
+  "overflow": 0,
+  "title": "Store support",
+  "mode": "dark",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "support",
+  "lang": "en",
+  "theme": "dark",
+  "width": 768,
+  "overflow": 0,
+  "title": "Store support",
+  "mode": "dark",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "support",
+  "lang": "en",
+  "theme": "dark",
+  "width": 1440,
+  "overflow": 0,
+  "title": "Store support",
+  "mode": "dark",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "login",
+  "lang": "en",
+  "theme": "light",
+  "width": 390,
+  "overflow": 0,
+  "title": "Log in to your account",
+  "mode": "light",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "login",
+  "lang": "en",
+  "theme": "light",
+  "width": 768,
+  "overflow": 0,
+  "title": "Log in to your account",
+  "mode": "light",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "login",
+  "lang": "en",
+  "theme": "light",
+  "width": 1440,
+  "overflow": 0,
+  "title": "Log in to your account",
+  "mode": "light",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "login",
+  "lang": "en",
+  "theme": "dark",
+  "width": 390,
+  "overflow": 0,
+  "title": "Log in to your account",
+  "mode": "dark",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "login",
+  "lang": "en",
+  "theme": "dark",
+  "width": 768,
+  "overflow": 0,
+  "title": "Log in to your account",
+  "mode": "dark",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "login",
+  "lang": "en",
+  "theme": "dark",
+  "width": 1440,
+  "overflow": 0,
+  "title": "Log in to your account",
+  "mode": "dark",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "register",
+  "lang": "en",
+  "theme": "light",
+  "width": 390,
+  "overflow": 0,
+  "title": "Create an account",
+  "mode": "light",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "register",
+  "lang": "en",
+  "theme": "light",
+  "width": 768,
+  "overflow": 0,
+  "title": "Create an account",
+  "mode": "light",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "register",
+  "lang": "en",
+  "theme": "light",
+  "width": 1440,
+  "overflow": 0,
+  "title": "Create an account",
+  "mode": "light",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "register",
+  "lang": "en",
+  "theme": "dark",
+  "width": 390,
+  "overflow": 0,
+  "title": "Create an account",
+  "mode": "dark",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "register",
+  "lang": "en",
+  "theme": "dark",
+  "width": 768,
+  "overflow": 0,
+  "title": "Create an account",
+  "mode": "dark",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "register",
+  "lang": "en",
+  "theme": "dark",
+  "width": 1440,
+  "overflow": 0,
+  "title": "Create an account",
+  "mode": "dark",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "forgot",
+  "lang": "en",
+  "theme": "light",
+  "width": 390,
+  "overflow": 0,
+  "title": "Forgot password",
+  "mode": "light",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "forgot",
+  "lang": "en",
+  "theme": "light",
+  "width": 768,
+  "overflow": 0,
+  "title": "Forgot password",
+  "mode": "light",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "forgot",
+  "lang": "en",
+  "theme": "light",
+  "width": 1440,
+  "overflow": 0,
+  "title": "Forgot password",
+  "mode": "light",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "forgot",
+  "lang": "en",
+  "theme": "dark",
+  "width": 390,
+  "overflow": 0,
+  "title": "Forgot password",
+  "mode": "dark",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "forgot",
+  "lang": "en",
+  "theme": "dark",
+  "width": 768,
+  "overflow": 0,
+  "title": "Forgot password",
+  "mode": "dark",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "forgot",
+  "lang": "en",
+  "theme": "dark",
+  "width": 1440,
+  "overflow": 0,
+  "title": "Forgot password",
+  "mode": "dark",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "reset",
+  "lang": "en",
+  "theme": "light",
+  "width": 390,
+  "overflow": 0,
+  "title": "Reset password",
+  "mode": "light",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "reset",
+  "lang": "en",
+  "theme": "light",
+  "width": 768,
+  "overflow": 0,
+  "title": "Reset password",
+  "mode": "light",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "reset",
+  "lang": "en",
+  "theme": "light",
+  "width": 1440,
+  "overflow": 0,
+  "title": "Reset password",
+  "mode": "light",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "reset",
+  "lang": "en",
+  "theme": "dark",
+  "width": 390,
+  "overflow": 0,
+  "title": "Reset password",
+  "mode": "dark",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "reset",
+  "lang": "en",
+  "theme": "dark",
+  "width": 768,
+  "overflow": 0,
+  "title": "Reset password",
+  "mode": "dark",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "reset",
+  "lang": "en",
+  "theme": "dark",
+  "width": 1440,
+  "overflow": 0,
+  "title": "Reset password",
+  "mode": "dark",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "affiliate-public",
+  "lang": "en",
+  "theme": "light",
+  "width": 390,
+  "overflow": 0,
+  "title": "Earn with ብር Cart",
+  "mode": "light",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "affiliate-public",
+  "lang": "en",
+  "theme": "light",
+  "width": 768,
+  "overflow": 0,
+  "title": "Earn with ብር Cart",
+  "mode": "light",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "affiliate-public",
+  "lang": "en",
+  "theme": "light",
+  "width": 1440,
+  "overflow": 0,
+  "title": "Earn with ብር Cart",
+  "mode": "light",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "affiliate-public",
+  "lang": "en",
+  "theme": "dark",
+  "width": 390,
+  "overflow": 0,
+  "title": "Earn with ብር Cart",
+  "mode": "dark",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "affiliate-public",
+  "lang": "en",
+  "theme": "dark",
+  "width": 768,
+  "overflow": 0,
+  "title": "Earn with ብር Cart",
+  "mode": "dark",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "affiliate-public",
+  "lang": "en",
+  "theme": "dark",
+  "width": 1440,
+  "overflow": 0,
+  "title": "Earn with ብር Cart",
+  "mode": "dark",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "spin-public",
+  "lang": "en",
+  "theme": "light",
+  "width": 390,
+  "overflow": 0,
+  "title": "Spin & Win",
+  "mode": "light",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "spin-public",
+  "lang": "en",
+  "theme": "light",
+  "width": 768,
+  "overflow": 0,
+  "title": "Spin & Win",
+  "mode": "light",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "spin-public",
+  "lang": "en",
+  "theme": "light",
+  "width": 1440,
+  "overflow": 0,
+  "title": "Spin & Win",
+  "mode": "light",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "spin-public",
+  "lang": "en",
+  "theme": "dark",
+  "width": 390,
+  "overflow": 0,
+  "title": "Spin & Win",
+  "mode": "dark",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "spin-public",
+  "lang": "en",
+  "theme": "dark",
+  "width": 768,
+  "overflow": 0,
+  "title": "Spin & Win",
+  "mode": "dark",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "spin-public",
+  "lang": "en",
+  "theme": "dark",
+  "width": 1440,
+  "overflow": 0,
+  "title": "Spin & Win",
+  "mode": "dark",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "cart",
+  "lang": "en",
+  "theme": "light",
+  "width": 390,
+  "overflow": 0,
+  "title": "Your cart",
+  "mode": "light",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "cart",
+  "lang": "en",
+  "theme": "light",
+  "width": 768,
+  "overflow": 0,
+  "title": "Your cart",
+  "mode": "light",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "cart",
+  "lang": "en",
+  "theme": "light",
+  "width": 1440,
+  "overflow": 0,
+  "title": "Your cart",
+  "mode": "light",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "cart",
+  "lang": "en",
+  "theme": "dark",
+  "width": 390,
+  "overflow": 0,
+  "title": "Your cart",
+  "mode": "dark",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "cart",
+  "lang": "en",
+  "theme": "dark",
+  "width": 768,
+  "overflow": 0,
+  "title": "Your cart",
+  "mode": "dark",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "cart",
+  "lang": "en",
+  "theme": "dark",
+  "width": 1440,
+  "overflow": 0,
+  "title": "Your cart",
+  "mode": "dark",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "checkout",
+  "lang": "en",
+  "theme": "light",
+  "width": 390,
+  "overflow": 0,
+  "title": "Checkout",
+  "mode": "light",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "checkout",
+  "lang": "en",
+  "theme": "light",
+  "width": 768,
+  "overflow": 0,
+  "title": "Checkout",
+  "mode": "light",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "checkout",
+  "lang": "en",
+  "theme": "light",
+  "width": 1440,
+  "overflow": 0,
+  "title": "Checkout",
+  "mode": "light",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "checkout",
+  "lang": "en",
+  "theme": "dark",
+  "width": 390,
+  "overflow": 0,
+  "title": "Checkout",
+  "mode": "dark",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "checkout",
+  "lang": "en",
+  "theme": "dark",
+  "width": 768,
+  "overflow": 0,
+  "title": "Checkout",
+  "mode": "dark",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "checkout",
+  "lang": "en",
+  "theme": "dark",
+  "width": 1440,
+  "overflow": 0,
+  "title": "Checkout",
+  "mode": "dark",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "checkout-outside",
+  "lang": "en",
+  "theme": "light",
+  "width": 390,
+  "overflow": 0,
+  "title": "Checkout",
+  "mode": "light",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "checkout-outside",
+  "lang": "en",
+  "theme": "light",
+  "width": 768,
+  "overflow": 0,
+  "title": "Checkout",
+  "mode": "light",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "checkout-outside",
+  "lang": "en",
+  "theme": "light",
+  "width": 1440,
+  "overflow": 0,
+  "title": "Checkout",
+  "mode": "light",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "checkout-outside",
+  "lang": "en",
+  "theme": "dark",
+  "width": 390,
+  "overflow": 0,
+  "title": "Checkout",
+  "mode": "dark",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "checkout-outside",
+  "lang": "en",
+  "theme": "dark",
+  "width": 768,
+  "overflow": 0,
+  "title": "Checkout",
+  "mode": "dark",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "checkout-outside",
+  "lang": "en",
+  "theme": "dark",
+  "width": 1440,
+  "overflow": 0,
+  "title": "Checkout",
+  "mode": "dark",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "verify-email",
+  "lang": "en",
+  "theme": "light",
+  "width": 390,
+  "overflow": 0,
+  "title": "Email verification",
+  "mode": "light",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "verify-email",
+  "lang": "en",
+  "theme": "light",
+  "width": 768,
+  "overflow": 0,
+  "title": "Email verification",
+  "mode": "light",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "verify-email",
+  "lang": "en",
+  "theme": "light",
+  "width": 1440,
+  "overflow": 0,
+  "title": "Email verification",
+  "mode": "light",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "verify-email",
+  "lang": "en",
+  "theme": "dark",
+  "width": 390,
+  "overflow": 0,
+  "title": "Email verification",
+  "mode": "dark",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "verify-email",
+  "lang": "en",
+  "theme": "dark",
+  "width": 768,
+  "overflow": 0,
+  "title": "Email verification",
+  "mode": "dark",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "verify-email",
+  "lang": "en",
+  "theme": "dark",
+  "width": 1440,
+  "overflow": 0,
+  "title": "Email verification",
+  "mode": "dark",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "challenge",
+  "lang": "en",
+  "theme": "light",
+  "width": 390,
+  "overflow": 0,
+  "title": "Authentication code",
+  "mode": "light",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "challenge",
+  "lang": "en",
+  "theme": "light",
+  "width": 768,
+  "overflow": 0,
+  "title": "Authentication code",
+  "mode": "light",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "challenge",
+  "lang": "en",
+  "theme": "light",
+  "width": 1440,
+  "overflow": 0,
+  "title": "Authentication code",
+  "mode": "light",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "challenge",
+  "lang": "en",
+  "theme": "dark",
+  "width": 390,
+  "overflow": 0,
+  "title": "Authentication code",
+  "mode": "dark",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "challenge",
+  "lang": "en",
+  "theme": "dark",
+  "width": 768,
+  "overflow": 0,
+  "title": "Authentication code",
+  "mode": "dark",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "challenge",
+  "lang": "en",
+  "theme": "dark",
+  "width": 1440,
+  "overflow": 0,
+  "title": "Authentication code",
+  "mode": "dark",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "challenge-recovery",
+  "lang": "en",
+  "theme": "light",
+  "width": 390,
+  "overflow": 0,
+  "title": "Recovery code",
+  "mode": "light",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "challenge-recovery",
+  "lang": "en",
+  "theme": "light",
+  "width": 768,
+  "overflow": 0,
+  "title": "Recovery code",
+  "mode": "light",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "challenge-recovery",
+  "lang": "en",
+  "theme": "light",
+  "width": 1440,
+  "overflow": 0,
+  "title": "Recovery code",
+  "mode": "light",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "challenge-recovery",
+  "lang": "en",
+  "theme": "dark",
+  "width": 390,
+  "overflow": 0,
+  "title": "Recovery code",
+  "mode": "dark",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "challenge-recovery",
+  "lang": "en",
+  "theme": "dark",
+  "width": 768,
+  "overflow": 0,
+  "title": "Recovery code",
+  "mode": "dark",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "challenge-recovery",
+  "lang": "en",
+  "theme": "dark",
+  "width": 1440,
+  "overflow": 0,
+  "title": "Recovery code",
+  "mode": "dark",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "confirm-password",
+  "lang": "en",
+  "theme": "light",
+  "width": 390,
+  "overflow": 0,
+  "title": "Confirm password",
+  "mode": "light",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "confirm-password",
+  "lang": "en",
+  "theme": "light",
+  "width": 768,
+  "overflow": 0,
+  "title": "Confirm password",
+  "mode": "light",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "confirm-password",
+  "lang": "en",
+  "theme": "light",
+  "width": 1440,
+  "overflow": 0,
+  "title": "Confirm password",
+  "mode": "light",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "confirm-password",
+  "lang": "en",
+  "theme": "dark",
+  "width": 390,
+  "overflow": 0,
+  "title": "Confirm password",
+  "mode": "dark",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "confirm-password",
+  "lang": "en",
+  "theme": "dark",
+  "width": 768,
+  "overflow": 0,
+  "title": "Confirm password",
+  "mode": "dark",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "confirm-password",
+  "lang": "en",
+  "theme": "dark",
+  "width": 1440,
+  "overflow": 0,
+  "title": "Confirm password",
+  "mode": "dark",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "account",
+  "lang": "en",
+  "theme": "light",
+  "width": 390,
+  "overflow": 0,
+  "title": "Customer Demo",
+  "mode": "light",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "account",
+  "lang": "en",
+  "theme": "light",
+  "width": 768,
+  "overflow": 0,
+  "title": "Customer Demo",
+  "mode": "light",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "account",
+  "lang": "en",
+  "theme": "light",
+  "width": 1440,
+  "overflow": 0,
+  "title": "Customer Demo",
+  "mode": "light",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "account",
+  "lang": "en",
+  "theme": "dark",
+  "width": 390,
+  "overflow": 0,
+  "title": "Customer Demo",
+  "mode": "dark",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "account",
+  "lang": "en",
+  "theme": "dark",
+  "width": 768,
+  "overflow": 0,
+  "title": "Customer Demo",
+  "mode": "dark",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "account",
+  "lang": "en",
+  "theme": "dark",
+  "width": 1440,
+  "overflow": 0,
+  "title": "Customer Demo",
+  "mode": "dark",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "profile",
+  "lang": "en",
+  "theme": "light",
+  "width": 390,
+  "overflow": 0,
+  "title": "Profile settings",
+  "mode": "light",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "profile",
+  "lang": "en",
+  "theme": "light",
+  "width": 768,
+  "overflow": 0,
+  "title": "Profile settings",
+  "mode": "light",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "profile",
+  "lang": "en",
+  "theme": "light",
+  "width": 1440,
+  "overflow": 0,
+  "title": "Profile settings",
+  "mode": "light",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "profile",
+  "lang": "en",
+  "theme": "dark",
+  "width": 390,
+  "overflow": 0,
+  "title": "Profile settings",
+  "mode": "dark",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "profile",
+  "lang": "en",
+  "theme": "dark",
+  "width": 768,
+  "overflow": 0,
+  "title": "Profile settings",
+  "mode": "dark",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "profile",
+  "lang": "en",
+  "theme": "dark",
+  "width": 1440,
+  "overflow": 0,
+  "title": "Profile settings",
+  "mode": "dark",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "appearance",
+  "lang": "en",
+  "theme": "light",
+  "width": 390,
+  "overflow": 0,
+  "title": "Appearance settings",
+  "mode": "light",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "appearance",
+  "lang": "en",
+  "theme": "light",
+  "width": 768,
+  "overflow": 0,
+  "title": "Appearance settings",
+  "mode": "light",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "appearance",
+  "lang": "en",
+  "theme": "light",
+  "width": 1440,
+  "overflow": 0,
+  "title": "Appearance settings",
+  "mode": "light",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "appearance",
+  "lang": "en",
+  "theme": "dark",
+  "width": 390,
+  "overflow": 0,
+  "title": "Appearance settings",
+  "mode": "dark",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "appearance",
+  "lang": "en",
+  "theme": "dark",
+  "width": 768,
+  "overflow": 0,
+  "title": "Appearance settings",
+  "mode": "dark",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "appearance",
+  "lang": "en",
+  "theme": "dark",
+  "width": 1440,
+  "overflow": 0,
+  "title": "Appearance settings",
+  "mode": "dark",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "security",
+  "lang": "en",
+  "theme": "light",
+  "width": 390,
+  "overflow": 0,
+  "title": "Security settings",
+  "mode": "light",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "security",
+  "lang": "en",
+  "theme": "light",
+  "width": 768,
+  "overflow": 0,
+  "title": "Security settings",
+  "mode": "light",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "security",
+  "lang": "en",
+  "theme": "light",
+  "width": 1440,
+  "overflow": 0,
+  "title": "Security settings",
+  "mode": "light",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "security",
+  "lang": "en",
+  "theme": "dark",
+  "width": 390,
+  "overflow": 0,
+  "title": "Security settings",
+  "mode": "dark",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "security",
+  "lang": "en",
+  "theme": "dark",
+  "width": 768,
+  "overflow": 0,
+  "title": "Security settings",
+  "mode": "dark",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "security",
+  "lang": "en",
+  "theme": "dark",
+  "width": 1440,
+  "overflow": 0,
+  "title": "Security settings",
+  "mode": "dark",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "order-pending",
+  "lang": "en",
+  "theme": "light",
+  "width": 390,
+  "overflow": 0,
+  "title": "[sample order]",
+  "mode": "light",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "order-pending",
+  "lang": "en",
+  "theme": "light",
+  "width": 768,
+  "overflow": 0,
+  "title": "[sample order]",
+  "mode": "light",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "order-pending",
+  "lang": "en",
+  "theme": "light",
+  "width": 1440,
+  "overflow": 0,
+  "title": "[sample order]",
+  "mode": "light",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "order-pending",
+  "lang": "en",
+  "theme": "dark",
+  "width": 390,
+  "overflow": 0,
+  "title": "[sample order]",
+  "mode": "dark",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "order-pending",
+  "lang": "en",
+  "theme": "dark",
+  "width": 768,
+  "overflow": 0,
+  "title": "[sample order]",
+  "mode": "dark",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "order-pending",
+  "lang": "en",
+  "theme": "dark",
+  "width": 1440,
+  "overflow": 0,
+  "title": "[sample order]",
+  "mode": "dark",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "order-manual",
+  "lang": "en",
+  "theme": "light",
+  "width": 390,
+  "overflow": 0,
+  "title": "[sample order]",
+  "mode": "light",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "order-manual",
+  "lang": "en",
+  "theme": "light",
+  "width": 768,
+  "overflow": 0,
+  "title": "[sample order]",
+  "mode": "light",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "order-manual",
+  "lang": "en",
+  "theme": "light",
+  "width": 1440,
+  "overflow": 0,
+  "title": "[sample order]",
+  "mode": "light",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "order-manual",
+  "lang": "en",
+  "theme": "dark",
+  "width": 390,
+  "overflow": 0,
+  "title": "[sample order]",
+  "mode": "dark",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "order-manual",
+  "lang": "en",
+  "theme": "dark",
+  "width": 768,
+  "overflow": 0,
+  "title": "[sample order]",
+  "mode": "dark",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "order-manual",
+  "lang": "en",
+  "theme": "dark",
+  "width": 1440,
+  "overflow": 0,
+  "title": "[sample order]",
+  "mode": "dark",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "order-verified",
+  "lang": "en",
+  "theme": "light",
+  "width": 390,
+  "overflow": 0,
+  "title": "[sample order]",
+  "mode": "light",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "order-verified",
+  "lang": "en",
+  "theme": "light",
+  "width": 768,
+  "overflow": 0,
+  "title": "[sample order]",
+  "mode": "light",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "order-verified",
+  "lang": "en",
+  "theme": "light",
+  "width": 1440,
+  "overflow": 0,
+  "title": "[sample order]",
+  "mode": "light",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "order-verified",
+  "lang": "en",
+  "theme": "dark",
+  "width": 390,
+  "overflow": 0,
+  "title": "[sample order]",
+  "mode": "dark",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "order-verified",
+  "lang": "en",
+  "theme": "dark",
+  "width": 768,
+  "overflow": 0,
+  "title": "[sample order]",
+  "mode": "dark",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "order-verified",
+  "lang": "en",
+  "theme": "dark",
+  "width": 1440,
+  "overflow": 0,
+  "title": "[sample order]",
+  "mode": "dark",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "guest-order",
+  "lang": "en",
+  "theme": "light",
+  "width": 390,
+  "overflow": 0,
+  "title": "[sample order]",
+  "mode": "light",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "guest-order",
+  "lang": "en",
+  "theme": "light",
+  "width": 768,
+  "overflow": 0,
+  "title": "[sample order]",
+  "mode": "light",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "guest-order",
+  "lang": "en",
+  "theme": "light",
+  "width": 1440,
+  "overflow": 0,
+  "title": "[sample order]",
+  "mode": "light",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "guest-order",
+  "lang": "en",
+  "theme": "dark",
+  "width": 390,
+  "overflow": 0,
+  "title": "[sample order]",
+  "mode": "dark",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "guest-order",
+  "lang": "en",
+  "theme": "dark",
+  "width": 768,
+  "overflow": 0,
+  "title": "[sample order]",
+  "mode": "dark",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "guest-order",
+  "lang": "en",
+  "theme": "dark",
+  "width": 1440,
+  "overflow": 0,
+  "title": "[sample order]",
+  "mode": "dark",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "affiliate-dashboard",
+  "lang": "en",
+  "theme": "light",
+  "width": 390,
+  "overflow": 0,
+  "title": "Earn with ብር Cart",
+  "mode": "light",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "affiliate-dashboard",
+  "lang": "en",
+  "theme": "light",
+  "width": 768,
+  "overflow": 0,
+  "title": "Earn with ብር Cart",
+  "mode": "light",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "affiliate-dashboard",
+  "lang": "en",
+  "theme": "light",
+  "width": 1440,
+  "overflow": 0,
+  "title": "Earn with ብር Cart",
+  "mode": "light",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "affiliate-dashboard",
+  "lang": "en",
+  "theme": "dark",
+  "width": 390,
+  "overflow": 0,
+  "title": "Earn with ብር Cart",
+  "mode": "dark",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "affiliate-dashboard",
+  "lang": "en",
+  "theme": "dark",
+  "width": 768,
+  "overflow": 0,
+  "title": "Earn with ብር Cart",
+  "mode": "dark",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "affiliate-dashboard",
+  "lang": "en",
+  "theme": "dark",
+  "width": 1440,
+  "overflow": 0,
+  "title": "Earn with ብር Cart",
+  "mode": "dark",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "spin-customer",
+  "lang": "en",
+  "theme": "light",
+  "width": 390,
+  "overflow": 0,
+  "title": "Spin & Win",
+  "mode": "light",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "spin-customer",
+  "lang": "en",
+  "theme": "light",
+  "width": 768,
+  "overflow": 0,
+  "title": "Spin & Win",
+  "mode": "light",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "spin-customer",
+  "lang": "en",
+  "theme": "light",
+  "width": 1440,
+  "overflow": 0,
+  "title": "Spin & Win",
+  "mode": "light",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "spin-customer",
+  "lang": "en",
+  "theme": "dark",
+  "width": 390,
+  "overflow": 0,
+  "title": "Spin & Win",
+  "mode": "dark",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "spin-customer",
+  "lang": "en",
+  "theme": "dark",
+  "width": 768,
+  "overflow": 0,
+  "title": "Spin & Win",
+  "mode": "dark",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "spin-customer",
+  "lang": "en",
+  "theme": "dark",
+  "width": 1440,
+  "overflow": 0,
+  "title": "Spin & Win",
+  "mode": "dark",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "delivery",
+  "lang": "en",
+  "theme": "light",
+  "width": 390,
+  "overflow": 0,
+  "title": "My deliveries",
+  "mode": "light",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "delivery",
+  "lang": "en",
+  "theme": "light",
+  "width": 768,
+  "overflow": 0,
+  "title": "My deliveries",
+  "mode": "light",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "delivery",
+  "lang": "en",
+  "theme": "light",
+  "width": 1440,
+  "overflow": 0,
+  "title": "My deliveries",
+  "mode": "light",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "delivery",
+  "lang": "en",
+  "theme": "dark",
+  "width": 390,
+  "overflow": 0,
+  "title": "My deliveries",
+  "mode": "dark",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "delivery",
+  "lang": "en",
+  "theme": "dark",
+  "width": 768,
+  "overflow": 0,
+  "title": "My deliveries",
+  "mode": "dark",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "delivery",
+  "lang": "en",
+  "theme": "dark",
+  "width": 1440,
+  "overflow": 0,
+  "title": "My deliveries",
+  "mode": "dark",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "owner",
+  "lang": "en",
+  "theme": "light",
+  "width": 390,
+  "overflow": 0,
+  "title": "Store overview",
+  "mode": "light",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "owner",
+  "lang": "en",
+  "theme": "light",
+  "width": 768,
+  "overflow": 0,
+  "title": "Store overview",
+  "mode": "light",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "owner",
+  "lang": "en",
+  "theme": "light",
+  "width": 1440,
+  "overflow": 0,
+  "title": "Store overview",
+  "mode": "light",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "owner",
+  "lang": "en",
+  "theme": "dark",
+  "width": 390,
+  "overflow": 0,
+  "title": "Store overview",
+  "mode": "dark",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "owner",
+  "lang": "en",
+  "theme": "dark",
+  "width": 768,
+  "overflow": 0,
+  "title": "Store overview",
+  "mode": "dark",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "owner",
+  "lang": "en",
+  "theme": "dark",
+  "width": 1440,
+  "overflow": 0,
+  "title": "Store overview",
+  "mode": "dark",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "operations",
+  "lang": "en",
+  "theme": "light",
+  "width": 390,
+  "overflow": 0,
+  "title": "Store operations",
+  "mode": "light",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "operations",
+  "lang": "en",
+  "theme": "light",
+  "width": 768,
+  "overflow": 0,
+  "title": "Store operations",
+  "mode": "light",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "operations",
+  "lang": "en",
+  "theme": "light",
+  "width": 1440,
+  "overflow": 0,
+  "title": "Store operations",
+  "mode": "light",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "operations",
+  "lang": "en",
+  "theme": "dark",
+  "width": 390,
+  "overflow": 0,
+  "title": "Store operations",
+  "mode": "dark",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "operations",
+  "lang": "en",
+  "theme": "dark",
+  "width": 768,
+  "overflow": 0,
+  "title": "Store operations",
+  "mode": "dark",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "operations",
+  "lang": "en",
+  "theme": "dark",
+  "width": 1440,
+  "overflow": 0,
+  "title": "Store operations",
+  "mode": "dark",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "owner-orders",
+  "lang": "en",
+  "theme": "light",
+  "width": 390,
+  "overflow": 0,
+  "title": "Orders",
+  "mode": "light",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "owner-orders",
+  "lang": "en",
+  "theme": "light",
+  "width": 768,
+  "overflow": 0,
+  "title": "Orders",
+  "mode": "light",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "owner-orders",
+  "lang": "en",
+  "theme": "light",
+  "width": 1440,
+  "overflow": 0,
+  "title": "Orders",
+  "mode": "light",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "owner-orders",
+  "lang": "en",
+  "theme": "dark",
+  "width": 390,
+  "overflow": 0,
+  "title": "Orders",
+  "mode": "dark",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "owner-orders",
+  "lang": "en",
+  "theme": "dark",
+  "width": 768,
+  "overflow": 0,
+  "title": "Orders",
+  "mode": "dark",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "owner-orders",
+  "lang": "en",
+  "theme": "dark",
+  "width": 1440,
+  "overflow": 0,
+  "title": "Orders",
+  "mode": "dark",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "owner-order",
+  "lang": "en",
+  "theme": "light",
+  "width": 390,
+  "overflow": 0,
+  "title": "Order details",
+  "mode": "light",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "owner-order",
+  "lang": "en",
+  "theme": "light",
+  "width": 768,
+  "overflow": 0,
+  "title": "Order details",
+  "mode": "light",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "owner-order",
+  "lang": "en",
+  "theme": "light",
+  "width": 1440,
+  "overflow": 0,
+  "title": "Order details",
+  "mode": "light",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "owner-order",
+  "lang": "en",
+  "theme": "dark",
+  "width": 390,
+  "overflow": 0,
+  "title": "Order details",
+  "mode": "dark",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "owner-order",
+  "lang": "en",
+  "theme": "dark",
+  "width": 768,
+  "overflow": 0,
+  "title": "Order details",
+  "mode": "dark",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "owner-order",
+  "lang": "en",
+  "theme": "dark",
+  "width": 1440,
+  "overflow": 0,
+  "title": "Order details",
+  "mode": "dark",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "owner-review",
+  "lang": "en",
+  "theme": "light",
+  "width": 390,
+  "overflow": 0,
+  "title": "Order details",
+  "mode": "light",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "owner-review",
+  "lang": "en",
+  "theme": "light",
+  "width": 768,
+  "overflow": 0,
+  "title": "Order details",
+  "mode": "light",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "owner-review",
+  "lang": "en",
+  "theme": "light",
+  "width": 1440,
+  "overflow": 0,
+  "title": "Order details",
+  "mode": "light",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "owner-review",
+  "lang": "en",
+  "theme": "dark",
+  "width": 390,
+  "overflow": 0,
+  "title": "Order details",
+  "mode": "dark",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "owner-review",
+  "lang": "en",
+  "theme": "dark",
+  "width": 768,
+  "overflow": 0,
+  "title": "Order details",
+  "mode": "dark",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "owner-review",
+  "lang": "en",
+  "theme": "dark",
+  "width": 1440,
+  "overflow": 0,
+  "title": "Order details",
+  "mode": "dark",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "owner-reports",
+  "lang": "en",
+  "theme": "light",
+  "width": 390,
+  "overflow": 0,
+  "title": "Sales reports",
+  "mode": "light",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "owner-reports",
+  "lang": "en",
+  "theme": "light",
+  "width": 768,
+  "overflow": 0,
+  "title": "Sales reports",
+  "mode": "light",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "owner-reports",
+  "lang": "en",
+  "theme": "light",
+  "width": 1440,
+  "overflow": 0,
+  "title": "Sales reports",
+  "mode": "light",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "owner-reports",
+  "lang": "en",
+  "theme": "dark",
+  "width": 390,
+  "overflow": 0,
+  "title": "Sales reports",
+  "mode": "dark",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "owner-reports",
+  "lang": "en",
+  "theme": "dark",
+  "width": 768,
+  "overflow": 0,
+  "title": "Sales reports",
+  "mode": "dark",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "owner-reports",
+  "lang": "en",
+  "theme": "dark",
+  "width": 1440,
+  "overflow": 0,
+  "title": "Sales reports",
+  "mode": "dark",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "owner-products",
+  "lang": "en",
+  "theme": "light",
+  "width": 390,
+  "overflow": 0,
+  "title": "Catalog & stock",
+  "mode": "light",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "owner-products",
+  "lang": "en",
+  "theme": "light",
+  "width": 768,
+  "overflow": 0,
+  "title": "Catalog & stock",
+  "mode": "light",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "owner-products",
+  "lang": "en",
+  "theme": "light",
+  "width": 1440,
+  "overflow": 0,
+  "title": "Catalog & stock",
+  "mode": "light",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "owner-products",
+  "lang": "en",
+  "theme": "dark",
+  "width": 390,
+  "overflow": 0,
+  "title": "Catalog & stock",
+  "mode": "dark",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "owner-products",
+  "lang": "en",
+  "theme": "dark",
+  "width": 768,
+  "overflow": 0,
+  "title": "Catalog & stock",
+  "mode": "dark",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "owner-products",
+  "lang": "en",
+  "theme": "dark",
+  "width": 1440,
+  "overflow": 0,
+  "title": "Catalog & stock",
+  "mode": "dark",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "owner-bundles",
+  "lang": "en",
+  "theme": "light",
+  "width": 390,
+  "overflow": 0,
+  "title": "Bundle contents",
+  "mode": "light",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "owner-bundles",
+  "lang": "en",
+  "theme": "light",
+  "width": 768,
+  "overflow": 0,
+  "title": "Bundle contents",
+  "mode": "light",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "owner-bundles",
+  "lang": "en",
+  "theme": "light",
+  "width": 1440,
+  "overflow": 0,
+  "title": "Bundle contents",
+  "mode": "light",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "owner-bundles",
+  "lang": "en",
+  "theme": "dark",
+  "width": 390,
+  "overflow": 0,
+  "title": "Bundle contents",
+  "mode": "dark",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "owner-bundles",
+  "lang": "en",
+  "theme": "dark",
+  "width": 768,
+  "overflow": 0,
+  "title": "Bundle contents",
+  "mode": "dark",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "owner-bundles",
+  "lang": "en",
+  "theme": "dark",
+  "width": 1440,
+  "overflow": 0,
+  "title": "Bundle contents",
+  "mode": "dark",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "owner-promotions",
+  "lang": "en",
+  "theme": "light",
+  "width": 390,
+  "overflow": 0,
+  "title": "Scheduled deals",
+  "mode": "light",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "owner-promotions",
+  "lang": "en",
+  "theme": "light",
+  "width": 768,
+  "overflow": 0,
+  "title": "Scheduled deals",
+  "mode": "light",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "owner-promotions",
+  "lang": "en",
+  "theme": "light",
+  "width": 1440,
+  "overflow": 0,
+  "title": "Scheduled deals",
+  "mode": "light",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "owner-promotions",
+  "lang": "en",
+  "theme": "dark",
+  "width": 390,
+  "overflow": 0,
+  "title": "Scheduled deals",
+  "mode": "dark",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "owner-promotions",
+  "lang": "en",
+  "theme": "dark",
+  "width": 768,
+  "overflow": 0,
+  "title": "Scheduled deals",
+  "mode": "dark",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "owner-promotions",
+  "lang": "en",
+  "theme": "dark",
+  "width": 1440,
+  "overflow": 0,
+  "title": "Scheduled deals",
+  "mode": "dark",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "owner-files",
+  "lang": "en",
+  "theme": "light",
+  "width": 390,
+  "overflow": 0,
+  "title": "Digital files",
+  "mode": "light",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "owner-files",
+  "lang": "en",
+  "theme": "light",
+  "width": 768,
+  "overflow": 0,
+  "title": "Digital files",
+  "mode": "light",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "owner-files",
+  "lang": "en",
+  "theme": "light",
+  "width": 1440,
+  "overflow": 0,
+  "title": "Digital files",
+  "mode": "light",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "owner-files",
+  "lang": "en",
+  "theme": "dark",
+  "width": 390,
+  "overflow": 0,
+  "title": "Digital files",
+  "mode": "dark",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "owner-files",
+  "lang": "en",
+  "theme": "dark",
+  "width": 768,
+  "overflow": 0,
+  "title": "Digital files",
+  "mode": "dark",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "owner-files",
+  "lang": "en",
+  "theme": "dark",
+  "width": 1440,
+  "overflow": 0,
+  "title": "Digital files",
+  "mode": "dark",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "owner-zones",
+  "lang": "en",
+  "theme": "light",
+  "width": 390,
+  "overflow": 0,
+  "title": "Delivery areas",
+  "mode": "light",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "owner-zones",
+  "lang": "en",
+  "theme": "light",
+  "width": 768,
+  "overflow": 0,
+  "title": "Delivery areas",
+  "mode": "light",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "owner-zones",
+  "lang": "en",
+  "theme": "light",
+  "width": 1440,
+  "overflow": 0,
+  "title": "Delivery areas",
+  "mode": "light",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "owner-zones",
+  "lang": "en",
+  "theme": "dark",
+  "width": 390,
+  "overflow": 0,
+  "title": "Delivery areas",
+  "mode": "dark",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "owner-zones",
+  "lang": "en",
+  "theme": "dark",
+  "width": 768,
+  "overflow": 0,
+  "title": "Delivery areas",
+  "mode": "dark",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "owner-zones",
+  "lang": "en",
+  "theme": "dark",
+  "width": 1440,
+  "overflow": 0,
+  "title": "Delivery areas",
+  "mode": "dark",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "owner-homepage",
+  "lang": "en",
+  "theme": "light",
+  "width": 390,
+  "overflow": 0,
+  "title": "Homepage content",
+  "mode": "light",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "owner-homepage",
+  "lang": "en",
+  "theme": "light",
+  "width": 768,
+  "overflow": 0,
+  "title": "Homepage content",
+  "mode": "light",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "owner-homepage",
+  "lang": "en",
+  "theme": "light",
+  "width": 1440,
+  "overflow": 0,
+  "title": "Homepage content",
+  "mode": "light",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "owner-homepage",
+  "lang": "en",
+  "theme": "dark",
+  "width": 390,
+  "overflow": 0,
+  "title": "Homepage content",
+  "mode": "dark",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "owner-homepage",
+  "lang": "en",
+  "theme": "dark",
+  "width": 768,
+  "overflow": 0,
+  "title": "Homepage content",
+  "mode": "dark",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "owner-homepage",
+  "lang": "en",
+  "theme": "dark",
+  "width": 1440,
+  "overflow": 0,
+  "title": "Homepage content",
+  "mode": "dark",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "owner-affiliates",
+  "lang": "en",
+  "theme": "light",
+  "width": 390,
+  "overflow": 0,
+  "title": "Affiliate applications",
+  "mode": "light",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "owner-affiliates",
+  "lang": "en",
+  "theme": "light",
+  "width": 768,
+  "overflow": 0,
+  "title": "Affiliate applications",
+  "mode": "light",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "owner-affiliates",
+  "lang": "en",
+  "theme": "light",
+  "width": 1440,
+  "overflow": 0,
+  "title": "Affiliate applications",
+  "mode": "light",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "owner-affiliates",
+  "lang": "en",
+  "theme": "dark",
+  "width": 390,
+  "overflow": 0,
+  "title": "Affiliate applications",
+  "mode": "dark",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "owner-affiliates",
+  "lang": "en",
+  "theme": "dark",
+  "width": 768,
+  "overflow": 0,
+  "title": "Affiliate applications",
+  "mode": "dark",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "owner-affiliates",
+  "lang": "en",
+  "theme": "dark",
+  "width": 1440,
+  "overflow": 0,
+  "title": "Affiliate applications",
+  "mode": "dark",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "owner-commissions",
+  "lang": "en",
+  "theme": "light",
+  "width": 390,
+  "overflow": 0,
+  "title": "Commission ledger",
+  "mode": "light",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "owner-commissions",
+  "lang": "en",
+  "theme": "light",
+  "width": 768,
+  "overflow": 0,
+  "title": "Commission ledger",
+  "mode": "light",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "owner-commissions",
+  "lang": "en",
+  "theme": "light",
+  "width": 1440,
+  "overflow": 0,
+  "title": "Commission ledger",
+  "mode": "light",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "owner-commissions",
+  "lang": "en",
+  "theme": "dark",
+  "width": 390,
+  "overflow": 0,
+  "title": "Commission ledger",
+  "mode": "dark",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "owner-commissions",
+  "lang": "en",
+  "theme": "dark",
+  "width": 768,
+  "overflow": 0,
+  "title": "Commission ledger",
+  "mode": "dark",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "owner-commissions",
+  "lang": "en",
+  "theme": "dark",
+  "width": 1440,
+  "overflow": 0,
+  "title": "Commission ledger",
+  "mode": "dark",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "owner-prizes",
+  "lang": "en",
+  "theme": "light",
+  "width": 390,
+  "overflow": 0,
+  "title": "Reward prizes",
+  "mode": "light",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "owner-prizes",
+  "lang": "en",
+  "theme": "light",
+  "width": 768,
+  "overflow": 0,
+  "title": "Reward prizes",
+  "mode": "light",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "owner-prizes",
+  "lang": "en",
+  "theme": "light",
+  "width": 1440,
+  "overflow": 0,
+  "title": "Reward prizes",
+  "mode": "light",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "owner-prizes",
+  "lang": "en",
+  "theme": "dark",
+  "width": 390,
+  "overflow": 0,
+  "title": "Reward prizes",
+  "mode": "dark",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "owner-prizes",
+  "lang": "en",
+  "theme": "dark",
+  "width": 768,
+  "overflow": 0,
+  "title": "Reward prizes",
+  "mode": "dark",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "owner-prizes",
+  "lang": "en",
+  "theme": "dark",
+  "width": 1440,
+  "overflow": 0,
+  "title": "Reward prizes",
+  "mode": "dark",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "owner-redemptions",
+  "lang": "en",
+  "theme": "light",
+  "width": 390,
+  "overflow": 0,
+  "title": "Reward redemptions",
+  "mode": "light",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "owner-redemptions",
+  "lang": "en",
+  "theme": "light",
+  "width": 768,
+  "overflow": 0,
+  "title": "Reward redemptions",
+  "mode": "light",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "owner-redemptions",
+  "lang": "en",
+  "theme": "light",
+  "width": 1440,
+  "overflow": 0,
+  "title": "Reward redemptions",
+  "mode": "light",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "owner-redemptions",
+  "lang": "en",
+  "theme": "dark",
+  "width": 390,
+  "overflow": 0,
+  "title": "Reward redemptions",
+  "mode": "dark",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "owner-redemptions",
+  "lang": "en",
+  "theme": "dark",
+  "width": 768,
+  "overflow": 0,
+  "title": "Reward redemptions",
+  "mode": "dark",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "owner-redemptions",
+  "lang": "en",
+  "theme": "dark",
+  "width": 1440,
+  "overflow": 0,
+  "title": "Reward redemptions",
+  "mode": "dark",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "owner-settings",
+  "lang": "en",
+  "theme": "light",
+  "width": 390,
+  "overflow": 0,
+  "title": "Program settings",
+  "mode": "light",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "owner-settings",
+  "lang": "en",
+  "theme": "light",
+  "width": 768,
+  "overflow": 0,
+  "title": "Program settings",
+  "mode": "light",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "owner-settings",
+  "lang": "en",
+  "theme": "light",
+  "width": 1440,
+  "overflow": 0,
+  "title": "Program settings",
+  "mode": "light",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "owner-settings",
+  "lang": "en",
+  "theme": "dark",
+  "width": 390,
+  "overflow": 0,
+  "title": "Program settings",
+  "mode": "dark",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "owner-settings",
+  "lang": "en",
+  "theme": "dark",
+  "width": 768,
+  "overflow": 0,
+  "title": "Program settings",
+  "mode": "dark",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "owner-settings",
+  "lang": "en",
+  "theme": "dark",
+  "width": 1440,
+  "overflow": 0,
+  "title": "Program settings",
+  "mode": "dark",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "owner-staff",
+  "lang": "en",
+  "theme": "light",
+  "width": 390,
+  "overflow": 0,
+  "title": "Delivery staff",
+  "mode": "light",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "owner-staff",
+  "lang": "en",
+  "theme": "light",
+  "width": 768,
+  "overflow": 0,
+  "title": "Delivery staff",
+  "mode": "light",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "owner-staff",
+  "lang": "en",
+  "theme": "light",
+  "width": 1440,
+  "overflow": 0,
+  "title": "Delivery staff",
+  "mode": "light",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "owner-staff",
+  "lang": "en",
+  "theme": "dark",
+  "width": 390,
+  "overflow": 0,
+  "title": "Delivery staff",
+  "mode": "dark",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "owner-staff",
+  "lang": "en",
+  "theme": "dark",
+  "width": 768,
+  "overflow": 0,
+  "title": "Delivery staff",
+  "mode": "dark",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "owner-staff",
+  "lang": "en",
+  "theme": "dark",
+  "width": 1440,
+  "overflow": 0,
+  "title": "Delivery staff",
+  "mode": "dark",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "owner-history",
+  "lang": "en",
+  "theme": "light",
+  "width": 390,
+  "overflow": 0,
+  "title": "Activity history",
+  "mode": "light",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "owner-history",
+  "lang": "en",
+  "theme": "light",
+  "width": 768,
+  "overflow": 0,
+  "title": "Activity history",
+  "mode": "light",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "owner-history",
+  "lang": "en",
+  "theme": "light",
+  "width": 1440,
+  "overflow": 0,
+  "title": "Activity history",
+  "mode": "light",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "owner-history",
+  "lang": "en",
+  "theme": "dark",
+  "width": 390,
+  "overflow": 0,
+  "title": "Activity history",
+  "mode": "dark",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "owner-history",
+  "lang": "en",
+  "theme": "dark",
+  "width": 768,
+  "overflow": 0,
+  "title": "Activity history",
+  "mode": "dark",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "owner-history",
+  "lang": "en",
+  "theme": "dark",
+  "width": 1440,
+  "overflow": 0,
+  "title": "Activity history",
+  "mode": "dark",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "owner-jobs",
+  "lang": "en",
+  "theme": "light",
+  "width": 390,
+  "overflow": 0,
+  "title": "Failed jobs",
+  "mode": "light",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "owner-jobs",
+  "lang": "en",
+  "theme": "light",
+  "width": 768,
+  "overflow": 0,
+  "title": "Failed jobs",
+  "mode": "light",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "owner-jobs",
+  "lang": "en",
+  "theme": "light",
+  "width": 1440,
+  "overflow": 0,
+  "title": "Failed jobs",
+  "mode": "light",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "owner-jobs",
+  "lang": "en",
+  "theme": "dark",
+  "width": 390,
+  "overflow": 0,
+  "title": "Failed jobs",
+  "mode": "dark",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "owner-jobs",
+  "lang": "en",
+  "theme": "dark",
+  "width": 768,
+  "overflow": 0,
+  "title": "Failed jobs",
+  "mode": "dark",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "owner-jobs",
+  "lang": "en",
+  "theme": "dark",
+  "width": 1440,
+  "overflow": 0,
+  "title": "Failed jobs",
+  "mode": "dark",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "error-403",
+  "lang": "en",
+  "theme": "light",
+  "width": 390,
+  "overflow": 0,
+  "title": "Access restricted",
+  "mode": "light",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "error-403",
+  "lang": "en",
+  "theme": "light",
+  "width": 768,
+  "overflow": 0,
+  "title": "Access restricted",
+  "mode": "light",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "error-403",
+  "lang": "en",
+  "theme": "light",
+  "width": 1440,
+  "overflow": 0,
+  "title": "Access restricted",
+  "mode": "light",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "error-403",
+  "lang": "en",
+  "theme": "dark",
+  "width": 390,
+  "overflow": 0,
+  "title": "Access restricted",
+  "mode": "light",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "error-403",
+  "lang": "en",
+  "theme": "dark",
+  "width": 768,
+  "overflow": 0,
+  "title": "Access restricted",
+  "mode": "light",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "error-403",
+  "lang": "en",
+  "theme": "dark",
+  "width": 1440,
+  "overflow": 0,
+  "title": "Access restricted",
+  "mode": "light",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "error-404",
+  "lang": "en",
+  "theme": "light",
+  "width": 390,
+  "overflow": 0,
+  "title": "Page unavailable",
+  "mode": "light",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "error-404",
+  "lang": "en",
+  "theme": "light",
+  "width": 768,
+  "overflow": 0,
+  "title": "Page unavailable",
+  "mode": "light",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "error-404",
+  "lang": "en",
+  "theme": "light",
+  "width": 1440,
+  "overflow": 0,
+  "title": "Page unavailable",
+  "mode": "light",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "error-404",
+  "lang": "en",
+  "theme": "dark",
+  "width": 390,
+  "overflow": 0,
+  "title": "Page unavailable",
+  "mode": "light",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "error-404",
+  "lang": "en",
+  "theme": "dark",
+  "width": 768,
+  "overflow": 0,
+  "title": "Page unavailable",
+  "mode": "light",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "error-404",
+  "lang": "en",
+  "theme": "dark",
+  "width": 1440,
+  "overflow": 0,
+  "title": "Page unavailable",
+  "mode": "light",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "error-419",
+  "lang": "en",
+  "theme": "light",
+  "width": 390,
+  "overflow": 0,
+  "title": "Your session expired",
+  "mode": "light",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "error-419",
+  "lang": "en",
+  "theme": "light",
+  "width": 768,
+  "overflow": 0,
+  "title": "Your session expired",
+  "mode": "light",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "error-419",
+  "lang": "en",
+  "theme": "light",
+  "width": 1440,
+  "overflow": 0,
+  "title": "Your session expired",
+  "mode": "light",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "error-419",
+  "lang": "en",
+  "theme": "dark",
+  "width": 390,
+  "overflow": 0,
+  "title": "Your session expired",
+  "mode": "dark",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "error-419",
+  "lang": "en",
+  "theme": "dark",
+  "width": 768,
+  "overflow": 0,
+  "title": "Your session expired",
+  "mode": "dark",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "error-419",
+  "lang": "en",
+  "theme": "dark",
+  "width": 1440,
+  "overflow": 0,
+  "title": "Your session expired",
+  "mode": "dark",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "error-429",
+  "lang": "en",
+  "theme": "light",
+  "width": 390,
+  "overflow": 0,
+  "title": "Please try again shortly",
+  "mode": "light",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "error-429",
+  "lang": "en",
+  "theme": "light",
+  "width": 768,
+  "overflow": 0,
+  "title": "Please try again shortly",
+  "mode": "light",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "error-429",
+  "lang": "en",
+  "theme": "light",
+  "width": 1440,
+  "overflow": 0,
+  "title": "Please try again shortly",
+  "mode": "light",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "error-429",
+  "lang": "en",
+  "theme": "dark",
+  "width": 390,
+  "overflow": 0,
+  "title": "Please try again shortly",
+  "mode": "dark",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "error-429",
+  "lang": "en",
+  "theme": "dark",
+  "width": 768,
+  "overflow": 0,
+  "title": "Please try again shortly",
+  "mode": "dark",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "error-429",
+  "lang": "en",
+  "theme": "dark",
+  "width": 1440,
+  "overflow": 0,
+  "title": "Please try again shortly",
+  "mode": "dark",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "error-500",
+  "lang": "en",
+  "theme": "light",
+  "width": 390,
+  "overflow": 0,
+  "title": "We could not load this page",
+  "mode": "light",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "error-500",
+  "lang": "en",
+  "theme": "light",
+  "width": 768,
+  "overflow": 0,
+  "title": "We could not load this page",
+  "mode": "light",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "error-500",
+  "lang": "en",
+  "theme": "light",
+  "width": 1440,
+  "overflow": 0,
+  "title": "We could not load this page",
+  "mode": "light",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "error-500",
+  "lang": "en",
+  "theme": "dark",
+  "width": 390,
+  "overflow": 0,
+  "title": "We could not load this page",
+  "mode": "dark",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "error-500",
+  "lang": "en",
+  "theme": "dark",
+  "width": 768,
+  "overflow": 0,
+  "title": "We could not load this page",
+  "mode": "dark",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "error-500",
+  "lang": "en",
+  "theme": "dark",
+  "width": 1440,
+  "overflow": 0,
+  "title": "We could not load this page",
+  "mode": "dark",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "error-503",
+  "lang": "en",
+  "theme": "light",
+  "width": 390,
+  "overflow": 0,
+  "title": "The store is temporarily unavailable",
+  "mode": "light",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "error-503",
+  "lang": "en",
+  "theme": "light",
+  "width": 768,
+  "overflow": 0,
+  "title": "The store is temporarily unavailable",
+  "mode": "light",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "error-503",
+  "lang": "en",
+  "theme": "light",
+  "width": 1440,
+  "overflow": 0,
+  "title": "The store is temporarily unavailable",
+  "mode": "light",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "error-503",
+  "lang": "en",
+  "theme": "dark",
+  "width": 390,
+  "overflow": 0,
+  "title": "The store is temporarily unavailable",
+  "mode": "dark",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "error-503",
+  "lang": "en",
+  "theme": "dark",
+  "width": 768,
+  "overflow": 0,
+  "title": "The store is temporarily unavailable",
+  "mode": "dark",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "error-503",
+  "lang": "en",
+  "theme": "dark",
+  "width": 1440,
+  "overflow": 0,
+  "title": "The store is temporarily unavailable",
+  "mode": "dark",
+  "requestedLanguage": "en"
+ },
+ {
+  "id": "home",
+  "lang": "am",
+  "theme": "light",
+  "width": 390,
+  "overflow": 0,
+  "title": "የስቱዲዮ ጠረጴዛ ጥቅል",
+  "mode": "light",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "home",
+  "lang": "am",
+  "theme": "light",
+  "width": 768,
+  "overflow": 0,
+  "title": "የስቱዲዮ ጠረጴዛ ጥቅል",
+  "mode": "light",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "home",
+  "lang": "am",
+  "theme": "light",
+  "width": 1440,
+  "overflow": 0,
+  "title": "የስቱዲዮ ጠረጴዛ ጥቅል",
+  "mode": "light",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "home",
+  "lang": "am",
+  "theme": "dark",
+  "width": 390,
+  "overflow": 0,
+  "title": "የስቱዲዮ ጠረጴዛ ጥቅል",
+  "mode": "dark",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "home",
+  "lang": "am",
+  "theme": "dark",
+  "width": 768,
+  "overflow": 0,
+  "title": "የስቱዲዮ ጠረጴዛ ጥቅል",
+  "mode": "dark",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "home",
+  "lang": "am",
+  "theme": "dark",
+  "width": 1440,
+  "overflow": 0,
+  "title": "የስቱዲዮ ጠረጴዛ ጥቅል",
+  "mode": "dark",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "shop",
+  "lang": "am",
+  "theme": "light",
+  "width": 390,
+  "overflow": 0,
+  "title": "ሱቁ",
+  "mode": "light",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "shop",
+  "lang": "am",
+  "theme": "light",
+  "width": 768,
+  "overflow": 0,
+  "title": "ሱቁ",
+  "mode": "light",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "shop",
+  "lang": "am",
+  "theme": "light",
+  "width": 1440,
+  "overflow": 0,
+  "title": "ሱቁ",
+  "mode": "light",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "shop",
+  "lang": "am",
+  "theme": "dark",
+  "width": 390,
+  "overflow": 0,
+  "title": "ሱቁ",
+  "mode": "dark",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "shop",
+  "lang": "am",
+  "theme": "dark",
+  "width": 768,
+  "overflow": 0,
+  "title": "ሱቁ",
+  "mode": "dark",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "shop",
+  "lang": "am",
+  "theme": "dark",
+  "width": 1440,
+  "overflow": 0,
+  "title": "ሱቁ",
+  "mode": "dark",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "digital",
+  "lang": "am",
+  "theme": "light",
+  "width": 390,
+  "overflow": 0,
+  "title": "ዲጂታል ምርቶች",
+  "mode": "light",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "digital",
+  "lang": "am",
+  "theme": "light",
+  "width": 768,
+  "overflow": 0,
+  "title": "ዲጂታል ምርቶች",
+  "mode": "light",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "digital",
+  "lang": "am",
+  "theme": "light",
+  "width": 1440,
+  "overflow": 0,
+  "title": "ዲጂታል ምርቶች",
+  "mode": "light",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "digital",
+  "lang": "am",
+  "theme": "dark",
+  "width": 390,
+  "overflow": 0,
+  "title": "ዲጂታል ምርቶች",
+  "mode": "dark",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "digital",
+  "lang": "am",
+  "theme": "dark",
+  "width": 768,
+  "overflow": 0,
+  "title": "ዲጂታል ምርቶች",
+  "mode": "dark",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "digital",
+  "lang": "am",
+  "theme": "dark",
+  "width": 1440,
+  "overflow": 0,
+  "title": "ዲጂታል ምርቶች",
+  "mode": "dark",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "services",
+  "lang": "am",
+  "theme": "light",
+  "width": 390,
+  "overflow": 0,
+  "title": "የስቱዲዮ አገልግሎቶች",
+  "mode": "light",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "services",
+  "lang": "am",
+  "theme": "light",
+  "width": 768,
+  "overflow": 0,
+  "title": "የስቱዲዮ አገልግሎቶች",
+  "mode": "light",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "services",
+  "lang": "am",
+  "theme": "light",
+  "width": 1440,
+  "overflow": 0,
+  "title": "የስቱዲዮ አገልግሎቶች",
+  "mode": "light",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "services",
+  "lang": "am",
+  "theme": "dark",
+  "width": 390,
+  "overflow": 0,
+  "title": "የስቱዲዮ አገልግሎቶች",
+  "mode": "dark",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "services",
+  "lang": "am",
+  "theme": "dark",
+  "width": 768,
+  "overflow": 0,
+  "title": "የስቱዲዮ አገልግሎቶች",
+  "mode": "dark",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "services",
+  "lang": "am",
+  "theme": "dark",
+  "width": 1440,
+  "overflow": 0,
+  "title": "የስቱዲዮ አገልግሎቶች",
+  "mode": "dark",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "search",
+  "lang": "am",
+  "theme": "light",
+  "width": 390,
+  "overflow": 0,
+  "title": "ሱቁን ይፈልጉ",
+  "mode": "light",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "search",
+  "lang": "am",
+  "theme": "light",
+  "width": 768,
+  "overflow": 0,
+  "title": "ሱቁን ይፈልጉ",
+  "mode": "light",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "search",
+  "lang": "am",
+  "theme": "light",
+  "width": 1440,
+  "overflow": 0,
+  "title": "ሱቁን ይፈልጉ",
+  "mode": "light",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "search",
+  "lang": "am",
+  "theme": "dark",
+  "width": 390,
+  "overflow": 0,
+  "title": "ሱቁን ይፈልጉ",
+  "mode": "dark",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "search",
+  "lang": "am",
+  "theme": "dark",
+  "width": 768,
+  "overflow": 0,
+  "title": "ሱቁን ይፈልጉ",
+  "mode": "dark",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "search",
+  "lang": "am",
+  "theme": "dark",
+  "width": 1440,
+  "overflow": 0,
+  "title": "ሱቁን ይፈልጉ",
+  "mode": "dark",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "search-empty",
+  "lang": "am",
+  "theme": "light",
+  "width": 390,
+  "overflow": 0,
+  "title": "ሱቁን ይፈልጉ",
+  "mode": "light",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "search-empty",
+  "lang": "am",
+  "theme": "light",
+  "width": 768,
+  "overflow": 0,
+  "title": "ሱቁን ይፈልጉ",
+  "mode": "light",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "search-empty",
+  "lang": "am",
+  "theme": "light",
+  "width": 1440,
+  "overflow": 0,
+  "title": "ሱቁን ይፈልጉ",
+  "mode": "light",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "search-empty",
+  "lang": "am",
+  "theme": "dark",
+  "width": 390,
+  "overflow": 0,
+  "title": "ሱቁን ይፈልጉ",
+  "mode": "dark",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "search-empty",
+  "lang": "am",
+  "theme": "dark",
+  "width": 768,
+  "overflow": 0,
+  "title": "ሱቁን ይፈልጉ",
+  "mode": "dark",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "search-empty",
+  "lang": "am",
+  "theme": "dark",
+  "width": 1440,
+  "overflow": 0,
+  "title": "ሱቁን ይፈልጉ",
+  "mode": "dark",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "category",
+  "lang": "am",
+  "theme": "light",
+  "width": 390,
+  "overflow": 0,
+  "title": "ሱቁ",
+  "mode": "light",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "category",
+  "lang": "am",
+  "theme": "light",
+  "width": 768,
+  "overflow": 0,
+  "title": "ሱቁ",
+  "mode": "light",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "category",
+  "lang": "am",
+  "theme": "light",
+  "width": 1440,
+  "overflow": 0,
+  "title": "ሱቁ",
+  "mode": "light",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "category",
+  "lang": "am",
+  "theme": "dark",
+  "width": 390,
+  "overflow": 0,
+  "title": "ሱቁ",
+  "mode": "dark",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "category",
+  "lang": "am",
+  "theme": "dark",
+  "width": 768,
+  "overflow": 0,
+  "title": "ሱቁ",
+  "mode": "dark",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "category",
+  "lang": "am",
+  "theme": "dark",
+  "width": 1440,
+  "overflow": 0,
+  "title": "ሱቁ",
+  "mode": "dark",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "bundles",
+  "lang": "am",
+  "theme": "light",
+  "width": 390,
+  "overflow": 0,
+  "title": "ሱቁ",
+  "mode": "light",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "bundles",
+  "lang": "am",
+  "theme": "light",
+  "width": 768,
+  "overflow": 0,
+  "title": "ሱቁ",
+  "mode": "light",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "bundles",
+  "lang": "am",
+  "theme": "light",
+  "width": 1440,
+  "overflow": 0,
+  "title": "ሱቁ",
+  "mode": "light",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "bundles",
+  "lang": "am",
+  "theme": "dark",
+  "width": 390,
+  "overflow": 0,
+  "title": "ሱቁ",
+  "mode": "dark",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "bundles",
+  "lang": "am",
+  "theme": "dark",
+  "width": 768,
+  "overflow": 0,
+  "title": "ሱቁ",
+  "mode": "dark",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "bundles",
+  "lang": "am",
+  "theme": "dark",
+  "width": 1440,
+  "overflow": 0,
+  "title": "ሱቁ",
+  "mode": "dark",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "physical",
+  "lang": "am",
+  "theme": "light",
+  "width": 390,
+  "overflow": 0,
+  "title": "ስቱዲዮ ማስታወሻ",
+  "mode": "light",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "physical",
+  "lang": "am",
+  "theme": "light",
+  "width": 768,
+  "overflow": 0,
+  "title": "ስቱዲዮ ማስታወሻ",
+  "mode": "light",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "physical",
+  "lang": "am",
+  "theme": "light",
+  "width": 1440,
+  "overflow": 0,
+  "title": "ስቱዲዮ ማስታወሻ",
+  "mode": "light",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "physical",
+  "lang": "am",
+  "theme": "dark",
+  "width": 390,
+  "overflow": 0,
+  "title": "ስቱዲዮ ማስታወሻ",
+  "mode": "dark",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "physical",
+  "lang": "am",
+  "theme": "dark",
+  "width": 768,
+  "overflow": 0,
+  "title": "ስቱዲዮ ማስታወሻ",
+  "mode": "dark",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "physical",
+  "lang": "am",
+  "theme": "dark",
+  "width": 1440,
+  "overflow": 0,
+  "title": "ስቱዲዮ ማስታወሻ",
+  "mode": "dark",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "digital-detail",
+  "lang": "am",
+  "theme": "light",
+  "width": 390,
+  "overflow": 0,
+  "title": "ሳምንታዊ እቅድ ማውጫ",
+  "mode": "light",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "digital-detail",
+  "lang": "am",
+  "theme": "light",
+  "width": 768,
+  "overflow": 0,
+  "title": "ሳምንታዊ እቅድ ማውጫ",
+  "mode": "light",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "digital-detail",
+  "lang": "am",
+  "theme": "light",
+  "width": 1440,
+  "overflow": 0,
+  "title": "ሳምንታዊ እቅድ ማውጫ",
+  "mode": "light",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "digital-detail",
+  "lang": "am",
+  "theme": "dark",
+  "width": 390,
+  "overflow": 0,
+  "title": "ሳምንታዊ እቅድ ማውጫ",
+  "mode": "dark",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "digital-detail",
+  "lang": "am",
+  "theme": "dark",
+  "width": 768,
+  "overflow": 0,
+  "title": "ሳምንታዊ እቅድ ማውጫ",
+  "mode": "dark",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "digital-detail",
+  "lang": "am",
+  "theme": "dark",
+  "width": 1440,
+  "overflow": 0,
+  "title": "ሳምንታዊ እቅድ ማውጫ",
+  "mode": "dark",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "service",
+  "lang": "am",
+  "theme": "light",
+  "width": 390,
+  "overflow": 0,
+  "title": "የብራንድ መነሻ ምክክር",
+  "mode": "light",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "service",
+  "lang": "am",
+  "theme": "light",
+  "width": 768,
+  "overflow": 0,
+  "title": "የብራንድ መነሻ ምክክር",
+  "mode": "light",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "service",
+  "lang": "am",
+  "theme": "light",
+  "width": 1440,
+  "overflow": 0,
+  "title": "የብራንድ መነሻ ምክክር",
+  "mode": "light",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "service",
+  "lang": "am",
+  "theme": "dark",
+  "width": 390,
+  "overflow": 0,
+  "title": "የብራንድ መነሻ ምክክር",
+  "mode": "dark",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "service",
+  "lang": "am",
+  "theme": "dark",
+  "width": 768,
+  "overflow": 0,
+  "title": "የብራንድ መነሻ ምክክር",
+  "mode": "dark",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "service",
+  "lang": "am",
+  "theme": "dark",
+  "width": 1440,
+  "overflow": 0,
+  "title": "የብራንድ መነሻ ምክክር",
+  "mode": "dark",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "bundle",
+  "lang": "am",
+  "theme": "light",
+  "width": 390,
+  "overflow": 0,
+  "title": "የስቱዲዮ ጠረጴዛ ጥቅል",
+  "mode": "light",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "bundle",
+  "lang": "am",
+  "theme": "light",
+  "width": 768,
+  "overflow": 0,
+  "title": "የስቱዲዮ ጠረጴዛ ጥቅል",
+  "mode": "light",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "bundle",
+  "lang": "am",
+  "theme": "light",
+  "width": 1440,
+  "overflow": 0,
+  "title": "የስቱዲዮ ጠረጴዛ ጥቅል",
+  "mode": "light",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "bundle",
+  "lang": "am",
+  "theme": "dark",
+  "width": 390,
+  "overflow": 0,
+  "title": "የስቱዲዮ ጠረጴዛ ጥቅል",
+  "mode": "dark",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "bundle",
+  "lang": "am",
+  "theme": "dark",
+  "width": 768,
+  "overflow": 0,
+  "title": "የስቱዲዮ ጠረጴዛ ጥቅል",
+  "mode": "dark",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "bundle",
+  "lang": "am",
+  "theme": "dark",
+  "width": 1440,
+  "overflow": 0,
+  "title": "የስቱዲዮ ጠረጴዛ ጥቅል",
+  "mode": "dark",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "cart-empty",
+  "lang": "am",
+  "theme": "light",
+  "width": 390,
+  "overflow": 0,
+  "title": "የእርስዎ ጋሪ",
+  "mode": "light",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "cart-empty",
+  "lang": "am",
+  "theme": "light",
+  "width": 768,
+  "overflow": 0,
+  "title": "የእርስዎ ጋሪ",
+  "mode": "light",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "cart-empty",
+  "lang": "am",
+  "theme": "light",
+  "width": 1440,
+  "overflow": 0,
+  "title": "የእርስዎ ጋሪ",
+  "mode": "light",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "cart-empty",
+  "lang": "am",
+  "theme": "dark",
+  "width": 390,
+  "overflow": 0,
+  "title": "የእርስዎ ጋሪ",
+  "mode": "dark",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "cart-empty",
+  "lang": "am",
+  "theme": "dark",
+  "width": 768,
+  "overflow": 0,
+  "title": "የእርስዎ ጋሪ",
+  "mode": "dark",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "cart-empty",
+  "lang": "am",
+  "theme": "dark",
+  "width": 1440,
+  "overflow": 0,
+  "title": "የእርስዎ ጋሪ",
+  "mode": "dark",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "checkout-empty",
+  "lang": "am",
+  "theme": "light",
+  "width": 390,
+  "overflow": 0,
+  "title": "ክፍያ",
+  "mode": "light",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "checkout-empty",
+  "lang": "am",
+  "theme": "light",
+  "width": 768,
+  "overflow": 0,
+  "title": "ክፍያ",
+  "mode": "light",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "checkout-empty",
+  "lang": "am",
+  "theme": "light",
+  "width": 1440,
+  "overflow": 0,
+  "title": "ክፍያ",
+  "mode": "light",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "checkout-empty",
+  "lang": "am",
+  "theme": "dark",
+  "width": 390,
+  "overflow": 0,
+  "title": "ክፍያ",
+  "mode": "dark",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "checkout-empty",
+  "lang": "am",
+  "theme": "dark",
+  "width": 768,
+  "overflow": 0,
+  "title": "ክፍያ",
+  "mode": "dark",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "checkout-empty",
+  "lang": "am",
+  "theme": "dark",
+  "width": 1440,
+  "overflow": 0,
+  "title": "ክፍያ",
+  "mode": "dark",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "about",
+  "lang": "am",
+  "theme": "light",
+  "width": 390,
+  "overflow": 0,
+  "title": "ስለ ብር ካርት",
+  "mode": "light",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "about",
+  "lang": "am",
+  "theme": "light",
+  "width": 768,
+  "overflow": 0,
+  "title": "ስለ ብር ካርት",
+  "mode": "light",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "about",
+  "lang": "am",
+  "theme": "light",
+  "width": 1440,
+  "overflow": 0,
+  "title": "ስለ ብር ካርት",
+  "mode": "light",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "about",
+  "lang": "am",
+  "theme": "dark",
+  "width": 390,
+  "overflow": 0,
+  "title": "ስለ ብር ካርት",
+  "mode": "dark",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "about",
+  "lang": "am",
+  "theme": "dark",
+  "width": 768,
+  "overflow": 0,
+  "title": "ስለ ብር ካርት",
+  "mode": "dark",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "about",
+  "lang": "am",
+  "theme": "dark",
+  "width": 1440,
+  "overflow": 0,
+  "title": "ስለ ብር ካርት",
+  "mode": "dark",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "contact",
+  "lang": "am",
+  "theme": "light",
+  "width": 390,
+  "overflow": 0,
+  "title": "ያግኙን",
+  "mode": "light",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "contact",
+  "lang": "am",
+  "theme": "light",
+  "width": 768,
+  "overflow": 0,
+  "title": "ያግኙን",
+  "mode": "light",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "contact",
+  "lang": "am",
+  "theme": "light",
+  "width": 1440,
+  "overflow": 0,
+  "title": "ያግኙን",
+  "mode": "light",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "contact",
+  "lang": "am",
+  "theme": "dark",
+  "width": 390,
+  "overflow": 0,
+  "title": "ያግኙን",
+  "mode": "dark",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "contact",
+  "lang": "am",
+  "theme": "dark",
+  "width": 768,
+  "overflow": 0,
+  "title": "ያግኙን",
+  "mode": "dark",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "contact",
+  "lang": "am",
+  "theme": "dark",
+  "width": 1440,
+  "overflow": 0,
+  "title": "ያግኙን",
+  "mode": "dark",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "privacy",
+  "lang": "am",
+  "theme": "light",
+  "width": 390,
+  "overflow": 0,
+  "title": "ግላዊነት",
+  "mode": "light",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "privacy",
+  "lang": "am",
+  "theme": "light",
+  "width": 768,
+  "overflow": 0,
+  "title": "ግላዊነት",
+  "mode": "light",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "privacy",
+  "lang": "am",
+  "theme": "light",
+  "width": 1440,
+  "overflow": 0,
+  "title": "ግላዊነት",
+  "mode": "light",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "privacy",
+  "lang": "am",
+  "theme": "dark",
+  "width": 390,
+  "overflow": 0,
+  "title": "ግላዊነት",
+  "mode": "dark",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "privacy",
+  "lang": "am",
+  "theme": "dark",
+  "width": 768,
+  "overflow": 0,
+  "title": "ግላዊነት",
+  "mode": "dark",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "privacy",
+  "lang": "am",
+  "theme": "dark",
+  "width": 1440,
+  "overflow": 0,
+  "title": "ግላዊነት",
+  "mode": "dark",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "support",
+  "lang": "am",
+  "theme": "light",
+  "width": 390,
+  "overflow": 0,
+  "title": "የሱቅ ድጋፍ",
+  "mode": "light",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "support",
+  "lang": "am",
+  "theme": "light",
+  "width": 768,
+  "overflow": 0,
+  "title": "የሱቅ ድጋፍ",
+  "mode": "light",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "support",
+  "lang": "am",
+  "theme": "light",
+  "width": 1440,
+  "overflow": 0,
+  "title": "የሱቅ ድጋፍ",
+  "mode": "light",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "support",
+  "lang": "am",
+  "theme": "dark",
+  "width": 390,
+  "overflow": 0,
+  "title": "የሱቅ ድጋፍ",
+  "mode": "dark",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "support",
+  "lang": "am",
+  "theme": "dark",
+  "width": 768,
+  "overflow": 0,
+  "title": "የሱቅ ድጋፍ",
+  "mode": "dark",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "support",
+  "lang": "am",
+  "theme": "dark",
+  "width": 1440,
+  "overflow": 0,
+  "title": "የሱቅ ድጋፍ",
+  "mode": "dark",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "login",
+  "lang": "am",
+  "theme": "light",
+  "width": 390,
+  "overflow": 0,
+  "title": "ወደ መለያዎ ይግቡ",
+  "mode": "light",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "login",
+  "lang": "am",
+  "theme": "light",
+  "width": 768,
+  "overflow": 0,
+  "title": "ወደ መለያዎ ይግቡ",
+  "mode": "light",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "login",
+  "lang": "am",
+  "theme": "light",
+  "width": 1440,
+  "overflow": 0,
+  "title": "ወደ መለያዎ ይግቡ",
+  "mode": "light",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "login",
+  "lang": "am",
+  "theme": "dark",
+  "width": 390,
+  "overflow": 0,
+  "title": "ወደ መለያዎ ይግቡ",
+  "mode": "dark",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "login",
+  "lang": "am",
+  "theme": "dark",
+  "width": 768,
+  "overflow": 0,
+  "title": "ወደ መለያዎ ይግቡ",
+  "mode": "dark",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "login",
+  "lang": "am",
+  "theme": "dark",
+  "width": 1440,
+  "overflow": 0,
+  "title": "ወደ መለያዎ ይግቡ",
+  "mode": "dark",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "register",
+  "lang": "am",
+  "theme": "light",
+  "width": 390,
+  "overflow": 0,
+  "title": "መለያ ይፍጠሩ",
+  "mode": "light",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "register",
+  "lang": "am",
+  "theme": "light",
+  "width": 768,
+  "overflow": 0,
+  "title": "መለያ ይፍጠሩ",
+  "mode": "light",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "register",
+  "lang": "am",
+  "theme": "light",
+  "width": 1440,
+  "overflow": 0,
+  "title": "መለያ ይፍጠሩ",
+  "mode": "light",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "register",
+  "lang": "am",
+  "theme": "dark",
+  "width": 390,
+  "overflow": 0,
+  "title": "መለያ ይፍጠሩ",
+  "mode": "dark",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "register",
+  "lang": "am",
+  "theme": "dark",
+  "width": 768,
+  "overflow": 0,
+  "title": "መለያ ይፍጠሩ",
+  "mode": "dark",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "register",
+  "lang": "am",
+  "theme": "dark",
+  "width": 1440,
+  "overflow": 0,
+  "title": "መለያ ይፍጠሩ",
+  "mode": "dark",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "forgot",
+  "lang": "am",
+  "theme": "light",
+  "width": 390,
+  "overflow": 0,
+  "title": "የይለፍ ቃል መልሶ ማግኘት",
+  "mode": "light",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "forgot",
+  "lang": "am",
+  "theme": "light",
+  "width": 768,
+  "overflow": 0,
+  "title": "የይለፍ ቃል መልሶ ማግኘት",
+  "mode": "light",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "forgot",
+  "lang": "am",
+  "theme": "light",
+  "width": 1440,
+  "overflow": 0,
+  "title": "የይለፍ ቃል መልሶ ማግኘት",
+  "mode": "light",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "forgot",
+  "lang": "am",
+  "theme": "dark",
+  "width": 390,
+  "overflow": 0,
+  "title": "የይለፍ ቃል መልሶ ማግኘት",
+  "mode": "dark",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "forgot",
+  "lang": "am",
+  "theme": "dark",
+  "width": 768,
+  "overflow": 0,
+  "title": "የይለፍ ቃል መልሶ ማግኘት",
+  "mode": "dark",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "forgot",
+  "lang": "am",
+  "theme": "dark",
+  "width": 1440,
+  "overflow": 0,
+  "title": "የይለፍ ቃል መልሶ ማግኘት",
+  "mode": "dark",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "reset",
+  "lang": "am",
+  "theme": "light",
+  "width": 390,
+  "overflow": 0,
+  "title": "የይለፍ ቃል ያድሱ",
+  "mode": "light",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "reset",
+  "lang": "am",
+  "theme": "light",
+  "width": 768,
+  "overflow": 0,
+  "title": "የይለፍ ቃል ያድሱ",
+  "mode": "light",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "reset",
+  "lang": "am",
+  "theme": "light",
+  "width": 1440,
+  "overflow": 0,
+  "title": "የይለፍ ቃል ያድሱ",
+  "mode": "light",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "reset",
+  "lang": "am",
+  "theme": "dark",
+  "width": 390,
+  "overflow": 0,
+  "title": "የይለፍ ቃል ያድሱ",
+  "mode": "dark",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "reset",
+  "lang": "am",
+  "theme": "dark",
+  "width": 768,
+  "overflow": 0,
+  "title": "የይለፍ ቃል ያድሱ",
+  "mode": "dark",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "reset",
+  "lang": "am",
+  "theme": "dark",
+  "width": 1440,
+  "overflow": 0,
+  "title": "የይለፍ ቃል ያድሱ",
+  "mode": "dark",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "affiliate-public",
+  "lang": "am",
+  "theme": "light",
+  "width": 390,
+  "overflow": 0,
+  "title": "ከብር Cart ጋር ያግኙ",
+  "mode": "light",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "affiliate-public",
+  "lang": "am",
+  "theme": "light",
+  "width": 768,
+  "overflow": 0,
+  "title": "ከብር Cart ጋር ያግኙ",
+  "mode": "light",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "affiliate-public",
+  "lang": "am",
+  "theme": "light",
+  "width": 1440,
+  "overflow": 0,
+  "title": "ከብር Cart ጋር ያግኙ",
+  "mode": "light",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "affiliate-public",
+  "lang": "am",
+  "theme": "dark",
+  "width": 390,
+  "overflow": 0,
+  "title": "ከብር Cart ጋር ያግኙ",
+  "mode": "dark",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "affiliate-public",
+  "lang": "am",
+  "theme": "dark",
+  "width": 768,
+  "overflow": 0,
+  "title": "ከብር Cart ጋር ያግኙ",
+  "mode": "dark",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "affiliate-public",
+  "lang": "am",
+  "theme": "dark",
+  "width": 1440,
+  "overflow": 0,
+  "title": "ከብር Cart ጋር ያግኙ",
+  "mode": "dark",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "spin-public",
+  "lang": "am",
+  "theme": "light",
+  "width": 390,
+  "overflow": 0,
+  "title": "ያሽከርክሩና ያሸንፉ",
+  "mode": "light",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "spin-public",
+  "lang": "am",
+  "theme": "light",
+  "width": 768,
+  "overflow": 0,
+  "title": "ያሽከርክሩና ያሸንፉ",
+  "mode": "light",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "spin-public",
+  "lang": "am",
+  "theme": "light",
+  "width": 1440,
+  "overflow": 0,
+  "title": "ያሽከርክሩና ያሸንፉ",
+  "mode": "light",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "spin-public",
+  "lang": "am",
+  "theme": "dark",
+  "width": 390,
+  "overflow": 0,
+  "title": "ያሽከርክሩና ያሸንፉ",
+  "mode": "dark",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "spin-public",
+  "lang": "am",
+  "theme": "dark",
+  "width": 768,
+  "overflow": 0,
+  "title": "ያሽከርክሩና ያሸንፉ",
+  "mode": "dark",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "spin-public",
+  "lang": "am",
+  "theme": "dark",
+  "width": 1440,
+  "overflow": 0,
+  "title": "ያሽከርክሩና ያሸንፉ",
+  "mode": "dark",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "cart",
+  "lang": "am",
+  "theme": "light",
+  "width": 390,
+  "overflow": 0,
+  "title": "የእርስዎ ጋሪ",
+  "mode": "light",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "cart",
+  "lang": "am",
+  "theme": "light",
+  "width": 768,
+  "overflow": 0,
+  "title": "የእርስዎ ጋሪ",
+  "mode": "light",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "cart",
+  "lang": "am",
+  "theme": "light",
+  "width": 1440,
+  "overflow": 0,
+  "title": "የእርስዎ ጋሪ",
+  "mode": "light",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "cart",
+  "lang": "am",
+  "theme": "dark",
+  "width": 390,
+  "overflow": 0,
+  "title": "የእርስዎ ጋሪ",
+  "mode": "dark",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "cart",
+  "lang": "am",
+  "theme": "dark",
+  "width": 768,
+  "overflow": 0,
+  "title": "የእርስዎ ጋሪ",
+  "mode": "dark",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "cart",
+  "lang": "am",
+  "theme": "dark",
+  "width": 1440,
+  "overflow": 0,
+  "title": "የእርስዎ ጋሪ",
+  "mode": "dark",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "checkout",
+  "lang": "am",
+  "theme": "light",
+  "width": 390,
+  "overflow": 0,
+  "title": "ክፍያ",
+  "mode": "light",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "checkout",
+  "lang": "am",
+  "theme": "light",
+  "width": 768,
+  "overflow": 0,
+  "title": "ክፍያ",
+  "mode": "light",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "checkout",
+  "lang": "am",
+  "theme": "light",
+  "width": 1440,
+  "overflow": 0,
+  "title": "ክፍያ",
+  "mode": "light",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "checkout",
+  "lang": "am",
+  "theme": "dark",
+  "width": 390,
+  "overflow": 0,
+  "title": "ክፍያ",
+  "mode": "dark",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "checkout",
+  "lang": "am",
+  "theme": "dark",
+  "width": 768,
+  "overflow": 0,
+  "title": "ክፍያ",
+  "mode": "dark",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "checkout",
+  "lang": "am",
+  "theme": "dark",
+  "width": 1440,
+  "overflow": 0,
+  "title": "ክፍያ",
+  "mode": "dark",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "checkout-outside",
+  "lang": "am",
+  "theme": "light",
+  "width": 390,
+  "overflow": 0,
+  "title": "ክፍያ",
+  "mode": "light",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "checkout-outside",
+  "lang": "am",
+  "theme": "light",
+  "width": 768,
+  "overflow": 0,
+  "title": "ክፍያ",
+  "mode": "light",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "checkout-outside",
+  "lang": "am",
+  "theme": "light",
+  "width": 1440,
+  "overflow": 0,
+  "title": "ክፍያ",
+  "mode": "light",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "checkout-outside",
+  "lang": "am",
+  "theme": "dark",
+  "width": 390,
+  "overflow": 0,
+  "title": "ክፍያ",
+  "mode": "dark",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "checkout-outside",
+  "lang": "am",
+  "theme": "dark",
+  "width": 768,
+  "overflow": 0,
+  "title": "ክፍያ",
+  "mode": "dark",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "checkout-outside",
+  "lang": "am",
+  "theme": "dark",
+  "width": 1440,
+  "overflow": 0,
+  "title": "ክፍያ",
+  "mode": "dark",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "verify-email",
+  "lang": "am",
+  "theme": "light",
+  "width": 390,
+  "overflow": 0,
+  "title": "ኢሜይል ማረጋገጫ",
+  "mode": "light",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "verify-email",
+  "lang": "am",
+  "theme": "light",
+  "width": 768,
+  "overflow": 0,
+  "title": "ኢሜይል ማረጋገጫ",
+  "mode": "light",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "verify-email",
+  "lang": "am",
+  "theme": "light",
+  "width": 1440,
+  "overflow": 0,
+  "title": "ኢሜይል ማረጋገጫ",
+  "mode": "light",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "verify-email",
+  "lang": "am",
+  "theme": "dark",
+  "width": 390,
+  "overflow": 0,
+  "title": "ኢሜይል ማረጋገጫ",
+  "mode": "dark",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "verify-email",
+  "lang": "am",
+  "theme": "dark",
+  "width": 768,
+  "overflow": 0,
+  "title": "ኢሜይል ማረጋገጫ",
+  "mode": "dark",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "verify-email",
+  "lang": "am",
+  "theme": "dark",
+  "width": 1440,
+  "overflow": 0,
+  "title": "ኢሜይል ማረጋገጫ",
+  "mode": "dark",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "challenge",
+  "lang": "am",
+  "theme": "light",
+  "width": 390,
+  "overflow": 0,
+  "title": "የማረጋገጫ ኮድ",
+  "mode": "light",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "challenge",
+  "lang": "am",
+  "theme": "light",
+  "width": 768,
+  "overflow": 0,
+  "title": "የማረጋገጫ ኮድ",
+  "mode": "light",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "challenge",
+  "lang": "am",
+  "theme": "light",
+  "width": 1440,
+  "overflow": 0,
+  "title": "የማረጋገጫ ኮድ",
+  "mode": "light",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "challenge",
+  "lang": "am",
+  "theme": "dark",
+  "width": 390,
+  "overflow": 0,
+  "title": "የማረጋገጫ ኮድ",
+  "mode": "dark",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "challenge",
+  "lang": "am",
+  "theme": "dark",
+  "width": 768,
+  "overflow": 0,
+  "title": "የማረጋገጫ ኮድ",
+  "mode": "dark",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "challenge",
+  "lang": "am",
+  "theme": "dark",
+  "width": 1440,
+  "overflow": 0,
+  "title": "የማረጋገጫ ኮድ",
+  "mode": "dark",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "challenge-recovery",
+  "lang": "am",
+  "theme": "light",
+  "width": 390,
+  "overflow": 0,
+  "title": "የመልሶ ማግኛ ኮድ",
+  "mode": "light",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "challenge-recovery",
+  "lang": "am",
+  "theme": "light",
+  "width": 768,
+  "overflow": 0,
+  "title": "የመልሶ ማግኛ ኮድ",
+  "mode": "light",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "challenge-recovery",
+  "lang": "am",
+  "theme": "light",
+  "width": 1440,
+  "overflow": 0,
+  "title": "የመልሶ ማግኛ ኮድ",
+  "mode": "light",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "challenge-recovery",
+  "lang": "am",
+  "theme": "dark",
+  "width": 390,
+  "overflow": 0,
+  "title": "የመልሶ ማግኛ ኮድ",
+  "mode": "dark",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "challenge-recovery",
+  "lang": "am",
+  "theme": "dark",
+  "width": 768,
+  "overflow": 0,
+  "title": "የመልሶ ማግኛ ኮድ",
+  "mode": "dark",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "challenge-recovery",
+  "lang": "am",
+  "theme": "dark",
+  "width": 1440,
+  "overflow": 0,
+  "title": "የመልሶ ማግኛ ኮድ",
+  "mode": "dark",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "confirm-password",
+  "lang": "am",
+  "theme": "light",
+  "width": 390,
+  "overflow": 0,
+  "title": "የይለፍ ቃል ያረጋግጡ",
+  "mode": "light",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "confirm-password",
+  "lang": "am",
+  "theme": "light",
+  "width": 768,
+  "overflow": 0,
+  "title": "የይለፍ ቃል ያረጋግጡ",
+  "mode": "light",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "confirm-password",
+  "lang": "am",
+  "theme": "light",
+  "width": 1440,
+  "overflow": 0,
+  "title": "የይለፍ ቃል ያረጋግጡ",
+  "mode": "light",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "confirm-password",
+  "lang": "am",
+  "theme": "dark",
+  "width": 390,
+  "overflow": 0,
+  "title": "የይለፍ ቃል ያረጋግጡ",
+  "mode": "dark",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "confirm-password",
+  "lang": "am",
+  "theme": "dark",
+  "width": 768,
+  "overflow": 0,
+  "title": "የይለፍ ቃል ያረጋግጡ",
+  "mode": "dark",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "confirm-password",
+  "lang": "am",
+  "theme": "dark",
+  "width": 1440,
+  "overflow": 0,
+  "title": "የይለፍ ቃል ያረጋግጡ",
+  "mode": "dark",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "account",
+  "lang": "am",
+  "theme": "light",
+  "width": 390,
+  "overflow": 0,
+  "title": "Customer Demo",
+  "mode": "light",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "account",
+  "lang": "am",
+  "theme": "light",
+  "width": 768,
+  "overflow": 0,
+  "title": "Customer Demo",
+  "mode": "light",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "account",
+  "lang": "am",
+  "theme": "light",
+  "width": 1440,
+  "overflow": 0,
+  "title": "Customer Demo",
+  "mode": "light",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "account",
+  "lang": "am",
+  "theme": "dark",
+  "width": 390,
+  "overflow": 0,
+  "title": "Customer Demo",
+  "mode": "dark",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "account",
+  "lang": "am",
+  "theme": "dark",
+  "width": 768,
+  "overflow": 0,
+  "title": "Customer Demo",
+  "mode": "dark",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "account",
+  "lang": "am",
+  "theme": "dark",
+  "width": 1440,
+  "overflow": 0,
+  "title": "Customer Demo",
+  "mode": "dark",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "profile",
+  "lang": "am",
+  "theme": "light",
+  "width": 390,
+  "overflow": 0,
+  "title": "የመገለጫ ቅንብሮች",
+  "mode": "light",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "profile",
+  "lang": "am",
+  "theme": "light",
+  "width": 768,
+  "overflow": 0,
+  "title": "የመገለጫ ቅንብሮች",
+  "mode": "light",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "profile",
+  "lang": "am",
+  "theme": "light",
+  "width": 1440,
+  "overflow": 0,
+  "title": "የመገለጫ ቅንብሮች",
+  "mode": "light",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "profile",
+  "lang": "am",
+  "theme": "dark",
+  "width": 390,
+  "overflow": 0,
+  "title": "የመገለጫ ቅንብሮች",
+  "mode": "dark",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "profile",
+  "lang": "am",
+  "theme": "dark",
+  "width": 768,
+  "overflow": 0,
+  "title": "የመገለጫ ቅንብሮች",
+  "mode": "dark",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "profile",
+  "lang": "am",
+  "theme": "dark",
+  "width": 1440,
+  "overflow": 0,
+  "title": "የመገለጫ ቅንብሮች",
+  "mode": "dark",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "appearance",
+  "lang": "am",
+  "theme": "light",
+  "width": 390,
+  "overflow": 0,
+  "title": "የገጽታ ቅንብሮች",
+  "mode": "light",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "appearance",
+  "lang": "am",
+  "theme": "light",
+  "width": 768,
+  "overflow": 0,
+  "title": "የገጽታ ቅንብሮች",
+  "mode": "light",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "appearance",
+  "lang": "am",
+  "theme": "light",
+  "width": 1440,
+  "overflow": 0,
+  "title": "የገጽታ ቅንብሮች",
+  "mode": "light",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "appearance",
+  "lang": "am",
+  "theme": "dark",
+  "width": 390,
+  "overflow": 0,
+  "title": "የገጽታ ቅንብሮች",
+  "mode": "dark",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "appearance",
+  "lang": "am",
+  "theme": "dark",
+  "width": 768,
+  "overflow": 0,
+  "title": "የገጽታ ቅንብሮች",
+  "mode": "dark",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "appearance",
+  "lang": "am",
+  "theme": "dark",
+  "width": 1440,
+  "overflow": 0,
+  "title": "የገጽታ ቅንብሮች",
+  "mode": "dark",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "security",
+  "lang": "am",
+  "theme": "light",
+  "width": 390,
+  "overflow": 0,
+  "title": "የደህንነት ቅንብሮች",
+  "mode": "light",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "security",
+  "lang": "am",
+  "theme": "light",
+  "width": 768,
+  "overflow": 0,
+  "title": "የደህንነት ቅንብሮች",
+  "mode": "light",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "security",
+  "lang": "am",
+  "theme": "light",
+  "width": 1440,
+  "overflow": 0,
+  "title": "የደህንነት ቅንብሮች",
+  "mode": "light",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "security",
+  "lang": "am",
+  "theme": "dark",
+  "width": 390,
+  "overflow": 0,
+  "title": "የደህንነት ቅንብሮች",
+  "mode": "dark",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "security",
+  "lang": "am",
+  "theme": "dark",
+  "width": 768,
+  "overflow": 0,
+  "title": "የደህንነት ቅንብሮች",
+  "mode": "dark",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "security",
+  "lang": "am",
+  "theme": "dark",
+  "width": 1440,
+  "overflow": 0,
+  "title": "የደህንነት ቅንብሮች",
+  "mode": "dark",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "order-pending",
+  "lang": "am",
+  "theme": "light",
+  "width": 390,
+  "overflow": 0,
+  "title": "[sample order]",
+  "mode": "light",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "order-pending",
+  "lang": "am",
+  "theme": "light",
+  "width": 768,
+  "overflow": 0,
+  "title": "[sample order]",
+  "mode": "light",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "order-pending",
+  "lang": "am",
+  "theme": "light",
+  "width": 1440,
+  "overflow": 0,
+  "title": "[sample order]",
+  "mode": "light",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "order-pending",
+  "lang": "am",
+  "theme": "dark",
+  "width": 390,
+  "overflow": 0,
+  "title": "[sample order]",
+  "mode": "dark",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "order-pending",
+  "lang": "am",
+  "theme": "dark",
+  "width": 768,
+  "overflow": 0,
+  "title": "[sample order]",
+  "mode": "dark",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "order-pending",
+  "lang": "am",
+  "theme": "dark",
+  "width": 1440,
+  "overflow": 0,
+  "title": "[sample order]",
+  "mode": "dark",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "order-manual",
+  "lang": "am",
+  "theme": "light",
+  "width": 390,
+  "overflow": 0,
+  "title": "[sample order]",
+  "mode": "light",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "order-manual",
+  "lang": "am",
+  "theme": "light",
+  "width": 768,
+  "overflow": 0,
+  "title": "[sample order]",
+  "mode": "light",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "order-manual",
+  "lang": "am",
+  "theme": "light",
+  "width": 1440,
+  "overflow": 0,
+  "title": "[sample order]",
+  "mode": "light",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "order-manual",
+  "lang": "am",
+  "theme": "dark",
+  "width": 390,
+  "overflow": 0,
+  "title": "[sample order]",
+  "mode": "dark",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "order-manual",
+  "lang": "am",
+  "theme": "dark",
+  "width": 768,
+  "overflow": 0,
+  "title": "[sample order]",
+  "mode": "dark",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "order-manual",
+  "lang": "am",
+  "theme": "dark",
+  "width": 1440,
+  "overflow": 0,
+  "title": "[sample order]",
+  "mode": "dark",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "order-verified",
+  "lang": "am",
+  "theme": "light",
+  "width": 390,
+  "overflow": 0,
+  "title": "[sample order]",
+  "mode": "light",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "order-verified",
+  "lang": "am",
+  "theme": "light",
+  "width": 768,
+  "overflow": 0,
+  "title": "[sample order]",
+  "mode": "light",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "order-verified",
+  "lang": "am",
+  "theme": "light",
+  "width": 1440,
+  "overflow": 0,
+  "title": "[sample order]",
+  "mode": "light",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "order-verified",
+  "lang": "am",
+  "theme": "dark",
+  "width": 390,
+  "overflow": 0,
+  "title": "[sample order]",
+  "mode": "dark",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "order-verified",
+  "lang": "am",
+  "theme": "dark",
+  "width": 768,
+  "overflow": 0,
+  "title": "[sample order]",
+  "mode": "dark",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "order-verified",
+  "lang": "am",
+  "theme": "dark",
+  "width": 1440,
+  "overflow": 0,
+  "title": "[sample order]",
+  "mode": "dark",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "guest-order",
+  "lang": "am",
+  "theme": "light",
+  "width": 390,
+  "overflow": 0,
+  "title": "[sample order]",
+  "mode": "light",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "guest-order",
+  "lang": "am",
+  "theme": "light",
+  "width": 768,
+  "overflow": 0,
+  "title": "[sample order]",
+  "mode": "light",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "guest-order",
+  "lang": "am",
+  "theme": "light",
+  "width": 1440,
+  "overflow": 0,
+  "title": "[sample order]",
+  "mode": "light",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "guest-order",
+  "lang": "am",
+  "theme": "dark",
+  "width": 390,
+  "overflow": 0,
+  "title": "[sample order]",
+  "mode": "dark",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "guest-order",
+  "lang": "am",
+  "theme": "dark",
+  "width": 768,
+  "overflow": 0,
+  "title": "[sample order]",
+  "mode": "dark",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "guest-order",
+  "lang": "am",
+  "theme": "dark",
+  "width": 1440,
+  "overflow": 0,
+  "title": "[sample order]",
+  "mode": "dark",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "affiliate-dashboard",
+  "lang": "am",
+  "theme": "light",
+  "width": 390,
+  "overflow": 0,
+  "title": "ከብር Cart ጋር ያግኙ",
+  "mode": "light",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "affiliate-dashboard",
+  "lang": "am",
+  "theme": "light",
+  "width": 768,
+  "overflow": 0,
+  "title": "ከብር Cart ጋር ያግኙ",
+  "mode": "light",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "affiliate-dashboard",
+  "lang": "am",
+  "theme": "light",
+  "width": 1440,
+  "overflow": 0,
+  "title": "ከብር Cart ጋር ያግኙ",
+  "mode": "light",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "affiliate-dashboard",
+  "lang": "am",
+  "theme": "dark",
+  "width": 390,
+  "overflow": 0,
+  "title": "ከብር Cart ጋር ያግኙ",
+  "mode": "dark",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "affiliate-dashboard",
+  "lang": "am",
+  "theme": "dark",
+  "width": 768,
+  "overflow": 0,
+  "title": "ከብር Cart ጋር ያግኙ",
+  "mode": "dark",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "affiliate-dashboard",
+  "lang": "am",
+  "theme": "dark",
+  "width": 1440,
+  "overflow": 0,
+  "title": "ከብር Cart ጋር ያግኙ",
+  "mode": "dark",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "spin-customer",
+  "lang": "am",
+  "theme": "light",
+  "width": 390,
+  "overflow": 0,
+  "title": "ያሽከርክሩና ያሸንፉ",
+  "mode": "light",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "spin-customer",
+  "lang": "am",
+  "theme": "light",
+  "width": 768,
+  "overflow": 0,
+  "title": "ያሽከርክሩና ያሸንፉ",
+  "mode": "light",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "spin-customer",
+  "lang": "am",
+  "theme": "light",
+  "width": 1440,
+  "overflow": 0,
+  "title": "ያሽከርክሩና ያሸንፉ",
+  "mode": "light",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "spin-customer",
+  "lang": "am",
+  "theme": "dark",
+  "width": 390,
+  "overflow": 0,
+  "title": "ያሽከርክሩና ያሸንፉ",
+  "mode": "dark",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "spin-customer",
+  "lang": "am",
+  "theme": "dark",
+  "width": 768,
+  "overflow": 0,
+  "title": "ያሽከርክሩና ያሸንፉ",
+  "mode": "dark",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "spin-customer",
+  "lang": "am",
+  "theme": "dark",
+  "width": 1440,
+  "overflow": 0,
+  "title": "ያሽከርክሩና ያሸንፉ",
+  "mode": "dark",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "delivery",
+  "lang": "am",
+  "theme": "light",
+  "width": 390,
+  "overflow": 0,
+  "title": "የእኔ ማድረሻዎች",
+  "mode": "light",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "delivery",
+  "lang": "am",
+  "theme": "light",
+  "width": 768,
+  "overflow": 0,
+  "title": "የእኔ ማድረሻዎች",
+  "mode": "light",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "delivery",
+  "lang": "am",
+  "theme": "light",
+  "width": 1440,
+  "overflow": 0,
+  "title": "የእኔ ማድረሻዎች",
+  "mode": "light",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "delivery",
+  "lang": "am",
+  "theme": "dark",
+  "width": 390,
+  "overflow": 0,
+  "title": "የእኔ ማድረሻዎች",
+  "mode": "dark",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "delivery",
+  "lang": "am",
+  "theme": "dark",
+  "width": 768,
+  "overflow": 0,
+  "title": "የእኔ ማድረሻዎች",
+  "mode": "dark",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "delivery",
+  "lang": "am",
+  "theme": "dark",
+  "width": 1440,
+  "overflow": 0,
+  "title": "የእኔ ማድረሻዎች",
+  "mode": "dark",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "owner",
+  "lang": "am",
+  "theme": "light",
+  "width": 390,
+  "overflow": 0,
+  "title": "Store overview",
+  "mode": "light",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "owner",
+  "lang": "am",
+  "theme": "light",
+  "width": 768,
+  "overflow": 0,
+  "title": "Store overview",
+  "mode": "light",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "owner",
+  "lang": "am",
+  "theme": "light",
+  "width": 1440,
+  "overflow": 0,
+  "title": "Store overview",
+  "mode": "light",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "owner",
+  "lang": "am",
+  "theme": "dark",
+  "width": 390,
+  "overflow": 0,
+  "title": "Store overview",
+  "mode": "dark",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "owner",
+  "lang": "am",
+  "theme": "dark",
+  "width": 768,
+  "overflow": 0,
+  "title": "Store overview",
+  "mode": "dark",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "owner",
+  "lang": "am",
+  "theme": "dark",
+  "width": 1440,
+  "overflow": 0,
+  "title": "Store overview",
+  "mode": "dark",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "operations",
+  "lang": "am",
+  "theme": "light",
+  "width": 390,
+  "overflow": 0,
+  "title": "Store operations",
+  "mode": "light",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "operations",
+  "lang": "am",
+  "theme": "light",
+  "width": 768,
+  "overflow": 0,
+  "title": "Store operations",
+  "mode": "light",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "operations",
+  "lang": "am",
+  "theme": "light",
+  "width": 1440,
+  "overflow": 0,
+  "title": "Store operations",
+  "mode": "light",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "operations",
+  "lang": "am",
+  "theme": "dark",
+  "width": 390,
+  "overflow": 0,
+  "title": "Store operations",
+  "mode": "dark",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "operations",
+  "lang": "am",
+  "theme": "dark",
+  "width": 768,
+  "overflow": 0,
+  "title": "Store operations",
+  "mode": "dark",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "operations",
+  "lang": "am",
+  "theme": "dark",
+  "width": 1440,
+  "overflow": 0,
+  "title": "Store operations",
+  "mode": "dark",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "owner-orders",
+  "lang": "am",
+  "theme": "light",
+  "width": 390,
+  "overflow": 0,
+  "title": "ትዕዛዞች",
+  "mode": "light",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "owner-orders",
+  "lang": "am",
+  "theme": "light",
+  "width": 768,
+  "overflow": 0,
+  "title": "ትዕዛዞች",
+  "mode": "light",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "owner-orders",
+  "lang": "am",
+  "theme": "light",
+  "width": 1440,
+  "overflow": 0,
+  "title": "ትዕዛዞች",
+  "mode": "light",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "owner-orders",
+  "lang": "am",
+  "theme": "dark",
+  "width": 390,
+  "overflow": 0,
+  "title": "ትዕዛዞች",
+  "mode": "dark",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "owner-orders",
+  "lang": "am",
+  "theme": "dark",
+  "width": 768,
+  "overflow": 0,
+  "title": "ትዕዛዞች",
+  "mode": "dark",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "owner-orders",
+  "lang": "am",
+  "theme": "dark",
+  "width": 1440,
+  "overflow": 0,
+  "title": "ትዕዛዞች",
+  "mode": "dark",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "owner-order",
+  "lang": "am",
+  "theme": "light",
+  "width": 390,
+  "overflow": 0,
+  "title": "የትዕዛዝ ዝርዝር",
+  "mode": "light",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "owner-order",
+  "lang": "am",
+  "theme": "light",
+  "width": 768,
+  "overflow": 0,
+  "title": "የትዕዛዝ ዝርዝር",
+  "mode": "light",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "owner-order",
+  "lang": "am",
+  "theme": "light",
+  "width": 1440,
+  "overflow": 0,
+  "title": "የትዕዛዝ ዝርዝር",
+  "mode": "light",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "owner-order",
+  "lang": "am",
+  "theme": "dark",
+  "width": 390,
+  "overflow": 0,
+  "title": "የትዕዛዝ ዝርዝር",
+  "mode": "dark",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "owner-order",
+  "lang": "am",
+  "theme": "dark",
+  "width": 768,
+  "overflow": 0,
+  "title": "የትዕዛዝ ዝርዝር",
+  "mode": "dark",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "owner-order",
+  "lang": "am",
+  "theme": "dark",
+  "width": 1440,
+  "overflow": 0,
+  "title": "የትዕዛዝ ዝርዝር",
+  "mode": "dark",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "owner-review",
+  "lang": "am",
+  "theme": "light",
+  "width": 390,
+  "overflow": 0,
+  "title": "የትዕዛዝ ዝርዝር",
+  "mode": "light",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "owner-review",
+  "lang": "am",
+  "theme": "light",
+  "width": 768,
+  "overflow": 0,
+  "title": "የትዕዛዝ ዝርዝር",
+  "mode": "light",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "owner-review",
+  "lang": "am",
+  "theme": "light",
+  "width": 1440,
+  "overflow": 0,
+  "title": "የትዕዛዝ ዝርዝር",
+  "mode": "light",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "owner-review",
+  "lang": "am",
+  "theme": "dark",
+  "width": 390,
+  "overflow": 0,
+  "title": "የትዕዛዝ ዝርዝር",
+  "mode": "dark",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "owner-review",
+  "lang": "am",
+  "theme": "dark",
+  "width": 768,
+  "overflow": 0,
+  "title": "የትዕዛዝ ዝርዝር",
+  "mode": "dark",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "owner-review",
+  "lang": "am",
+  "theme": "dark",
+  "width": 1440,
+  "overflow": 0,
+  "title": "የትዕዛዝ ዝርዝር",
+  "mode": "dark",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "owner-reports",
+  "lang": "am",
+  "theme": "light",
+  "width": 390,
+  "overflow": 0,
+  "title": "Sales reports",
+  "mode": "light",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "owner-reports",
+  "lang": "am",
+  "theme": "light",
+  "width": 768,
+  "overflow": 0,
+  "title": "Sales reports",
+  "mode": "light",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "owner-reports",
+  "lang": "am",
+  "theme": "light",
+  "width": 1440,
+  "overflow": 0,
+  "title": "Sales reports",
+  "mode": "light",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "owner-reports",
+  "lang": "am",
+  "theme": "dark",
+  "width": 390,
+  "overflow": 0,
+  "title": "Sales reports",
+  "mode": "dark",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "owner-reports",
+  "lang": "am",
+  "theme": "dark",
+  "width": 768,
+  "overflow": 0,
+  "title": "Sales reports",
+  "mode": "dark",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "owner-reports",
+  "lang": "am",
+  "theme": "dark",
+  "width": 1440,
+  "overflow": 0,
+  "title": "Sales reports",
+  "mode": "dark",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "owner-products",
+  "lang": "am",
+  "theme": "light",
+  "width": 390,
+  "overflow": 0,
+  "title": "Catalog & stock",
+  "mode": "light",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "owner-products",
+  "lang": "am",
+  "theme": "light",
+  "width": 768,
+  "overflow": 0,
+  "title": "Catalog & stock",
+  "mode": "light",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "owner-products",
+  "lang": "am",
+  "theme": "light",
+  "width": 1440,
+  "overflow": 0,
+  "title": "Catalog & stock",
+  "mode": "light",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "owner-products",
+  "lang": "am",
+  "theme": "dark",
+  "width": 390,
+  "overflow": 0,
+  "title": "Catalog & stock",
+  "mode": "dark",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "owner-products",
+  "lang": "am",
+  "theme": "dark",
+  "width": 768,
+  "overflow": 0,
+  "title": "Catalog & stock",
+  "mode": "dark",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "owner-products",
+  "lang": "am",
+  "theme": "dark",
+  "width": 1440,
+  "overflow": 0,
+  "title": "Catalog & stock",
+  "mode": "dark",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "owner-bundles",
+  "lang": "am",
+  "theme": "light",
+  "width": 390,
+  "overflow": 0,
+  "title": "Bundle contents",
+  "mode": "light",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "owner-bundles",
+  "lang": "am",
+  "theme": "light",
+  "width": 768,
+  "overflow": 0,
+  "title": "Bundle contents",
+  "mode": "light",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "owner-bundles",
+  "lang": "am",
+  "theme": "light",
+  "width": 1440,
+  "overflow": 0,
+  "title": "Bundle contents",
+  "mode": "light",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "owner-bundles",
+  "lang": "am",
+  "theme": "dark",
+  "width": 390,
+  "overflow": 0,
+  "title": "Bundle contents",
+  "mode": "dark",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "owner-bundles",
+  "lang": "am",
+  "theme": "dark",
+  "width": 768,
+  "overflow": 0,
+  "title": "Bundle contents",
+  "mode": "dark",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "owner-bundles",
+  "lang": "am",
+  "theme": "dark",
+  "width": 1440,
+  "overflow": 0,
+  "title": "Bundle contents",
+  "mode": "dark",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "owner-promotions",
+  "lang": "am",
+  "theme": "light",
+  "width": 390,
+  "overflow": 0,
+  "title": "Scheduled deals",
+  "mode": "light",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "owner-promotions",
+  "lang": "am",
+  "theme": "light",
+  "width": 768,
+  "overflow": 0,
+  "title": "Scheduled deals",
+  "mode": "light",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "owner-promotions",
+  "lang": "am",
+  "theme": "light",
+  "width": 1440,
+  "overflow": 0,
+  "title": "Scheduled deals",
+  "mode": "light",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "owner-promotions",
+  "lang": "am",
+  "theme": "dark",
+  "width": 390,
+  "overflow": 0,
+  "title": "Scheduled deals",
+  "mode": "dark",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "owner-promotions",
+  "lang": "am",
+  "theme": "dark",
+  "width": 768,
+  "overflow": 0,
+  "title": "Scheduled deals",
+  "mode": "dark",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "owner-promotions",
+  "lang": "am",
+  "theme": "dark",
+  "width": 1440,
+  "overflow": 0,
+  "title": "Scheduled deals",
+  "mode": "dark",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "owner-files",
+  "lang": "am",
+  "theme": "light",
+  "width": 390,
+  "overflow": 0,
+  "title": "Digital files",
+  "mode": "light",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "owner-files",
+  "lang": "am",
+  "theme": "light",
+  "width": 768,
+  "overflow": 0,
+  "title": "Digital files",
+  "mode": "light",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "owner-files",
+  "lang": "am",
+  "theme": "light",
+  "width": 1440,
+  "overflow": 0,
+  "title": "Digital files",
+  "mode": "light",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "owner-files",
+  "lang": "am",
+  "theme": "dark",
+  "width": 390,
+  "overflow": 0,
+  "title": "Digital files",
+  "mode": "dark",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "owner-files",
+  "lang": "am",
+  "theme": "dark",
+  "width": 768,
+  "overflow": 0,
+  "title": "Digital files",
+  "mode": "dark",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "owner-files",
+  "lang": "am",
+  "theme": "dark",
+  "width": 1440,
+  "overflow": 0,
+  "title": "Digital files",
+  "mode": "dark",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "owner-zones",
+  "lang": "am",
+  "theme": "light",
+  "width": 390,
+  "overflow": 0,
+  "title": "Delivery areas",
+  "mode": "light",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "owner-zones",
+  "lang": "am",
+  "theme": "light",
+  "width": 768,
+  "overflow": 0,
+  "title": "Delivery areas",
+  "mode": "light",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "owner-zones",
+  "lang": "am",
+  "theme": "light",
+  "width": 1440,
+  "overflow": 0,
+  "title": "Delivery areas",
+  "mode": "light",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "owner-zones",
+  "lang": "am",
+  "theme": "dark",
+  "width": 390,
+  "overflow": 0,
+  "title": "Delivery areas",
+  "mode": "dark",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "owner-zones",
+  "lang": "am",
+  "theme": "dark",
+  "width": 768,
+  "overflow": 0,
+  "title": "Delivery areas",
+  "mode": "dark",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "owner-zones",
+  "lang": "am",
+  "theme": "dark",
+  "width": 1440,
+  "overflow": 0,
+  "title": "Delivery areas",
+  "mode": "dark",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "owner-homepage",
+  "lang": "am",
+  "theme": "light",
+  "width": 390,
+  "overflow": 0,
+  "title": "Homepage content",
+  "mode": "light",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "owner-homepage",
+  "lang": "am",
+  "theme": "light",
+  "width": 768,
+  "overflow": 0,
+  "title": "Homepage content",
+  "mode": "light",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "owner-homepage",
+  "lang": "am",
+  "theme": "light",
+  "width": 1440,
+  "overflow": 0,
+  "title": "Homepage content",
+  "mode": "light",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "owner-homepage",
+  "lang": "am",
+  "theme": "dark",
+  "width": 390,
+  "overflow": 0,
+  "title": "Homepage content",
+  "mode": "dark",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "owner-homepage",
+  "lang": "am",
+  "theme": "dark",
+  "width": 768,
+  "overflow": 0,
+  "title": "Homepage content",
+  "mode": "dark",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "owner-homepage",
+  "lang": "am",
+  "theme": "dark",
+  "width": 1440,
+  "overflow": 0,
+  "title": "Homepage content",
+  "mode": "dark",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "owner-affiliates",
+  "lang": "am",
+  "theme": "light",
+  "width": 390,
+  "overflow": 0,
+  "title": "Affiliate applications",
+  "mode": "light",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "owner-affiliates",
+  "lang": "am",
+  "theme": "light",
+  "width": 768,
+  "overflow": 0,
+  "title": "Affiliate applications",
+  "mode": "light",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "owner-affiliates",
+  "lang": "am",
+  "theme": "light",
+  "width": 1440,
+  "overflow": 0,
+  "title": "Affiliate applications",
+  "mode": "light",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "owner-affiliates",
+  "lang": "am",
+  "theme": "dark",
+  "width": 390,
+  "overflow": 0,
+  "title": "Affiliate applications",
+  "mode": "dark",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "owner-affiliates",
+  "lang": "am",
+  "theme": "dark",
+  "width": 768,
+  "overflow": 0,
+  "title": "Affiliate applications",
+  "mode": "dark",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "owner-affiliates",
+  "lang": "am",
+  "theme": "dark",
+  "width": 1440,
+  "overflow": 0,
+  "title": "Affiliate applications",
+  "mode": "dark",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "owner-commissions",
+  "lang": "am",
+  "theme": "light",
+  "width": 390,
+  "overflow": 0,
+  "title": "Commission ledger",
+  "mode": "light",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "owner-commissions",
+  "lang": "am",
+  "theme": "light",
+  "width": 768,
+  "overflow": 0,
+  "title": "Commission ledger",
+  "mode": "light",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "owner-commissions",
+  "lang": "am",
+  "theme": "light",
+  "width": 1440,
+  "overflow": 0,
+  "title": "Commission ledger",
+  "mode": "light",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "owner-commissions",
+  "lang": "am",
+  "theme": "dark",
+  "width": 390,
+  "overflow": 0,
+  "title": "Commission ledger",
+  "mode": "dark",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "owner-commissions",
+  "lang": "am",
+  "theme": "dark",
+  "width": 768,
+  "overflow": 0,
+  "title": "Commission ledger",
+  "mode": "dark",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "owner-commissions",
+  "lang": "am",
+  "theme": "dark",
+  "width": 1440,
+  "overflow": 0,
+  "title": "Commission ledger",
+  "mode": "dark",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "owner-prizes",
+  "lang": "am",
+  "theme": "light",
+  "width": 390,
+  "overflow": 0,
+  "title": "Reward prizes",
+  "mode": "light",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "owner-prizes",
+  "lang": "am",
+  "theme": "light",
+  "width": 768,
+  "overflow": 0,
+  "title": "Reward prizes",
+  "mode": "light",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "owner-prizes",
+  "lang": "am",
+  "theme": "light",
+  "width": 1440,
+  "overflow": 0,
+  "title": "Reward prizes",
+  "mode": "light",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "owner-prizes",
+  "lang": "am",
+  "theme": "dark",
+  "width": 390,
+  "overflow": 0,
+  "title": "Reward prizes",
+  "mode": "dark",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "owner-prizes",
+  "lang": "am",
+  "theme": "dark",
+  "width": 768,
+  "overflow": 0,
+  "title": "Reward prizes",
+  "mode": "dark",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "owner-prizes",
+  "lang": "am",
+  "theme": "dark",
+  "width": 1440,
+  "overflow": 0,
+  "title": "Reward prizes",
+  "mode": "dark",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "owner-redemptions",
+  "lang": "am",
+  "theme": "light",
+  "width": 390,
+  "overflow": 0,
+  "title": "Reward redemptions",
+  "mode": "light",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "owner-redemptions",
+  "lang": "am",
+  "theme": "light",
+  "width": 768,
+  "overflow": 0,
+  "title": "Reward redemptions",
+  "mode": "light",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "owner-redemptions",
+  "lang": "am",
+  "theme": "light",
+  "width": 1440,
+  "overflow": 0,
+  "title": "Reward redemptions",
+  "mode": "light",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "owner-redemptions",
+  "lang": "am",
+  "theme": "dark",
+  "width": 390,
+  "overflow": 0,
+  "title": "Reward redemptions",
+  "mode": "dark",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "owner-redemptions",
+  "lang": "am",
+  "theme": "dark",
+  "width": 768,
+  "overflow": 0,
+  "title": "Reward redemptions",
+  "mode": "dark",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "owner-redemptions",
+  "lang": "am",
+  "theme": "dark",
+  "width": 1440,
+  "overflow": 0,
+  "title": "Reward redemptions",
+  "mode": "dark",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "owner-settings",
+  "lang": "am",
+  "theme": "light",
+  "width": 390,
+  "overflow": 0,
+  "title": "Program settings",
+  "mode": "light",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "owner-settings",
+  "lang": "am",
+  "theme": "light",
+  "width": 768,
+  "overflow": 0,
+  "title": "Program settings",
+  "mode": "light",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "owner-settings",
+  "lang": "am",
+  "theme": "light",
+  "width": 1440,
+  "overflow": 0,
+  "title": "Program settings",
+  "mode": "light",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "owner-settings",
+  "lang": "am",
+  "theme": "dark",
+  "width": 390,
+  "overflow": 0,
+  "title": "Program settings",
+  "mode": "dark",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "owner-settings",
+  "lang": "am",
+  "theme": "dark",
+  "width": 768,
+  "overflow": 0,
+  "title": "Program settings",
+  "mode": "dark",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "owner-settings",
+  "lang": "am",
+  "theme": "dark",
+  "width": 1440,
+  "overflow": 0,
+  "title": "Program settings",
+  "mode": "dark",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "owner-staff",
+  "lang": "am",
+  "theme": "light",
+  "width": 390,
+  "overflow": 0,
+  "title": "Delivery staff",
+  "mode": "light",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "owner-staff",
+  "lang": "am",
+  "theme": "light",
+  "width": 768,
+  "overflow": 0,
+  "title": "Delivery staff",
+  "mode": "light",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "owner-staff",
+  "lang": "am",
+  "theme": "light",
+  "width": 1440,
+  "overflow": 0,
+  "title": "Delivery staff",
+  "mode": "light",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "owner-staff",
+  "lang": "am",
+  "theme": "dark",
+  "width": 390,
+  "overflow": 0,
+  "title": "Delivery staff",
+  "mode": "dark",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "owner-staff",
+  "lang": "am",
+  "theme": "dark",
+  "width": 768,
+  "overflow": 0,
+  "title": "Delivery staff",
+  "mode": "dark",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "owner-staff",
+  "lang": "am",
+  "theme": "dark",
+  "width": 1440,
+  "overflow": 0,
+  "title": "Delivery staff",
+  "mode": "dark",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "owner-history",
+  "lang": "am",
+  "theme": "light",
+  "width": 390,
+  "overflow": 0,
+  "title": "Activity history",
+  "mode": "light",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "owner-history",
+  "lang": "am",
+  "theme": "light",
+  "width": 768,
+  "overflow": 0,
+  "title": "Activity history",
+  "mode": "light",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "owner-history",
+  "lang": "am",
+  "theme": "light",
+  "width": 1440,
+  "overflow": 0,
+  "title": "Activity history",
+  "mode": "light",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "owner-history",
+  "lang": "am",
+  "theme": "dark",
+  "width": 390,
+  "overflow": 0,
+  "title": "Activity history",
+  "mode": "dark",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "owner-history",
+  "lang": "am",
+  "theme": "dark",
+  "width": 768,
+  "overflow": 0,
+  "title": "Activity history",
+  "mode": "dark",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "owner-history",
+  "lang": "am",
+  "theme": "dark",
+  "width": 1440,
+  "overflow": 0,
+  "title": "Activity history",
+  "mode": "dark",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "owner-jobs",
+  "lang": "am",
+  "theme": "light",
+  "width": 390,
+  "overflow": 0,
+  "title": "Failed jobs",
+  "mode": "light",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "owner-jobs",
+  "lang": "am",
+  "theme": "light",
+  "width": 768,
+  "overflow": 0,
+  "title": "Failed jobs",
+  "mode": "light",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "owner-jobs",
+  "lang": "am",
+  "theme": "light",
+  "width": 1440,
+  "overflow": 0,
+  "title": "Failed jobs",
+  "mode": "light",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "owner-jobs",
+  "lang": "am",
+  "theme": "dark",
+  "width": 390,
+  "overflow": 0,
+  "title": "Failed jobs",
+  "mode": "dark",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "owner-jobs",
+  "lang": "am",
+  "theme": "dark",
+  "width": 768,
+  "overflow": 0,
+  "title": "Failed jobs",
+  "mode": "dark",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "owner-jobs",
+  "lang": "am",
+  "theme": "dark",
+  "width": 1440,
+  "overflow": 0,
+  "title": "Failed jobs",
+  "mode": "dark",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "error-403",
+  "lang": "am",
+  "theme": "light",
+  "width": 390,
+  "overflow": 0,
+  "title": "መዳረሻ ተገድቧል",
+  "mode": "light",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "error-403",
+  "lang": "am",
+  "theme": "light",
+  "width": 768,
+  "overflow": 0,
+  "title": "መዳረሻ ተገድቧል",
+  "mode": "light",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "error-403",
+  "lang": "am",
+  "theme": "light",
+  "width": 1440,
+  "overflow": 0,
+  "title": "መዳረሻ ተገድቧል",
+  "mode": "light",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "error-403",
+  "lang": "am",
+  "theme": "dark",
+  "width": 390,
+  "overflow": 0,
+  "title": "መዳረሻ ተገድቧል",
+  "mode": "light",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "error-403",
+  "lang": "am",
+  "theme": "dark",
+  "width": 768,
+  "overflow": 0,
+  "title": "መዳረሻ ተገድቧል",
+  "mode": "light",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "error-403",
+  "lang": "am",
+  "theme": "dark",
+  "width": 1440,
+  "overflow": 0,
+  "title": "መዳረሻ ተገድቧል",
+  "mode": "light",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "error-404",
+  "lang": "en",
+  "theme": "light",
+  "width": 390,
+  "overflow": 0,
+  "title": "Page unavailable",
+  "mode": "light",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "error-404",
+  "lang": "en",
+  "theme": "light",
+  "width": 768,
+  "overflow": 0,
+  "title": "Page unavailable",
+  "mode": "light",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "error-404",
+  "lang": "en",
+  "theme": "light",
+  "width": 1440,
+  "overflow": 0,
+  "title": "Page unavailable",
+  "mode": "light",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "error-404",
+  "lang": "en",
+  "theme": "dark",
+  "width": 390,
+  "overflow": 0,
+  "title": "Page unavailable",
+  "mode": "light",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "error-404",
+  "lang": "en",
+  "theme": "dark",
+  "width": 768,
+  "overflow": 0,
+  "title": "Page unavailable",
+  "mode": "light",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "error-404",
+  "lang": "en",
+  "theme": "dark",
+  "width": 1440,
+  "overflow": 0,
+  "title": "Page unavailable",
+  "mode": "light",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "error-419",
+  "lang": "am",
+  "theme": "light",
+  "width": 390,
+  "overflow": 0,
+  "title": "የመግቢያ ጊዜዎ አልፏል",
+  "mode": "light",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "error-419",
+  "lang": "am",
+  "theme": "light",
+  "width": 768,
+  "overflow": 0,
+  "title": "የመግቢያ ጊዜዎ አልፏል",
+  "mode": "light",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "error-419",
+  "lang": "am",
+  "theme": "light",
+  "width": 1440,
+  "overflow": 0,
+  "title": "የመግቢያ ጊዜዎ አልፏል",
+  "mode": "light",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "error-419",
+  "lang": "am",
+  "theme": "dark",
+  "width": 390,
+  "overflow": 0,
+  "title": "የመግቢያ ጊዜዎ አልፏል",
+  "mode": "dark",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "error-419",
+  "lang": "am",
+  "theme": "dark",
+  "width": 768,
+  "overflow": 0,
+  "title": "የመግቢያ ጊዜዎ አልፏል",
+  "mode": "dark",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "error-419",
+  "lang": "am",
+  "theme": "dark",
+  "width": 1440,
+  "overflow": 0,
+  "title": "የመግቢያ ጊዜዎ አልፏል",
+  "mode": "dark",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "error-429",
+  "lang": "am",
+  "theme": "light",
+  "width": 390,
+  "overflow": 0,
+  "title": "ትንሽ ቆይተው ይሞክሩ",
+  "mode": "light",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "error-429",
+  "lang": "am",
+  "theme": "light",
+  "width": 768,
+  "overflow": 0,
+  "title": "ትንሽ ቆይተው ይሞክሩ",
+  "mode": "light",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "error-429",
+  "lang": "am",
+  "theme": "light",
+  "width": 1440,
+  "overflow": 0,
+  "title": "ትንሽ ቆይተው ይሞክሩ",
+  "mode": "light",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "error-429",
+  "lang": "am",
+  "theme": "dark",
+  "width": 390,
+  "overflow": 0,
+  "title": "ትንሽ ቆይተው ይሞክሩ",
+  "mode": "dark",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "error-429",
+  "lang": "am",
+  "theme": "dark",
+  "width": 768,
+  "overflow": 0,
+  "title": "ትንሽ ቆይተው ይሞክሩ",
+  "mode": "dark",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "error-429",
+  "lang": "am",
+  "theme": "dark",
+  "width": 1440,
+  "overflow": 0,
+  "title": "ትንሽ ቆይተው ይሞክሩ",
+  "mode": "dark",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "error-500",
+  "lang": "am",
+  "theme": "light",
+  "width": 390,
+  "overflow": 0,
+  "title": "ገጹን መክፈት አልቻልንም",
+  "mode": "light",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "error-500",
+  "lang": "am",
+  "theme": "light",
+  "width": 768,
+  "overflow": 0,
+  "title": "ገጹን መክፈት አልቻልንም",
+  "mode": "light",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "error-500",
+  "lang": "am",
+  "theme": "light",
+  "width": 1440,
+  "overflow": 0,
+  "title": "ገጹን መክፈት አልቻልንም",
+  "mode": "light",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "error-500",
+  "lang": "am",
+  "theme": "dark",
+  "width": 390,
+  "overflow": 0,
+  "title": "ገጹን መክፈት አልቻልንም",
+  "mode": "dark",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "error-500",
+  "lang": "am",
+  "theme": "dark",
+  "width": 768,
+  "overflow": 0,
+  "title": "ገጹን መክፈት አልቻልንም",
+  "mode": "dark",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "error-500",
+  "lang": "am",
+  "theme": "dark",
+  "width": 1440,
+  "overflow": 0,
+  "title": "ገጹን መክፈት አልቻልንም",
+  "mode": "dark",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "error-503",
+  "lang": "am",
+  "theme": "light",
+  "width": 390,
+  "overflow": 0,
+  "title": "ሱቁ ለጊዜው አይገኝም",
+  "mode": "light",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "error-503",
+  "lang": "am",
+  "theme": "light",
+  "width": 768,
+  "overflow": 0,
+  "title": "ሱቁ ለጊዜው አይገኝም",
+  "mode": "light",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "error-503",
+  "lang": "am",
+  "theme": "light",
+  "width": 1440,
+  "overflow": 0,
+  "title": "ሱቁ ለጊዜው አይገኝም",
+  "mode": "light",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "error-503",
+  "lang": "am",
+  "theme": "dark",
+  "width": 390,
+  "overflow": 0,
+  "title": "ሱቁ ለጊዜው አይገኝም",
+  "mode": "dark",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "error-503",
+  "lang": "am",
+  "theme": "dark",
+  "width": 768,
+  "overflow": 0,
+  "title": "ሱቁ ለጊዜው አይገኝም",
+  "mode": "dark",
+  "requestedLanguage": "am"
+ },
+ {
+  "id": "error-503",
+  "lang": "am",
+  "theme": "dark",
+  "width": 1440,
+  "overflow": 0,
+  "title": "ሱቁ ለጊዜው አይገኝም",
+  "mode": "dark",
+  "requestedLanguage": "am"
+ }
+]
