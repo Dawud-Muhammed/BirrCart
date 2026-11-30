@@ -1,6 +1,9 @@
+import { securityAm } from './security';
 import { usePage } from '@inertiajs/react';
 
 const am: Record<string,string> = {
+    ...securityAm,
+    'Light':'ብሩህ', 'Dark':'ጨለማ', 'System':'የመሣሪያው ገጽታ',
     'Confirm password':'የይለፍ ቃል ያረጋግጡ','Confirm with passkey':'በመግቢያ ቁልፍ ያረጋግጡ','Password':'የይለፍ ቃል',
     'This is a secure area of the application. Please confirm your password before continuing.':'ለመቀጠል የይለፍ ቃልዎን ያረጋግጡ።',
     'Forgot password':'የይለፍ ቃል መልሶ ማግኘት','Email address':'የኢሜይል አድራሻ','Email password reset link':'የይለፍ ቃል ማደሻ አገናኝ ላክ','Or, return to':'ወይም ይመለሱ ወደ','log in':'መግቢያ',
@@ -14,7 +17,10 @@ const am: Record<string,string> = {
     'Update password':'የይለፍ ቃል ያዘምኑ','Ensure your account is using a long, random password to stay secure':'ረጅምና ለመገመት አስቸጋሪ የይለፍ ቃል ይጠቀሙ።','Current password':'ነባር የይለፍ ቃል','New password':'አዲስ የይለፍ ቃል','Appearance settings':'የገጽታ ቅንብሮች','Update the appearance settings for your account':'የመለያዎን ገጽታ ይምረጡ።','Settings':'ቅንብሮች','Security':'ደህንነት','Appearance':'ገጽታ','Manage your profile and account settings':'የመለያዎን ቅንብሮች ያስተዳድሩ።',
     'Sign out':'ውጣ','Account':'መለያ','Sign in with a passkey':'በመግቢያ ቁልፍ ይግቡ','Delete account':'መለያ ይዝጉ','Cancel':'ተው','Continue setup':'ቅንብሩን ይቀጥሉ','Enable 2FA':'የሁለት ደረጃ ማረጋገጫ ያብሩ','Disable 2FA':'የሁለት ደረጃ ማረጋገጫ ያጥፉ','Back':'ይመለሱ','Confirm':'ያረጋግጡ',
 };
+export function accountText(text: string, locale: unknown) {
+    return locale === "am" ? (am[text] ?? text) : text;
+}
 export function useAccountText(){
     const {locale}=usePage().props;
-    return (text="")=>locale==='am'?(am[text]??text):text;
+    return (text="") => accountText(text, locale);
 }

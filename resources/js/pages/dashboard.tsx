@@ -1,22 +1,46 @@
 import { Link } from '@inertiajs/react';
 import { StoreLayout, useStore } from '@/components/store/StoreLayout';
-import { Status, localTime } from '@/components/commerce/Workspace';
+import { EmptyState, EventLabel, formatAddis, PageHeader, Price, SectionHeader, StatusPill, Timeline } from '@/components/store/system';
 
-type Summary = {reference:string;status:string;payment_status:string;total_minor:number;created_at:string};
-type Props = {orders:{data:Summary[];prev_page_url:string|null;next_page_url:string|null};updates:{reference:string;event:string;created_at:string}[]};
-export default function Dashboard({orders,updates}:Props) {
-    const {user,t,money,lang}=useStore();
-    return <StoreLayout title={t('My account','መለያዬ')} privatePage><div className="bc-wrap py-10">
-        <h1 className="mb-3 text-3xl font-semibold">{user?.name}</h1><nav className="mb-8 flex flex-wrap gap-4 underline">
-        <Link href="/settings/profile">{t('Manage profile','መገለጫ ያስተካክሉ')}</Link><Link href="/affiliate-program">{t('Affiliate program','የአጋርነት ፕሮግራም')}</Link>
-        {user?.role==='owner'&&<Link href="/owner">{t('Owner dashboard','የባለቤት ገጽ')}</Link>}
-        {user?.role==='delivery'&&<Link href="/delivery">{t('My deliveries','የእኔ ማድረሻዎች')}</Link>}
-        <Link href="/logout" method="post" as="button">{t('Sign out','ውጣ')}</Link></nav>
-        <h2 className="text-2xl">{t('Orders and downloads','ትዕዛዞችና ውርዶች')}</h2>
-        {orders.data.length===0&&<div className="my-4"><p>{t('Your first order will appear here.','የመጀመሪያ ትዕዛዝዎ እዚህ ይታያል።')}</p><Link href="/shop" className="underline">{t('Browse the shop','ሱቁን ይጎብኙ')}</Link></div>}
-        {orders.data.map(o=><Link key={o.reference} href={'/orders/'+o.reference} className="my-3 flex flex-wrap items-center justify-between gap-3 rounded border p-4">
-            <span><b>{o.reference}</b><br/>{localTime(o.created_at,lang)}</span><Status value={o.status}/><span>{money(o.total_minor)}</span></Link>)}
-        <nav className="flex gap-4 underline">{orders.prev_page_url&&<Link href={orders.prev_page_url}>{t('Previous','ቀዳሚ')}</Link>}{orders.next_page_url&&<Link href={orders.next_page_url}>{t('Next','ቀጣይ')}</Link>}</nav>
-        {updates.length>0&&<section className="mt-8"><h2 className="text-2xl">{t('Order updates','የትዕዛዝ ማሳወቂያዎች')}</h2><ul>{updates.map((u,i)=><li key={i} className="my-3"><Link className="underline" href={'/orders/'+u.reference}>{u.reference}</Link> · <Status value={u.event}/></li>)}</ul></section>}
-    </div></StoreLayout>;
+type Summary = { reference: string; status: string; payment_status: string; total_minor: number; created_at: string };
+type Props = {
+    orders: { data: Summary[]; prev_page_url: string | null; next_page_url: string | null };
+    updates: { reference: string; event: string; created_at: string }[];
+};
+
+export default function Dashboard({ orders, updates }: Props) {
+    const { user, t, lang } = useStore();
+    return <StoreLayout title={t('My account', 'መለያዬ')} privatePage>
+        <div className="bc-wrap bc-account-page">
+            <PageHeader title={user?.name} />
+            <nav className="bc-inline-nav" aria-label={t('Account navigation', 'የመለያ ዝርዝር')}>
+                <Link href="/settings/profile">{t('Manage profile', 'መገለጫ ያስተካክሉ')}</Link>
+                <Link href="/affiliate-program">{t('Affiliate program', 'የአጋርነት ፕሮግራም')}</Link>
+                {user?.role === 'owner' && <Link href="/owner">{t('Owner dashboard', 'የባለቤት ገጽ')}</Link>}
+                {user?.role === 'delivery' && <Link href="/delivery">{t('My deliveries', 'የእኔ ማድረሻዎች')}</Link>}
+                <Link href="/logout" method="post" as="button">{t('Sign out', 'ውጣ')}</Link>
+            </nav>
+            <section className="bc-account-orders">
+                <SectionHeader title={t('Orders and downloads', 'ትዕዛዞችና ውርዶች')} />
+                {!orders.data.length && <EmptyState action={<Link className="bc-button" href="/shop">{t('Browse the shop', 'ሱቁን ይጎብኙ')}</Link>}>
+                    {t('Your first order will appear here.', 'የመጀመሪያ ትዕዛዝዎ እዚህ ይታያል።')}
+                </EmptyState>}
+                {orders.data.map(order => <Link key={order.reference} href={'/orders/' + order.reference} className="bc-account-order">
+                    <span><b>{order.reference}</b><time dateTime={order.created_at}>{formatAddis(order.created_at, lang)}</time></span>
+                    <StatusPill value={order.status} /><strong><Price minor={order.total_minor} /></strong>
+                </Link>)}
+                {(orders.prev_page_url || orders.next_page_url) && <nav className="bc-inline-nav" aria-label={t('Order pages', 'የትዕዛዝ ገጾች')}>
+                    {orders.prev_page_url && <Link href={orders.prev_page_url}>{t('Previous', 'ቀዳሚ')}</Link>}
+                    {orders.next_page_url && <Link href={orders.next_page_url}>{t('Next', 'ቀጣይ')}</Link>}
+                </nav>}
+            </section>
+            {updates.length > 0 && <section className="bc-account-updates">
+                <SectionHeader title={t('Order updates', 'የትዕዛዝ ማሳወቂያዎች')} />
+                <Timeline>{updates.map((update, i) => <li key={i}>
+                    <Link href={'/orders/' + update.reference}>{update.reference}</Link>{' '}<EventLabel value={update.event} />
+                    <time dateTime={update.created_at}>{formatAddis(update.created_at, lang)}</time>
+                </li>)}</Timeline>
+            </section>}
+        </div>
+    </StoreLayout>;
 }

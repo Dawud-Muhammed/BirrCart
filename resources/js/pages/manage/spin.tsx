@@ -1,3 +1,4 @@
+import { PageHeader } from '@/components/store/system';
 import { Link } from '@inertiajs/react';
 import { Gift } from 'lucide-react';
 import { StoreLayout, useStore } from '../../components/store/StoreLayout';
@@ -47,16 +48,10 @@ export default function Spin({
             title={t('Spin & Win', 'ያሽከርክሩና ያሸንፉ')}
         >
             <div className="bc-work bc-program">
-                <p className="bc-overline">
-                    {t('Store rewards', 'የመደብር ሽልማቶች')}
-                </p>
-                <h1>{t('Spin & Win', 'ያሽከርክሩና ያሸንፉ')}</h1>
-                <p className="bc-lead">
-                    {t(
+                <PageHeader title={t('Spin & Win', 'ያሽከርክሩና ያሸንፉ')} description={t(
                         'Take a free spin for a chance at a reward on your next BirrCart order.',
                         'በሚቀጥለው የብር Cart ትዕዛዝዎ ሽልማት ለማግኘት በነፃ ይሞክሩ።',
-                    )}
-                </p>
+                    )} />
                 <div className="bc-program-grid">
                     <section className="bc-card bc-spin">
                         <div aria-hidden="true" className="bc-wheel">

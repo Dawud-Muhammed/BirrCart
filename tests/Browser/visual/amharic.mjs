@@ -59,7 +59,7 @@ try {
     const buyer = await mobile();
     await buyer.goto("/products/studio-desk-pack");
     await buyer.getByRole("button", { name: "ወደ ጋሪ ጨምር" }).click();
-    await expect(buyer.locator('a[href="/cart"]').last()).toBeVisible();
+    await expect(buyer.locator('[aria-live="polite"] a[href="/cart"]')).toBeVisible();
     await buyer.goto("/checkout");
     await buyer.getByLabel("ሙሉ ስም").fill("Sample shopper");
     await buyer.getByLabel("ኢሜይል", { exact: true }).fill("shopper@example.test");

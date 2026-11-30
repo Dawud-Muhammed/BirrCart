@@ -32,7 +32,7 @@ export default function Profile(
         <>
             <Head title={msg("Profile settings")} />
 
-            <h1 className="sr-only">{msg("Profile settings")}</h1>
+            <h1 className="bc-settings-title">{msg("Profile settings")}</h1>
 
             <div className="space-y-6">
                 <Heading

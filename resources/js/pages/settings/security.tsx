@@ -27,7 +27,7 @@ export default function Security(props: Props) {
         <>
             <Head title={msg("Security settings")} />
 
-            <h1 className="sr-only">{msg("Security settings")}</h1>
+            <h1 className="bc-settings-title">{msg("Security settings")}</h1>
 
             <div className="space-y-6">
                 <Heading

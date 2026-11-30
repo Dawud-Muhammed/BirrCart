@@ -1,41 +1,43 @@
-import { usePasskeyRegister } from '@laravel/passkeys/react';
-import { useState } from 'react';
-import InputError from '@/components/input-error';
-import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
+import { useAccountText } from "@/locales/account";
+import { usePasskeyRegister } from "@laravel/passkeys/react";
+import { useState } from "react";
+import InputError from "@/components/input-error";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
 
 type Props = {
     onSuccess: () => void;
 };
 
 export default function PasskeyRegistration({ onSuccess }: Props) {
+    const msg = useAccountText();
     const [name, setName] = useState(() => {
         const ua = navigator.userAgent;
 
         const browser = [
-            { pattern: /Edg|Edge/, name: 'Edge' },
-            { pattern: /OPR|Opera|OPiOS/, name: 'Opera' },
-            { pattern: /Firefox|FxiOS/, name: 'Firefox' },
-            { pattern: /Chrome|CriOS/, name: 'Chrome' },
-            { pattern: /Safari/, name: 'Safari' },
+            { pattern: /Edg|Edge/, name: "Edge" },
+            { pattern: /OPR|Opera|OPiOS/, name: "Opera" },
+            { pattern: /Firefox|FxiOS/, name: "Firefox" },
+            { pattern: /Chrome|CriOS/, name: "Chrome" },
+            { pattern: /Safari/, name: "Safari" },
         ].find(({ pattern }) => pattern.test(ua))?.name;
 
         const os = [
-            { pattern: /iPhone/, name: 'iPhone' },
-            { pattern: /iPad|Macintosh(?=.*Mobile)/, name: 'iPad' },
-            { pattern: /Android/, name: 'Android' },
-            { pattern: /Mac/, name: 'Mac' },
-            { pattern: /Windows/, name: 'Windows' },
+            { pattern: /iPhone/, name: "iPhone" },
+            { pattern: /iPad|Macintosh(?=.*Mobile)/, name: "iPad" },
+            { pattern: /Android/, name: "Android" },
+            { pattern: /Mac/, name: "Mac" },
+            { pattern: /Windows/, name: "Windows" },
         ].find(({ pattern }) => pattern.test(ua))?.name;
 
-        return [browser, os].filter(Boolean).join(' on ') || '';
+        return [browser, os].filter(Boolean).join(" on ") || "";
     });
 
     const [showForm, setShowForm] = useState(false);
     const { register, isLoading, error, isSupported } = usePasskeyRegister({
         onSuccess: () => {
-            setName('');
+            setName("");
             setShowForm(false);
             onSuccess();
         },
@@ -53,13 +55,13 @@ export default function PasskeyRegistration({ onSuccess }: Props) {
 
     const handleCancel = () => {
         setShowForm(false);
-        setName('');
+        setName("");
     };
 
     if (!isSupported) {
         return (
             <div className="text-sm text-muted-foreground">
-                Passkeys are not supported in this browser.
+                {msg("Passkeys are not supported in this browser.")}
             </div>
         );
     }
@@ -67,7 +69,7 @@ export default function PasskeyRegistration({ onSuccess }: Props) {
     if (!showForm) {
         return (
             <Button variant="outline" onClick={() => setShowForm(true)}>
-                Add passkey
+                {msg("Add passkey")}
             </Button>
         );
     }
@@ -78,29 +80,29 @@ export default function PasskeyRegistration({ onSuccess }: Props) {
             className="space-y-4 rounded-lg border border-border bg-muted/50 p-4"
         >
             <div className="grid gap-2">
-                <Label htmlFor="passkey-name">Passkey name</Label>
+                <Label htmlFor="passkey-name">{msg("Passkey name")}</Label>
                 <Input
                     id="passkey-name"
                     type="text"
                     value={name}
                     onChange={(e) => setName(e.target.value)}
-                    placeholder="e.g., MacBook Pro, iPhone"
+                    placeholder={msg("e.g., MacBook Pro, iPhone")}
                     className="mt-1 block w-full border-foreground/20"
                     autoFocus
                 />
                 <p className="text-xs text-muted-foreground">
-                    A name helps you identify this passkey later.
+                    {msg("A name helps you identify this passkey later.")}
                 </p>
             </div>
 
-            {error && <InputError message={error} />}
+            {error && <InputError message={msg(error)} />}
 
             <div className="flex gap-2">
                 <Button type="submit" disabled={isLoading || !name.trim()}>
-                    {isLoading ? 'Registering...' : 'Register passkey'}
+                    {msg(isLoading ? "Registering..." : "Register passkey")}
                 </Button>
                 <Button type="button" variant="ghost" onClick={handleCancel}>
-                    Cancel
+                    {msg("Cancel")}
                 </Button>
             </div>
         </form>

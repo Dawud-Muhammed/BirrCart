@@ -1,10 +1,11 @@
-import { Form } from '@inertiajs/react';
-import { useRef } from 'react';
-import ProfileController from '@/actions/App/Http/Controllers/Settings/ProfileController';
-import Heading from '@/components/heading';
-import InputError from '@/components/input-error';
-import PasswordInput from '@/components/password-input';
-import { Button } from '@/components/ui/button';
+import { useAccountText } from "@/locales/account";
+import { Form } from "@inertiajs/react";
+import { useRef } from "react";
+import ProfileController from "@/actions/App/Http/Controllers/Settings/ProfileController";
+import Heading from "@/components/heading";
+import InputError from "@/components/input-error";
+import PasswordInput from "@/components/password-input";
+import { Button } from "@/components/ui/button";
 import {
     Dialog,
     DialogClose,
@@ -13,42 +14,42 @@ import {
     DialogFooter,
     DialogTitle,
     DialogTrigger,
-} from '@/components/ui/dialog';
-import { Label } from '@/components/ui/label';
+} from "@/components/ui/dialog";
+import { Label } from "@/components/ui/label";
 
 export default function DeleteUser() {
+    const msg = useAccountText();
     const passwordInput = useRef<HTMLInputElement>(null);
 
     return (
         <div className="space-y-6">
             <Heading
                 variant="small"
-                title="Delete account"
-                description="Close your login and remove your profile details"
+                title={msg("Delete account")}
+                description={msg("Close your login and remove your profile details")}
             />
             <div className="space-y-4 rounded-lg border border-red-100 bg-red-50 p-4 dark:border-red-200/10 dark:bg-red-700/10">
                 <div className="relative space-y-0.5 text-red-600 dark:text-red-100">
-                    <p className="font-medium">Warning</p>
+                    <p className="font-medium">{msg("Warning")}</p>
                     <p className="text-sm">
-                        Please proceed with caution, this cannot be undone.
+                        {msg("Please proceed with caution, this cannot be undone.")}
                     </p>
                 </div>
 
                 <Dialog>
                     <DialogTrigger asChild>
-                        <Button
-                            variant="destructive"
-                            data-test="delete-user-button"
-                        >
-                            Delete account
+                        <Button variant="destructive" data-test="delete-user-button">
+                            {msg("Delete account")}
                         </Button>
                     </DialogTrigger>
                     <DialogContent>
                         <DialogTitle>
-                            Are you sure you want to delete your account?
+                            {msg("Are you sure you want to delete your account?")}
                         </DialogTitle>
                         <DialogDescription>
-                            Closing your account removes your profile and download access. The store keeps order and payment records for fulfillment and accounting. Enter your password to confirm.
+                            {msg(
+                                "Closing your account removes your profile and download access. The store keeps order and payment records for fulfillment and accounting. Enter your password to confirm.",
+                            )}
                         </DialogDescription>
 
                         <Form
@@ -63,18 +64,15 @@ export default function DeleteUser() {
                             {({ resetAndClearErrors, processing, errors }) => (
                                 <>
                                     <div className="grid gap-2">
-                                        <Label
-                                            htmlFor="password"
-                                            className="sr-only"
-                                        >
-                                            Password
+                                        <Label htmlFor="password" className="sr-only">
+                                            {msg("Password")}
                                         </Label>
 
                                         <PasswordInput
                                             id="password"
                                             name="password"
                                             ref={passwordInput}
-                                            placeholder="Password"
+                                            placeholder={msg("Password")}
                                             autoComplete="current-password"
                                         />
 
@@ -85,24 +83,18 @@ export default function DeleteUser() {
                                         <DialogClose asChild>
                                             <Button
                                                 variant="secondary"
-                                                onClick={() =>
-                                                    resetAndClearErrors()
-                                                }
+                                                onClick={() => resetAndClearErrors()}
                                             >
-                                                Cancel
+                                                {msg("Cancel")}
                                             </Button>
                                         </DialogClose>
 
-                                        <Button
-                                            variant="destructive"
-                                            disabled={processing}
-                                            asChild
-                                        >
+                                        <Button variant="destructive" disabled={processing} asChild>
                                             <button
                                                 type="submit"
                                                 data-test="confirm-delete-user-button"
                                             >
-                                                Delete account
+                                                {msg("Delete account")}
                                             </button>
                                         </Button>
                                     </DialogFooter>

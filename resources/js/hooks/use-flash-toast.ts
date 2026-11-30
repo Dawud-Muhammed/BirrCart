@@ -1,3 +1,4 @@
+import { accountText } from '@/locales/account';
 import { router } from '@inertiajs/react';
 import { useEffect } from 'react';
 import { toast } from 'sonner';
@@ -13,7 +14,7 @@ export function useFlashToast(): void {
                 return;
             }
 
-            toast[data.type](data.message);
+            toast[data.type](accountText(data.message, document.documentElement.lang));
         });
     }, []);
 }

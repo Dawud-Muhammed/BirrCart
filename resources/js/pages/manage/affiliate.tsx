@@ -1,3 +1,4 @@
+import { PageHeader } from '@/components/store/system';
 import { Link } from '@inertiajs/react';
 import { Check, Copy, Link2 } from 'lucide-react';
 import { useState } from 'react';
@@ -56,16 +57,10 @@ export default function Affiliate({
             title={t('Affiliate Program', 'የአጋርነት ፕሮግራም')}
         >
             <div className="bc-work bc-program">
-                <p className="bc-overline">
-                    {t('Affiliate program', 'የአጋርነት ፕሮግራም')}
-                </p>
-                <h1>{t('Earn with ብር Cart', 'ከብር Cart ጋር ያግኙ')}</h1>
-                <p className="bc-lead">
-                    {t(
+                <PageHeader title={t('Earn with ብር Cart', 'ከብር Cart ጋር ያግኙ')} description={t(
                         'Share the products you recommend. Earn a commission when a referred order is paid and completed.',
                         'የወደዷቸውን ምርቶች ያጋሩ። የጠቀሷቸው ሰዎች ክፍያና ትዕዛዝ ሲጠናቀቅ ኮሚሽን ያግኙ።',
-                    )}
-                </p>
+                    )} />
                 <div className="bc-program-grid">
                     <section className="bc-card">
                         <Link2 aria-hidden="true" />

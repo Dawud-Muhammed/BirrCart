@@ -1,16 +1,18 @@
-import { Loader2Icon } from "lucide-react"
+import { useAccountText } from "@/locales/account";
+import { Loader2Icon } from "lucide-react";
 
-import { cn } from "@/lib/utils"
+import { cn } from "@/lib/utils";
 
 function Spinner({ className, ...props }: React.ComponentProps<"svg">) {
-  return (
-    <Loader2Icon
-      role="status"
-      aria-label="Loading"
-      className={cn("size-4 animate-spin", className)}
-      {...props}
-    />
-  )
+    const msg = useAccountText();
+    return (
+        <Loader2Icon
+            role="status"
+            aria-label={msg("Loading")}
+            className={cn("size-4 animate-spin", className)}
+            {...props}
+        />
+    );
 }
 
-export { Spinner }
+export { Spinner };

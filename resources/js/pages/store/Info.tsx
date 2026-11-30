@@ -1,6 +1,8 @@
 import { Link } from '@inertiajs/react';
 import { StoreLayout, useStore } from '../../components/store/StoreLayout';
 
+import { PageHeader } from '@/components/store/system';
+
 export default function Info({
     section,
     canonical,
@@ -20,8 +22,8 @@ export default function Info({
     return (
         <StoreLayout title={title} canonical={canonical}>
             <div className="bc-wrap bc-page">
-                <div className="bc-info">
-                    <h1 className="bc-page-title">{title}</h1>
+                <div className="bc-info bc-reading-page">
+                    <PageHeader title={title} />
                     {section === 'about' && (
                         <>
                             <p>
