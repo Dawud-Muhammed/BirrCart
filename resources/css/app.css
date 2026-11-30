@@ -5,6 +5,7 @@
 @import './store.css';
 @import './system.css';
 @import './discovery.css';
+@import './catalog.css';
 
 @source '../views';
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';

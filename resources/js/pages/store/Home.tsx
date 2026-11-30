@@ -1,6 +1,8 @@
 import { Link } from '@inertiajs/react';
+import { useRef } from 'react';
 import {
     BriefcaseBusiness,
+    ChevronRight,
     Download,
     Gift,
     Layers3,
@@ -39,43 +41,57 @@ export default function Home({
         .map((s) => s.product!);
     const banners = sections.filter((s) => s.slot === 'banner' && s.title);
     const reviews = sections.filter((s) => s.slot === 'review' && s.body);
+    const track = useRef<HTMLUListElement>(null);
     const categories = [
         {
+            kind: 'physical',
+            icon: Package,
             name: t('Physical goods', 'ዕቃዎች'),
             href: '/shop?kind=physical',
-            icon: Package,
-            sub: t('Delivered in Addis', 'በአዲስ አበባ የሚደርሱ'),
         },
         {
+            kind: 'digital',
+            icon: Download,
             name: t('Digital products', 'ዲጂታል ምርቶች'),
             href: '/digital-products',
-            icon: Download,
-            sub: t('Ready to download', 'ለማውረድ ዝግጁ'),
         },
         {
+            kind: 'service',
+            icon: BriefcaseBusiness,
             name: t('Services', 'አገልግሎቶች'),
             href: '/services',
-            icon: BriefcaseBusiness,
-            sub: t('Book studio work', 'የስቱዲዮ ሥራ ይዘዙ'),
         },
         {
+            kind: 'bundle',
+            icon: Layers3,
             name: t('Bundles', 'ጥቅሎች'),
             href: '/shop?kind=bundle',
-            icon: Layers3,
-            sub: t('Curated combinations', 'በአንድነት የተመረጡ'),
         },
-    ];
-    function collection(
-        title: string,
-        list: Product[],
-        link: string,
-        label: string,
-    ) {
+    ] as const;
+    const categoryExamples = [...picks, ...(hero ? [hero] : []), ...products];
+    const otherPacks = sections.filter(
+        (s) => s.slot === 'weekly_pack' && s.product && s !== pack,
+    );
+
+    function moveCategories(direction: -1 | 1) {
+        const row = track.current;
+        if (!row) return;
+        row.scrollBy({ left: direction * row.clientWidth * 0.75, behavior: 'instant' });
+    }
+
+    function collection(title: string, list: Product[], link: string, label: string) {
         return (
             list.length > 0 && (
                 <section className="bc-section">
-                    <SectionHeader title={title} action={<Link className="bc-text-link" href={link}>{label}</Link>} />
-                    <div className="bc-card-grid">
+                    <SectionHeader
+                        title={title}
+                        action={
+                            <Link className="bc-text-link" href={link}>
+                                {label}
+                            </Link>
+                        }
+                    />
+                    <div className="bc-product-shelf">
                         {list.map((p) => (
                             <ProductCard key={p.id} product={p} />
                         ))}
@@ -112,13 +128,24 @@ export default function Home({
                                 <span aria-hidden="true" />
                                 {t('Weekly featured pack', 'የሳምንቱ የተመረጠ ጥቅል')}
                             </p>
-                            <h1>{t(pack.title || hero.name, pack.title_am || hero.name_am)}</h1>
+                            <h1>
+                                {t(
+                                    pack.title || hero.name,
+                                    pack.title_am || hero.name_am,
+                                )}
+                            </h1>
                             <p className="bc-offer-description">
-                                {t(pack.body || hero.description, pack.body_am || hero.description_am)}
+                                {t(
+                                    pack.body || hero.description,
+                                    pack.body_am || hero.description_am,
+                                )}
                             </p>
                             <div className="bc-offer-actions">
                                 <ProductPrice product={hero} />
-                                <Link className="bc-button" href={'/products/' + hero.slug}>
+                                <Link
+                                    className="bc-button"
+                                    href={'/products/' + hero.slug}
+                                >
                                     {t('Shop the pack', 'ጥቅሉን ይመልከቱ')}
                                 </Link>
                             </div>
@@ -139,23 +166,39 @@ export default function Home({
                                             width={850}
                                             height={680}
                                             fetchPriority="high"
-                                            alt={t('A green journal and pen on a studio table', 'በስቱዲዮ ጠረጴዛ ላይ ያሉ አረንጓዴ ማስታወሻና እስክሪብቶ')}
+                                            alt={t(
+                                                'A green journal and pen on a studio table',
+                                                'በስቱዲዮ ጠረጴዛ ላይ ያሉ አረንጓዴ ማስታወሻና እስክሪብቶ',
+                                            )}
                                         />
                                     </picture>
                                     <figcaption className="bc-offer-caption">
                                         {t('Studio still life', 'የስቱዲዮ ፎቶ')}
                                     </figcaption>
-                                    <Link className="bc-offer-preview" href={'/products/' + hero.slug}>
-                                        <ProductImage product={hero} sizes="100px" decorative />
+                                    <Link
+                                        className="bc-offer-preview"
+                                        href={'/products/' + hero.slug}
+                                    >
+                                        <ProductImage
+                                            product={hero}
+                                            sizes="100px"
+                                            decorative
+                                        />
                                         <span>{t('Pack preview', 'የጥቅሉ ምስል')}</span>
                                     </Link>
                                 </>
                             ) : (
-                                <Link className="bc-offer-exposure" href={'/products/' + hero.slug}>
+                                <Link
+                                    className="bc-offer-exposure"
+                                    aria-label={t(hero.name, hero.name_am)}
+                                    href={'/products/' + hero.slug}
+                                >
                                     <ProductImage product={hero} priority />
                                 </Link>
                             )}
-                            <span className="bc-offer-seal" aria-hidden="true">ብር</span>
+                            <span className="bc-offer-seal" aria-hidden="true">
+                                ብር
+                            </span>
                         </figure>
                     </section>
                 ) : (
@@ -172,19 +215,75 @@ export default function Home({
                         </Link>
                     </section>
                 )}
-                <div className="bc-category-strip">
-                    {categories.map(({ name, href, icon: Icon, sub }) => (
-                        <Link href={href} key={href}>
-                            <span className="bc-category-icon">
-                                <Icon strokeWidth={1.6} />
-                            </span>
-                            <span>
-                                <b>{name}</b>
-                                <small>{sub}</small>
-                            </span>
-                        </Link>
-                    ))}
-                </div>
+                <section className="bc-departments">
+                    <SectionHeader
+                        title={t('Shop by category', 'በምድብ ይግዙ')}
+                        action={
+                            <div className="bc-track-controls">
+                                <button
+                                    type="button"
+                                    aria-controls="store-categories"
+                                    aria-label={t('Previous categories', 'ቀዳሚ ምድቦች')}
+                                    onClick={() => moveCategories(-1)}
+                                >
+                                    <ChevronRight className="bc-previous-chevron" aria-hidden="true" />
+                                </button>
+                                <button
+                                    type="button"
+                                    aria-controls="store-categories"
+                                    aria-label={t('Next categories', 'ቀጣይ ምድቦች')}
+                                    onClick={() => moveCategories(1)}
+                                >
+                                    <ChevronRight aria-hidden="true" />
+                                </button>
+                            </div>
+                        }
+                    />
+                    <ul ref={track} id="store-categories" className="bc-department-list">
+                        {categories.map(({ kind, name, href, icon: Icon }) => {
+                            const example = categoryExamples.find(
+                                (p) => p.kind === kind && p.image,
+                            );
+                            return (
+                                <li key={kind}>
+                                    <Link href={href} className="bc-department">
+                                        <span
+                                            className="bc-department-pic"
+                                            aria-hidden="true"
+                                        >
+                                            {example ? (
+                                                <ProductImage
+                                                    product={example}
+                                                    sizes="72px"
+                                                    decorative
+                                                />
+                                            ) : (
+                                                <Icon />
+                                            )}
+                                        </span>
+                                        <span>{name}</span>
+                                    </Link>
+                                </li>
+                            );
+                        })}
+                    </ul>
+                </section>
+                {otherPacks.length > 0 && (
+                    <section className="bc-section">
+                        <SectionHeader title={t('Weekly packs', 'የሳምንቱ ጥቅሎች')} />
+                        <div className="bc-pack-stack">
+                            {otherPacks.map(
+                                (s, index) =>
+                                    s.product && (
+                                        <ProductCard
+                                            key={s.product.id + '-' + index}
+                                            product={s.product}
+                                        />
+                                    ),
+                            )}
+                        </div>
+                    </section>
+                )}
                 {collection(
                     t('The studio selection', 'የስቱዲዮ ምርጫ'),
                     picks.length ? picks : products.slice(0, 3),
@@ -202,8 +301,12 @@ export default function Home({
                         <h2>{t('Customer reviews', 'የደንበኞች አስተያየቶች')}</h2>
                         {reviews.map((review, i) => (
                             <figure className="bc-card" key={i}>
-                                <blockquote>{t(review.body ?? '', review.body_am)}</blockquote>
-                                <figcaption>{t(review.title ?? '', review.title_am)}</figcaption>
+                                <blockquote>
+                                    {t(review.body ?? '', review.body_am)}
+                                </blockquote>
+                                <figcaption>
+                                    {t(review.title ?? '', review.title_am)}
+                                </figcaption>
                             </figure>
                         ))}
                     </section>
@@ -226,13 +329,8 @@ export default function Home({
                         <div>
                             <Sparkles />
                             <div>
-                                <h2>
-                                    {t('Free store rewards', 'ነጻ የሱቅ ሽልማቶች')}
-                                </h2>
-                                <Link
-                                    className="bc-text-link"
-                                    href="/spin-and-win"
-                                >
+                                <h2>{t('Free store rewards', 'ነጻ የሱቅ ሽልማቶች')}</h2>
+                                <Link className="bc-text-link" href="/spin-and-win">
                                     {t('Spin & Win', 'አሽከርክርና አሸንፍ')}
                                 </Link>
                             </div>

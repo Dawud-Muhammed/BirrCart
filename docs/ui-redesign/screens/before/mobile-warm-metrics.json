@@ -1,0 +1,54 @@
+{
+  "home": [
+    {
+      "lcp": 304,
+      "cls": 0,
+      "interaction": 160,
+      "bytes": 6535,
+      "requests": 25,
+      "javascriptBytes": 0
+    },
+    {
+      "lcp": 272,
+      "cls": 0,
+      "interaction": 152,
+      "bytes": 6535,
+      "requests": 25,
+      "javascriptBytes": 0
+    },
+    {
+      "lcp": 256,
+      "cls": 0,
+      "interaction": 168,
+      "bytes": 6535,
+      "requests": 25,
+      "javascriptBytes": 0
+    }
+  ],
+  "digital": [
+    {
+      "lcp": 248,
+      "cls": 0,
+      "interaction": 112,
+      "bytes": 3893,
+      "requests": 19,
+      "javascriptBytes": 0
+    },
+    {
+      "lcp": 236,
+      "cls": 0,
+      "interaction": 128,
+      "bytes": 3893,
+      "requests": 19,
+      "javascriptBytes": 0
+    },
+    {
+      "lcp": 252,
+      "cls": 0,
+      "interaction": 120,
+      "bytes": 3893,
+      "requests": 19,
+      "javascriptBytes": 0
+    }
+  ]
+}

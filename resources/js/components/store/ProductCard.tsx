@@ -1,11 +1,5 @@
 import { Link, useForm } from '@inertiajs/react';
-import {
-    BriefcaseBusiness,
-    Download,
-    Layers3,
-    Package,
-    ShoppingBag,
-} from 'lucide-react';
+import { BriefcaseBusiness, Download, Layers3, Package, ShoppingBag } from 'lucide-react';
 import { useState } from 'react';
 import { useStore } from './StoreLayout';
 import { Price } from './system';
@@ -22,7 +16,7 @@ export function Kind({ kind }: { kind: Product['kind'] }) {
     const [Icon, name] = types[kind];
     return (
         <span className="bc-kind">
-            <Icon size={14} />
+            <Icon aria-hidden="true" />
             {name}
         </span>
     );
@@ -41,7 +35,7 @@ export function ProductImage({
     const { t } = useStore();
     if (!product.image)
         return (
-            <div className="bc-no-image" aria-hidden={decorative || undefined}>
+            <div className="bc-no-image" aria-hidden={decorative || undefined} role={decorative ? undefined : 'img'} aria-label={decorative ? undefined : t('Image unavailable', 'ምስል የለም')}>
                 <Package aria-hidden="true" />
             </div>
         );
@@ -61,9 +55,7 @@ export function ProductImage({
     const sourceSet = sample
         ? [
               thumb + ' 420w',
-              ...(hero
-                  ? ['/images/store/studio-desk-pack-small.webp 840w']
-                  : []),
+              ...(hero ? ['/images/store/studio-desk-pack-small.webp 840w'] : []),
               product.image + ' ' + originalWidth + 'w',
           ].join(', ')
         : undefined;
@@ -71,13 +63,14 @@ export function ProductImage({
         <img
             src={sample && !priority ? thumb : product.image}
             srcSet={sourceSet}
-            sizes={sizes ?? (
-                sample
+            sizes={
+                sizes ??
+                (sample
                     ? priority
                         ? '(max-width: 650px) 100vw, 55vw'
                         : '(max-width: 840px) 46vw, 31vw'
-                    : undefined
-            )}
+                    : undefined)
+            }
             alt={decorative ? '' : t(product.name, product.name_am)}
             loading={priority ? 'eager' : 'lazy'}
             fetchPriority={priority ? 'high' : undefined}
@@ -91,7 +84,9 @@ export function ProductPrice({ product }: { product: Product }) {
         <span className="bc-price">
             <Price minor={product.selling_minor} />{' '}
             {product.price_minor > product.selling_minor && (
-                <del><Price minor={product.price_minor} /></del>
+                <del>
+                    <Price minor={product.price_minor} />
+                </del>
             )}
         </span>
     );
@@ -101,13 +96,18 @@ export function ProductCard({ product }: { product: Product }) {
     return (
         <article className="bc-product-card">
             <Link href={'/products/' + product.slug}>
-                <div className="bc-product-art">
+                <div className="bc-cover">
                     <ProductImage product={product} decorative />
+                    {product.price_minor > product.selling_minor && (
+                        <span className="bc-offer-chip">{t('On offer', 'በቅናሽ')}</span>
+                    )}
                 </div>
-                <div className="bc-card-body">
-                    <Kind kind={product.kind} />
+                <div className="bc-cover-caption">
                     <h3>{t(product.name, product.name_am)}</h3>
-                    <ProductPrice product={product} />
+                    <div className="bc-cover-meta">
+                        <Kind kind={product.kind} />
+                        <ProductPrice product={product} />
+                    </div>
                 </div>
             </Link>
         </article>

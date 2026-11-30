@@ -1,0 +1,272 @@
+[
+ {
+  "route": "/",
+  "wantedLanguage": "en",
+  "factor": 1,
+  "width": 1450,
+  "pageWidth": 1450,
+  "lang": "en",
+  "clipped": []
+ },
+ {
+  "route": "/",
+  "wantedLanguage": "en",
+  "factor": 2,
+  "width": 725,
+  "pageWidth": 725,
+  "lang": "en",
+  "clipped": []
+ },
+ {
+  "route": "/",
+  "wantedLanguage": "en",
+  "factor": 3.9999999999999996,
+  "width": 362,
+  "pageWidth": 362,
+  "lang": "en",
+  "clipped": []
+ },
+ {
+  "route": "/products/weekly-planner",
+  "wantedLanguage": "en",
+  "factor": 1,
+  "width": 1450,
+  "pageWidth": 1450,
+  "lang": "en",
+  "clipped": []
+ },
+ {
+  "route": "/products/weekly-planner",
+  "wantedLanguage": "en",
+  "factor": 2,
+  "width": 725,
+  "pageWidth": 725,
+  "lang": "en",
+  "clipped": []
+ },
+ {
+  "route": "/products/weekly-planner",
+  "wantedLanguage": "en",
+  "factor": 3.9999999999999996,
+  "width": 362,
+  "pageWidth": 362,
+  "lang": "en",
+  "clipped": []
+ },
+ {
+  "route": "/shop",
+  "wantedLanguage": "en",
+  "factor": 1,
+  "width": 1450,
+  "pageWidth": 1450,
+  "lang": "en",
+  "clipped": []
+ },
+ {
+  "route": "/shop",
+  "wantedLanguage": "en",
+  "factor": 2,
+  "width": 725,
+  "pageWidth": 725,
+  "lang": "en",
+  "clipped": []
+ },
+ {
+  "route": "/shop",
+  "wantedLanguage": "en",
+  "factor": 3.9999999999999996,
+  "width": 362,
+  "pageWidth": 362,
+  "lang": "en",
+  "clipped": []
+ },
+ {
+  "route": "/cart",
+  "wantedLanguage": "en",
+  "factor": 1,
+  "width": 1450,
+  "pageWidth": 1450,
+  "lang": "en",
+  "clipped": []
+ },
+ {
+  "route": "/cart",
+  "wantedLanguage": "en",
+  "factor": 2,
+  "width": 725,
+  "pageWidth": 725,
+  "lang": "en",
+  "clipped": []
+ },
+ {
+  "route": "/cart",
+  "wantedLanguage": "en",
+  "factor": 3.9999999999999996,
+  "width": 362,
+  "pageWidth": 362,
+  "lang": "en",
+  "clipped": []
+ },
+ {
+  "route": "/login",
+  "wantedLanguage": "en",
+  "factor": 1,
+  "width": 1450,
+  "pageWidth": 1450,
+  "lang": "en",
+  "clipped": []
+ },
+ {
+  "route": "/login",
+  "wantedLanguage": "en",
+  "factor": 2,
+  "width": 725,
+  "pageWidth": 725,
+  "lang": "en",
+  "clipped": []
+ },
+ {
+  "route": "/login",
+  "wantedLanguage": "en",
+  "factor": 3.9999999999999996,
+  "width": 362,
+  "pageWidth": 362,
+  "lang": "en",
+  "clipped": []
+ },
+ {
+  "route": "/",
+  "wantedLanguage": "am",
+  "factor": 1,
+  "width": 1450,
+  "pageWidth": 1450,
+  "lang": "am",
+  "clipped": []
+ },
+ {
+  "route": "/",
+  "wantedLanguage": "am",
+  "factor": 2,
+  "width": 725,
+  "pageWidth": 725,
+  "lang": "am",
+  "clipped": []
+ },
+ {
+  "route": "/",
+  "wantedLanguage": "am",
+  "factor": 3.9999999999999996,
+  "width": 362,
+  "pageWidth": 362,
+  "lang": "am",
+  "clipped": []
+ },
+ {
+  "route": "/products/weekly-planner",
+  "wantedLanguage": "am",
+  "factor": 1,
+  "width": 1450,
+  "pageWidth": 1450,
+  "lang": "am",
+  "clipped": []
+ },
+ {
+  "route": "/products/weekly-planner",
+  "wantedLanguage": "am",
+  "factor": 2,
+  "width": 725,
+  "pageWidth": 725,
+  "lang": "am",
+  "clipped": []
+ },
+ {
+  "route": "/products/weekly-planner",
+  "wantedLanguage": "am",
+  "factor": 3.9999999999999996,
+  "width": 362,
+  "pageWidth": 362,
+  "lang": "am",
+  "clipped": []
+ },
+ {
+  "route": "/shop",
+  "wantedLanguage": "am",
+  "factor": 1,
+  "width": 1450,
+  "pageWidth": 1450,
+  "lang": "am",
+  "clipped": []
+ },
+ {
+  "route": "/shop",
+  "wantedLanguage": "am",
+  "factor": 2,
+  "width": 725,
+  "pageWidth": 725,
+  "lang": "am",
+  "clipped": []
+ },
+ {
+  "route": "/shop",
+  "wantedLanguage": "am",
+  "factor": 3.9999999999999996,
+  "width": 362,
+  "pageWidth": 362,
+  "lang": "am",
+  "clipped": []
+ },
+ {
+  "route": "/cart",
+  "wantedLanguage": "am",
+  "factor": 1,
+  "width": 1450,
+  "pageWidth": 1450,
+  "lang": "am",
+  "clipped": []
+ },
+ {
+  "route": "/cart",
+  "wantedLanguage": "am",
+  "factor": 2,
+  "width": 725,
+  "pageWidth": 725,
+  "lang": "am",
+  "clipped": []
+ },
+ {
+  "route": "/cart",
+  "wantedLanguage": "am",
+  "factor": 3.9999999999999996,
+  "width": 362,
+  "pageWidth": 362,
+  "lang": "am",
+  "clipped": []
+ },
+ {
+  "route": "/login",
+  "wantedLanguage": "am",
+  "factor": 1,
+  "width": 1450,
+  "pageWidth": 1450,
+  "lang": "am",
+  "clipped": []
+ },
+ {
+  "route": "/login",
+  "wantedLanguage": "am",
+  "factor": 2,
+  "width": 725,
+  "pageWidth": 725,
+  "lang": "am",
+  "clipped": []
+ },
+ {
+  "route": "/login",
+  "wantedLanguage": "am",
+  "factor": 3.9999999999999996,
+  "width": 362,
+  "pageWidth": 362,
+  "lang": "am",
+  "clipped": []
+ }
+]

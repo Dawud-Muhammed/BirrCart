@@ -1,5 +1,6 @@
 import { Link } from '@inertiajs/react';
-import { Search } from 'lucide-react';
+import { ChevronDown, Search, SlidersHorizontal } from 'lucide-react';
+import { EmptyState, PageHeader } from '../../components/store/system';
 import { EarnLink, ProductCard } from '../../components/store/ProductCard';
 import { StoreLayout, useStore } from '../../components/store/StoreLayout';
 import type { Product } from '../../components/store/types';
@@ -44,6 +45,11 @@ export default function Browse({
     categories,
 }: BrowseProps) {
     const { t } = useStore();
+    const hasFilters = Boolean(
+        filters.category ||
+        ((scope === 'shop' || scope === 'search') && filters.kind) ||
+        filters.sort !== 'featured',
+    );
     const names: Record<string, string> = {
         shop: t('The shop', 'ሱቁ'),
         'digital-products': t('Digital products', 'ዲጂታል ምርቶች'),
@@ -74,88 +80,120 @@ export default function Browse({
             canonical={canonical}
             description={descriptions[scope]}
         >
-            <div className="bc-wrap bc-page">
-                <h1 className="bc-page-title">{names[scope]}</h1>
-                <p className="bc-page-intro">{descriptions[scope]}</p>
-                <form action={'/' + scope} method="get" className="bc-filters">
-                    <label className="bc-field">
-                        {t('Search', 'ይፈልጉ')}
-                        <input
-                            name="q"
-                            type="search"
-                            maxLength={120}
-                            defaultValue={filters.q}
-                            placeholder={t('Name or keyword', 'ስም ወይም ቁልፍ ቃል')}
-                        />
-                    </label>
-                    {(scope === 'shop' || scope === 'search') && (
-                        <label className="bc-field">
-                            {t('Product type', 'የምርት ዓይነት')}
-                            <select name="kind" defaultValue={filters.kind}>
-                                <option value="">
-                                    {t('All types', 'ሁሉም ዓይነቶች')}
-                                </option>
-                                {Object.entries({
-                                    physical: t('Physical', 'ዕቃ'),
-                                    digital: t('Digital', 'ዲጂታል'),
-                                    service: t('Service', 'አገልግሎት'),
-                                    bundle: t('Bundle', 'ጥቅል'),
-                                }).map(([v, label]) => (
-                                    <option key={v} value={v}>
-                                        {label}
-                                    </option>
-                                ))}
-                            </select>
+            <div className="bc-wrap bc-page bc-discover">
+                <PageHeader
+                    title={names[scope]}
+                    description={descriptions[scope]}
+                    action={<EarnLink />}
+                />
+                <form action={'/' + scope} method="get" className="bc-finder">
+                    <div className="bc-finder-line">
+                        <label className="bc-field bc-finder-search">
+                            <span>{t('Search', 'ይፈልጉ')}</span>
+                            <span className="bc-search-input">
+                                <Search aria-hidden="true" />
+                                <input
+                                    name="q"
+                                    type="search"
+                                    maxLength={120}
+                                    defaultValue={filters.q}
+                                    placeholder={t('Name or keyword', 'ስም ወይም ቁልፍ ቃል')}
+                                />
+                            </span>
                         </label>
-                    )}
-                    <label className="bc-field">
-                        {t('Category', 'ምድብ')}
-                        <select name="category" defaultValue={filters.category}>
-                            <option value="">
-                                {t('All categories', 'ሁሉም ምድቦች')}
-                            </option>
-                            {categories.map((c) => (
-                                <option key={c} value={c}>
-                                    {t(c, categoriesAm[c])}
-                                </option>
-                            ))}
-                        </select>
-                    </label>
-                    <label className="bc-field">
-                        {t('Sort by', 'ደርድር')}
-                        <select name="sort" defaultValue={filters.sort}>
-                            <option value="featured">
-                                {t('Featured', 'የተመረጡ')}
-                            </option>
-                            <option value="price-asc">
-                                {t('Price · low to high', 'ዋጋ · ከዝቅተኛ ወደ ከፍተኛ')}
-                            </option>
-                            <option value="price-desc">
-                                {t('Price · high to low', 'ዋጋ · ከከፍተኛ ወደ ዝቅተኛ')}
-                            </option>
-                            <option value="name">{t('Name', 'ስም')}</option>
-                        </select>
-                    </label>
-                    <button type="submit" className="bc-button">
-                        <Search size={16} />
-                        {t('Find', 'ፈልግ')}
-                    </button>
+                        <button type="submit" className="bc-button">
+                            {t('Find', 'ፈልግ')}
+                        </button>
+                    </div>
+                    <details
+                        className="bc-filter-disclosure"
+                        open={hasFilters || undefined}
+                    >
+                        <summary>
+                            <SlidersHorizontal aria-hidden="true" />
+                            {t('Filters and sorting', 'ማጣሪያና አደራደር')}
+                            <ChevronDown aria-hidden="true" />
+                        </summary>
+                        <div className="bc-filter-fields">
+                            {(scope === 'shop' || scope === 'search') && (
+                                <label className="bc-field">
+                                    {t('Product type', 'የምርት ዓይነት')}
+                                    <select name="kind" defaultValue={filters.kind}>
+                                        <option value="">
+                                            {t('All types', 'ሁሉም ዓይነቶች')}
+                                        </option>
+                                        {Object.entries({
+                                            physical: t('Physical', 'ዕቃ'),
+                                            digital: t('Digital', 'ዲጂታል'),
+                                            service: t('Service', 'አገልግሎት'),
+                                            bundle: t('Bundle', 'ጥቅል'),
+                                        }).map(([v, label]) => (
+                                            <option key={v} value={v}>
+                                                {label}
+                                            </option>
+                                        ))}
+                                    </select>
+                                </label>
+                            )}
+                            <label className="bc-field">
+                                {t('Category', 'ምድብ')}
+                                <select name="category" defaultValue={filters.category}>
+                                    <option value="">
+                                        {t('All categories', 'ሁሉም ምድቦች')}
+                                    </option>
+                                    {categories.map((c) => (
+                                        <option key={c} value={c}>
+                                            {t(c, categoriesAm[c])}
+                                        </option>
+                                    ))}
+                                </select>
+                            </label>
+                            <label className="bc-field">
+                                {t('Sort by', 'ደርድር')}
+                                <select name="sort" defaultValue={filters.sort}>
+                                    <option value="featured">
+                                        {t('Featured', 'የተመረጡ')}
+                                    </option>
+                                    <option value="price-asc">
+                                        {t('Lowest price first', 'ዝቅተኛ ዋጋ በቅድሚያ')}
+                                    </option>
+                                    <option value="price-desc">
+                                        {t('Highest price first', 'ከፍተኛ ዋጋ በቅድሚያ')}
+                                    </option>
+                                    <option value="name">{t('Name', 'ስም')}</option>
+                                </select>
+                            </label>
+                            <button type="submit" className="bc-button bc-secondary">
+                                {t('Apply filters', 'ማጣሪያዎቹን ተግብር')}
+                            </button>
+                        </div>
+                    </details>
                 </form>
                 <div className="bc-results-meta">
                     <strong>
                         {products.total}{' '}
                         {t(products.total === 1 ? 'result' : 'results', 'ውጤቶች')}
                     </strong>
-                    <EarnLink />
+                    {(filters.q || hasFilters) && products.data.length > 0 && (
+                        <Link className="bc-text-link" href={'/' + scope}>
+                            {t('Clear filters', 'ማጣሪያዎችን አጽዳ')}
+                        </Link>
+                    )}
                 </div>
                 {products.data.length ? (
-                    <div className="bc-card-grid">
+                    <div className="bc-product-shelf">
                         {products.data.map((p) => (
                             <ProductCard key={p.id} product={p} />
                         ))}
                     </div>
                 ) : (
-                    <div className="bc-empty">
+                    <EmptyState
+                        action={
+                            <Link className="bc-button bc-secondary" href={'/' + scope}>
+                                {t('Clear filters', 'ማጣሪያዎችን አጽዳ')}
+                            </Link>
+                        }
+                    >
                         <h2 className="bc-compact-title">
                             {t('No matching items', 'ተዛማጅ ምርት አልተገኘም')}
                         </h2>
@@ -165,19 +203,10 @@ export default function Browse({
                                 'ሌላ ቁልፍ ቃል ይሞክሩ ወይም ማጣሪያዎቹን ያጽዱ።',
                             )}
                         </p>
-                        <Link
-                            className="bc-button bc-secondary"
-                            href={'/' + scope}
-                        >
-                            {t('Clear filters', 'ማጣሪያዎችን አጽዳ')}
-                        </Link>
-                    </div>
+                    </EmptyState>
                 )}
                 {products.last_page > 1 && (
-                    <nav
-                        className="bc-pager"
-                        aria-label={t('Result pages', 'የውጤት ገጾች')}
-                    >
+                    <nav className="bc-pager" aria-label={t('Result pages', 'የውጤት ገጾች')}>
                         {products.prev_page_url && (
                             <Link
                                 className="bc-button bc-secondary"

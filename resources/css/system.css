@@ -90,3 +90,8 @@ body { font-family: var(--bc-sans); background: var(--bc-paper); color: var(--bc
     .bc-header-actions .bc-account-icon { display: none; }
     .bc-top-divider { padding-inline: 0; }
 }
+.bc-store .bc-brand, .bc-store .bc-heading-row a, .bc-store .bc-section-heading a,
+.bc-store .bc-program-row a, .bc-store .bc-crumb a, .bc-store .ops-workspace a[href^="tel:"],
+.bc-footer .bc-footer-main a, .bc-store .bc-detail-crumb a {
+    display: inline-flex; align-items: center; min-height: var(--bc-target); min-width: var(--bc-target);
+}

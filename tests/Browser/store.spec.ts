@@ -118,12 +118,14 @@ test('a referred mobile order unlocks the file and reaches delivered through sep
     await buyer.getByRole('button', { name: 'Place order' }).click();
     await buyer.waitForURL(/\/orders\//);
     const ref = buyer.url().split('/').at(-1);
+    await expect(buyer.getByText(/pending payment|awaiting payment/i).first()).toBeVisible();
     await expect(
         buyer.getByRole('link', { name: 'Weekly Planner.pdf' }),
     ).toHaveCount(0);
     await buyer
         .getByRole('button', { name: 'Simulate successful payment' })
         .click();
+    await expect(buyer.getByText(/payment verified|verified payment|^verified$/i).first()).toBeVisible();
     const download = buyer.waitForEvent('download');
     await buyer.getByRole('link', { name: 'Weekly Planner.pdf' }).click();
     const file = await (await download).path();
