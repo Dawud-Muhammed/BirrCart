@@ -1,0 +1,73 @@
+/* All content starts static. An explicitly supported view timeline adds depth. */
+@supports (animation-timeline: view()) and (animation-range: exit) {
+    @media (prefers-reduced-motion: no-preference) {
+        .bc-offer-figure {
+            view-timeline-name: --offer-exit;
+        }
+        .bc-offer-exposure {
+            animation: bc-offer-window var(--bc-slow) var(--bc-ease) both;
+            animation-timeline: --offer-exit;
+            animation-range: exit 0% exit 80%;
+        }
+        .bc-offer-seal {
+            animation: bc-stamp-turn var(--bc-slow) linear both;
+            animation-timeline: --offer-exit;
+            animation-range: exit 0% exit 80%;
+        }
+        .bc-discover .bc-cover img {
+            animation: bc-cover-settle var(--bc-slow) var(--bc-ease) both;
+            animation-timeline: view();
+            animation-range: entry 0% entry 90%;
+        }
+        @media (min-width: 48rem) {
+            .bc-discover .bc-product-card:nth-child(even) .bc-cover img {
+                animation-range: entry 10% entry 95%;
+            }
+        }
+        @media (max-width: 47.99rem) {
+            .bc-pack-stack:has(> :nth-child(2)) {
+                display: grid;
+                grid-template-columns: minmax(0, 1fr);
+                align-items: start;
+            }
+            .bc-pack-stack:has(> :nth-child(2)) > .bc-product-card {
+                position: sticky;
+                top: var(--bc-s4);
+                background: var(--bc-paper);
+            }
+        }
+    }
+}
+@keyframes bc-offer-window {
+    from {
+        clip-path: circle(35% at 52% 52%);
+    }
+    to {
+        clip-path: circle(112% at 52% 52%);
+    }
+}
+@keyframes bc-stamp-turn {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(120deg);
+    }
+}
+@keyframes bc-cover-settle {
+    from {
+        transform: translateY(var(--bc-s1)) scale(0.92);
+    }
+    to {
+        transform: translateY(0) scale(1);
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .bc-bag [data-added=true] { animation: bc-cart-increment var(--bc-medium) var(--bc-ease) 1; }
+    .bc-button:active, .bc-stepper button:active { transform: scale(.98); }
+}
+@keyframes bc-cart-increment {
+    0%, 100% { transform: scale(1); }
+    45% { transform: scale(1.16); }
+}

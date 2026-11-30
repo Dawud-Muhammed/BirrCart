@@ -7,7 +7,7 @@ if (
     !process.argv[2] ||
     base.hostname !== "127.0.0.1" ||
     process.env.APP_ENV !== "testing" ||
-    process.env.DB_DATABASE !== "birrcart_ui_audit"
+    process.env.DB_DATABASE !== "birrcart_ui_audit_journey"
 )
     throw Error("Use the dedicated local UI test database and supply an output folder.");
 const directory = process.argv[2];

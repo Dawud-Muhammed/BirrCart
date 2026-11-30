@@ -13,6 +13,7 @@ import {
 } from 'lucide-react';
 import { useEffect, type ReactNode } from 'react';
 import { formatMoney } from './format';
+import { CartCount } from './CartCount';
 import { useAppearance } from '@/hooks/use-appearance';
 
 interface StoreUser {
@@ -232,7 +233,7 @@ export function StoreLayout({
                             <span className="bc-bag-word">
                                 {t('Cart', 'ጋሪ')}
                             </span>{' '}
-                            <b key={cartCount}>{cartCount}</b>
+                            <CartCount count={cartCount} />
                         </Link>
                         <Dialog.Root>
                             <Dialog.Trigger

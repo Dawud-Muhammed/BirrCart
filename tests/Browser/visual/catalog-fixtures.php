@@ -12,7 +12,7 @@ use Laravel\Fortify\Contracts\TwoFactorAuthenticationProvider;
 require __DIR__.'/../../../vendor/autoload.php';
 $app = require __DIR__.'/../../../bootstrap/app.php';
 $app->make(Kernel::class)->bootstrap();
-if (! $app->environment('testing') || DB::connection()->getDatabaseName() !== 'birrcart_ui_audit'
+if (! $app->environment('testing') || ! in_array(DB::connection()->getDatabaseName(), ['birrcart_ui_audit', 'birrcart_ui_audit_journey'], true)
     || ! in_array(config('database.connections.pgsql.host'), ['127.0.0.1', 'localhost'], true)) {
     throw new RuntimeException('Use only the dedicated local birrcart_ui_audit PostgreSQL database.');
 }
