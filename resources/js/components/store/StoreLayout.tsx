@@ -27,6 +27,7 @@ interface Shared {
     auth?: { user: StoreUser | null };
     cartCount?: number;
     spinEnabled?: boolean;
+    affiliateEnabled?: boolean;
     support?: { whatsapp?: string | null; telegram?: string | null };
     staging?: boolean;
     [key: string]: unknown;
@@ -45,6 +46,7 @@ export function useStore() {
         user: props.auth?.user ?? null,
         cartCount: Number(props.cartCount ?? 0),
         spinEnabled: props.spinEnabled === true,
+        affiliateEnabled: props.affiliateEnabled === true,
         support: props.support ?? {},
         staging: props.staging === true,
     };
@@ -74,8 +76,16 @@ export function StoreLayout({
     image?: string;
     privatePage?: boolean;
 }) {
-    const { t, lang, user, cartCount, spinEnabled, support, staging } =
-        useStore();
+    const {
+        t,
+        lang,
+        user,
+        cartCount,
+        spinEnabled,
+        affiliateEnabled,
+        support,
+        staging,
+    } = useStore();
     const { url } = usePage();
     const { resolvedAppearance, updateAppearance } = useAppearance();
     useEffect(() => {
@@ -87,7 +97,15 @@ export function StoreLayout({
         ['/shop', t('Shop', 'ሱቅ')],
         ['/digital-products', t('Digital products', 'ዲጂታል ምርቶች')],
         ['/services', t('Services', 'አገልግሎቶች')],
-        ['/affiliate-program', t('Affiliates', 'አጋሮች')],
+        ['/shop?kind=bundle', t('Bundles', 'ጥቅሎች')],
+        ...(affiliateEnabled
+            ? [
+                  [
+                      '/affiliate-program',
+                      t('Earn with BirrCart', 'ከብር ካርት ጋር ይሥሩ'),
+                  ],
+              ]
+            : []),
     ];
     const auxiliary = [
         ['/about', t('About us', 'ስለ እኛ')],
@@ -96,6 +114,27 @@ export function StoreLayout({
         ['/privacy', t('Privacy', 'ግላዊነት')],
     ];
     const account = user ? '/account' : '/login';
+    const accountLabel = user ? t('My account', 'መለያዬ') : t('Sign in', 'ይግቡ');
+    const current = new URL(url, 'https://birrcart.invalid');
+    const catalogPage = [
+        '/shop',
+        '/digital-products',
+        '/services',
+        '/search',
+    ].includes(current.pathname);
+    const term = catalogPage ? (current.searchParams.get('q') ?? '') : '';
+    const kind =
+        current.pathname === '/digital-products'
+            ? 'digital'
+            : current.pathname === '/services'
+              ? 'service'
+              : catalogPage
+                ? (current.searchParams.get('kind') ?? '')
+                : '';
+    const activeHref =
+        current.pathname === '/shop' && kind === 'bundle'
+            ? '/shop?kind=bundle'
+            : current.pathname;
     const fullImage =
         image && canonical ? new URL(image, canonical).href : undefined;
     const msg =
@@ -109,7 +148,7 @@ export function StoreLayout({
             <Link
                 key={href}
                 href={href}
-                aria-current={url.split('?')[0] === href ? 'page' : undefined}
+                aria-current={activeHref === href ? 'page' : undefined}
             >
                 {label}
             </Link>
@@ -166,11 +205,12 @@ export function StoreLayout({
                     <div className="bc-wrap bc-top-inner">
                         <span>
                             <MapPin size={15} />{' '}
-                            {t('Addis Ababa, Ethiopia', 'አዲስ አበባ፣ ኢትዮጵያ')}{' '}
-                            <span className="bc-top-divider">/</span>{' '}
-                            {t('ETB', 'ብር')}
+                            {t('Addis Ababa, Ethiopia', 'አዲስ አበባ፣ ኢትዮጵያ')}
                         </span>
                         <div className="bc-tools">
+                            <Link className="bc-top-help" href="/support">
+                                {t('Help', 'እርዳታ')}
+                            </Link>
                             <button
                                 lang={lang === 'en' ? 'am' : 'en'}
                                 onClick={() =>
@@ -202,39 +242,7 @@ export function StoreLayout({
                     </div>
                 </div>
                 <div className="bc-header bc-wrap">
-                    <Brand />
-                    <form className="bc-global-search" action="/search" method="get" role="search">
-                        <input name="q" type="search" aria-label={t('Search the store', 'ሱቁን ይፈልጉ')} placeholder={t('Search the store', 'ሱቁን ይፈልጉ')} />
-                        <button type="submit" aria-label={t('Search', 'ይፈልጉ')}><Search aria-hidden="true" /></button>
-                    </form>
-                    <nav
-                        className="bc-desktop-nav"
-                        aria-label={t('Main navigation', 'ዋና ዝርዝር')}
-                    >
-                        {links(nav)}
-                    </nav>
-                    <div className="bc-header-actions">
-                        <Link
-                            className="bc-icon"
-                            href="/search"
-                            aria-label={t('Search', 'ይፈልጉ')}
-                        >
-                            <Search />
-                        </Link>
-                        <Link
-                            className="bc-icon bc-account-icon"
-                            href={account}
-                            aria-label={t('Account', 'መለያ')}
-                        >
-                            <UserRound />
-                        </Link>
-                        <Link className="bc-bag" href="/cart">
-                            <ShoppingBag size={18} aria-hidden="true" />
-                            <span className="bc-bag-word">
-                                {t('Cart', 'ጋሪ')}
-                            </span>{' '}
-                            <CartCount count={cartCount} />
-                        </Link>
+                    <div className="bc-brand-group">
                         <Dialog.Root>
                             <Dialog.Trigger
                                 className="bc-icon bc-menu"
@@ -292,7 +300,84 @@ export function StoreLayout({
                                 </Dialog.Content>
                             </Dialog.Portal>
                         </Dialog.Root>
+                        <Brand />
                     </div>
+                    <form
+                        key={url}
+                        className="bc-global-search"
+                        action="/search"
+                        method="get"
+                        role="search"
+                        aria-label={t('Search the store', 'ሱቁን ይፈልጉ')}
+                    >
+                        <select
+                            name="kind"
+                            defaultValue={kind}
+                            aria-label={t('Search department', 'የፍለጋ ምድብ')}
+                        >
+                            <option value="">{t('All', 'ሁሉም')}</option>
+                            <option value="physical">
+                                {t('Goods', 'ዕቃዎች')}
+                            </option>
+                            <option value="digital">
+                                {t('Downloads', 'ውርዶች')}
+                            </option>
+                            <option value="service">
+                                {t('Services', 'አገልግሎቶች')}
+                            </option>
+                            <option value="bundle">
+                                {t('Bundles', 'ጥቅሎች')}
+                            </option>
+                        </select>
+                        {catalogPage &&
+                            ['category', 'sort'].map((key) => {
+                                const value = current.searchParams.get(key);
+                                return value ? (
+                                    <input
+                                        key={key}
+                                        type="hidden"
+                                        name={key}
+                                        value={value}
+                                    />
+                                ) : null;
+                            })}
+                        <input
+                            name="q"
+                            type="search"
+                            maxLength={120}
+                            defaultValue={term}
+                            aria-label={t('Search the store', 'ሱቁን ይፈልጉ')}
+                            placeholder={t('Search BirrCart', 'በብር ካርት ይፈልጉ')}
+                        />
+                        <button type="submit" aria-label={t('Search', 'ይፈልጉ')}>
+                            <Search aria-hidden="true" />
+                        </button>
+                    </form>
+                    <div className="bc-header-actions">
+                        <Link
+                            className="bc-account-link"
+                            href={account}
+                            aria-label={accountLabel}
+                        >
+                            <UserRound aria-hidden="true" />
+                            <span>{accountLabel}</span>
+                        </Link>
+                        <Link className="bc-bag" href="/cart">
+                            <ShoppingBag size={18} aria-hidden="true" />
+                            <span className="bc-bag-word">
+                                {t('Cart', 'ጋሪ')}
+                            </span>
+                            <CartCount count={cartCount} />
+                        </Link>
+                    </div>
+                </div>
+                <div className="bc-nav-line">
+                    <nav
+                        className="bc-desktop-nav bc-wrap"
+                        aria-label={t('Main navigation', 'ዋና ዝርዝር')}
+                    >
+                        {links(nav)}
+                    </nav>
                 </div>
             </header>
             <main id="main-store" tabIndex={-1}>
@@ -302,15 +387,9 @@ export function StoreLayout({
                 <div className="bc-wrap bc-footer-main">
                     <div>
                         <Brand />
-                        <p>
-                            {t(
-                                'A store for work and everyday life in Addis Ababa.',
-                                'በአዲስ አበባ ለሥራና ለዕለት ተዕለት ኑሮ የሚሆን ሱቅ።',
-                            )}
-                        </p>
                     </div>
                     <div>
-                        <h2>{t('Explore', 'ይጎብኙ')}</h2>
+                        <h2>{t('Shop', 'ይግዙ')}</h2>
                         {links(nav.slice(1))}
                         {spinEnabled && (
                             <Link href="/spin-and-win">
@@ -319,7 +398,7 @@ export function StoreLayout({
                         )}
                     </div>
                     <div>
-                        <h2>{t('BirrCart', 'ብር ካርት')}</h2>
+                        <h2>{t('Customer care', 'የደንበኞች አገልግሎት')}</h2>
                         {links(auxiliary)}
                         {support.whatsapp && (
                             <a href={support.whatsapp}>WhatsApp</a>
@@ -329,14 +408,6 @@ export function StoreLayout({
                         )}
                     </div>
                 </div>
-                {staging && (
-                    <div className="bc-wrap bc-demo">
-                        {t(
-                            'Demo store · Sample catalog and prices',
-                            'የሙከራ ሱቅ · የናሙና ምርቶችና ዋጋዎች',
-                        )}
-                    </div>
-                )}
             </footer>
         </div>
     );

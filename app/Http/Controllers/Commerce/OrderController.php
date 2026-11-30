@@ -25,6 +25,7 @@ class OrderController
     {
         Gate::authorize('view', $order);
         $attempt = DB::table('payment_attempts')->where('order_id', $order->id)->firstOrFail();
+        $canPay = $attempt->status === 'pending' && PaymentMethods::canContinue($attempt->method, $attempt->mode);
         $entitlements = DB::table('entitlements as e')->join('digital_files as f', 'e.digital_file_id', '=', 'f.id')
             ->where('e.order_id', $order->id)->whereNull('e.revoked_at')->get(['e.id', 'f.name'])
             ->map(fn ($file) => ['name' => $file->name, 'url' => URL::temporarySignedRoute('commerce.download', now()->addMinutes(5),
@@ -38,7 +39,8 @@ class OrderController
             'services' => DB::table('service_orders')->where('order_id', $order->id)->get(['name', 'status']),
             'downloads' => $entitlements,
             'history' => DB::table('order_events')->where('order_id', $order->id)->where('public', true)->orderBy('id')->get(['event', 'created_at']),
-            'payment_url' => $attempt->status === 'pending' ? $attempt->payment_url : null, 'instructions' => $attempt->instructions,
+            'can_pay' => $canPay, 'payment_url' => $canPay ? $attempt->payment_url : null,
+            'instructions' => $canPay && $attempt->method !== 'chapa' ? $attempt->instructions : null,
             'guest_access_url' => $order->user_id === null ? URL::temporarySignedRoute('commerce.guest', now()->addDays(7), ['order' => $order->reference]) : null,
         ]);
     }
@@ -100,9 +102,9 @@ class OrderController
         DB::transaction(function () use ($order, $input, $request) {
             $locked = DB::table('orders')->where('id', $order->id)->lockForUpdate()->firstOrFail();
             abort_unless($locked->status === 'pending_payment', 409);
-            $count = DB::table('payment_attempts')->where('order_id', $order->id)->where('method', 'manual')
-                ->where('status', 'pending')->update(['evidence' => $input['evidence'], 'updated_at' => now()]);
-            abort_unless($count === 1, 409);
+            $attempt = DB::table('payment_attempts')->where('order_id', $order->id)->where('method', 'manual')->where('status', 'pending')->lockForUpdate()->firstOrFail();
+            abort_unless(PaymentMethods::canContinue($attempt->method, $attempt->mode), 409);
+            DB::table('payment_attempts')->where('id', $attempt->id)->update(['evidence' => $input['evidence'], 'updated_at' => now()]);
             OrderLifecycle::event($order->id, 'evidence_submitted', $request->user()?->id, $input['evidence'], false);
         });
 

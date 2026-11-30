@@ -1,1 +1,1 @@
-@include('errors.store', ['code' => 404, 'en' => 'Page unavailable', 'am' => 'ገጹ አልተገኘም', 'hint' => 'Check the link or browse the current catalog.', 'hintAm' => 'አገናኙን ያረጋግጡ ወይም ሱቁን ይጎብኙ።'])
+@include('errors.store', ['code' => 404, 'en' => 'We couldn’t find this page', 'am' => 'ገጹ አልተገኘም', 'hint' => 'Check the link or return to the store to keep shopping.', 'hintAm' => 'አገናኙን ያረጋግጡ ወይም ሱቁን ይጎብኙ።'])

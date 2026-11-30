@@ -1,0 +1,30 @@
+[
+  {
+    "locale": "en",
+    "width": 390,
+    "accessibleName": "Sign in",
+    "destination": "/login",
+    "textVisible": false
+  },
+  {
+    "locale": "am",
+    "width": 390,
+    "accessibleName": "ይግቡ",
+    "destination": "/login",
+    "textVisible": false
+  },
+  {
+    "locale": "en",
+    "width": 1440,
+    "accessibleName": "Sign in",
+    "destination": "/login",
+    "textVisible": true
+  },
+  {
+    "locale": "am",
+    "width": 1440,
+    "accessibleName": "ይግቡ",
+    "destination": "/login",
+    "textVisible": true
+  }
+]

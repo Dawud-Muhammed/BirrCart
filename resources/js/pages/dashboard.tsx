@@ -4,18 +4,19 @@ import { EmptyState, EventLabel, formatAddis, PageHeader, Price, SectionHeader, 
 
 type Summary = { reference: string; status: string; payment_status: string; total_minor: number; created_at: string };
 type Props = {
+    hasAffiliateAccount: boolean;
     orders: { data: Summary[]; prev_page_url: string | null; next_page_url: string | null };
     updates: { reference: string; event: string; created_at: string }[];
 };
 
-export default function Dashboard({ orders, updates }: Props) {
-    const { user, t, lang } = useStore();
+export default function Dashboard({ orders, updates, hasAffiliateAccount }: Props) {
+    const { user, t, lang, affiliateEnabled } = useStore();
     return <StoreLayout title={t('My account', 'መለያዬ')} privatePage>
         <div className="bc-wrap bc-account-page">
             <PageHeader title={user?.name} />
             <nav className="bc-inline-nav" aria-label={t('Account navigation', 'የመለያ ዝርዝር')}>
                 <Link href="/settings/profile">{t('Manage profile', 'መገለጫ ያስተካክሉ')}</Link>
-                <Link href="/affiliate-program">{t('Affiliate program', 'የአጋርነት ፕሮግራም')}</Link>
+                {(affiliateEnabled || hasAffiliateAccount) && <Link href="/affiliate-program">{t('Affiliate program', 'የአጋርነት ፕሮግራም')}</Link>}
                 {user?.role === 'owner' && <Link href="/owner">{t('Owner dashboard', 'የባለቤት ገጽ')}</Link>}
                 {user?.role === 'delivery' && <Link href="/delivery">{t('My deliveries', 'የእኔ ማድረሻዎች')}</Link>}
                 <Link href="/logout" method="post" as="button">{t('Sign out', 'ውጣ')}</Link>

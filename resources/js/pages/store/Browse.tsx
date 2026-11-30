@@ -1,5 +1,5 @@
 import { Link } from '@inertiajs/react';
-import { ChevronDown, Search, SlidersHorizontal } from 'lucide-react';
+import { ChevronDown, SlidersHorizontal } from 'lucide-react';
 import { EmptyState, PageHeader } from '../../components/store/system';
 import { EarnLink, ProductCard } from '../../components/store/ProductCard';
 import { StoreLayout, useStore } from '../../components/store/StoreLayout';
@@ -51,10 +51,10 @@ export default function Browse({
         filters.sort !== 'featured',
     );
     const names: Record<string, string> = {
-        shop: t('The shop', 'ሱቁ'),
+        shop: t('Shop all products', 'ሁሉም ምርቶች'),
         'digital-products': t('Digital products', 'ዲጂታል ምርቶች'),
         services: t('Studio services', 'የስቱዲዮ አገልግሎቶች'),
-        search: t('Search the store', 'ሱቁን ይፈልጉ'),
+        search: t('Search results', 'የፍለጋ ውጤቶች'),
     };
     const descriptions: Record<string, string> = {
         shop: t(
@@ -83,28 +83,20 @@ export default function Browse({
             <div className="bc-wrap bc-page bc-discover">
                 <PageHeader
                     title={names[scope]}
-                    description={descriptions[scope]}
+                    description={
+                        scope === 'search' && filters.q
+                            ? t(
+                                  'Results for “' + filters.q + '”',
+                                  'የ“' + filters.q + '” ፍለጋ ውጤቶች',
+                              )
+                            : undefined
+                    }
                     action={<EarnLink />}
                 />
                 <form action={'/' + scope} method="get" className="bc-finder">
-                    <div className="bc-finder-line">
-                        <label className="bc-field bc-finder-search">
-                            <span>{t('Search', 'ይፈልጉ')}</span>
-                            <span className="bc-search-input">
-                                <Search aria-hidden="true" />
-                                <input
-                                    name="q"
-                                    type="search"
-                                    maxLength={120}
-                                    defaultValue={filters.q}
-                                    placeholder={t('Name or keyword', 'ስም ወይም ቁልፍ ቃል')}
-                                />
-                            </span>
-                        </label>
-                        <button type="submit" className="bc-button">
-                            {t('Find', 'ፈልግ')}
-                        </button>
-                    </div>
+                    {filters.q && (
+                        <input type="hidden" name="q" value={filters.q} />
+                    )}
                     <details
                         className="bc-filter-disclosure"
                         open={hasFilters || undefined}
@@ -118,7 +110,10 @@ export default function Browse({
                             {(scope === 'shop' || scope === 'search') && (
                                 <label className="bc-field">
                                     {t('Product type', 'የምርት ዓይነት')}
-                                    <select name="kind" defaultValue={filters.kind}>
+                                    <select
+                                        name="kind"
+                                        defaultValue={filters.kind}
+                                    >
                                         <option value="">
                                             {t('All types', 'ሁሉም ዓይነቶች')}
                                         </option>
@@ -137,7 +132,10 @@ export default function Browse({
                             )}
                             <label className="bc-field">
                                 {t('Category', 'ምድብ')}
-                                <select name="category" defaultValue={filters.category}>
+                                <select
+                                    name="category"
+                                    defaultValue={filters.category}
+                                >
                                     <option value="">
                                         {t('All categories', 'ሁሉም ምድቦች')}
                                     </option>
@@ -155,15 +153,26 @@ export default function Browse({
                                         {t('Featured', 'የተመረጡ')}
                                     </option>
                                     <option value="price-asc">
-                                        {t('Lowest price first', 'ዝቅተኛ ዋጋ በቅድሚያ')}
+                                        {t(
+                                            'Lowest price first',
+                                            'ዝቅተኛ ዋጋ በቅድሚያ',
+                                        )}
                                     </option>
                                     <option value="price-desc">
-                                        {t('Highest price first', 'ከፍተኛ ዋጋ በቅድሚያ')}
+                                        {t(
+                                            'Highest price first',
+                                            'ከፍተኛ ዋጋ በቅድሚያ',
+                                        )}
                                     </option>
-                                    <option value="name">{t('Name', 'ስም')}</option>
+                                    <option value="name">
+                                        {t('Name', 'ስም')}
+                                    </option>
                                 </select>
                             </label>
-                            <button type="submit" className="bc-button bc-secondary">
+                            <button
+                                type="submit"
+                                className="bc-button bc-secondary"
+                            >
                                 {t('Apply filters', 'ማጣሪያዎቹን ተግብር')}
                             </button>
                         </div>
@@ -189,7 +198,10 @@ export default function Browse({
                 ) : (
                     <EmptyState
                         action={
-                            <Link className="bc-button bc-secondary" href={'/' + scope}>
+                            <Link
+                                className="bc-button bc-secondary"
+                                href={'/' + scope}
+                            >
                                 {t('Clear filters', 'ማጣሪያዎችን አጽዳ')}
                             </Link>
                         }
@@ -197,16 +209,13 @@ export default function Browse({
                         <h2 className="bc-compact-title">
                             {t('No matching items', 'ተዛማጅ ምርት አልተገኘም')}
                         </h2>
-                        <p>
-                            {t(
-                                'Try another keyword or clear the filters.',
-                                'ሌላ ቁልፍ ቃል ይሞክሩ ወይም ማጣሪያዎቹን ያጽዱ።',
-                            )}
-                        </p>
                     </EmptyState>
                 )}
                 {products.last_page > 1 && (
-                    <nav className="bc-pager" aria-label={t('Result pages', 'የውጤት ገጾች')}>
+                    <nav
+                        className="bc-pager"
+                        aria-label={t('Result pages', 'የውጤት ገጾች')}
+                    >
                         {products.prev_page_url && (
                             <Link
                                 className="bc-button bc-secondary"

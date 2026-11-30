@@ -380,12 +380,6 @@
     line-height: 1.4;
     padding: var(--bc-s1) 0;
 }
-.bc-demo {
-    font-size: var(--bc-text-xs);
-    color: var(--bc-muted);
-    border-top: var(--bc-border-width) solid var(--bc-rule);
-    padding-block: var(--bc-s3);
-}
 .bc-store[lang='am'] :is(h1, h2, h3) {
     letter-spacing: 0;
     line-height: 1.42;

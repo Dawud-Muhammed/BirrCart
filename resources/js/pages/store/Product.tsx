@@ -26,7 +26,8 @@ export default function Product({
     const description = t(p.description, p.description_am);
     const fields = p.details ?? {};
     const fileCounts = new Map<string, number>();
-    for (const file of files) fileCounts.set(file, (fileCounts.get(file) ?? 0) + 1);
+    for (const file of files)
+        fileCounts.set(file, (fileCounts.get(file) ?? 0) + 1);
     const partsTotal = parts.reduce(
         (sum, item) => sum + item.selling_minor * (item.quantity ?? 1),
         0,
@@ -35,13 +36,19 @@ export default function Product({
         ['format', t('File format', 'የፋይል ዓይነት')],
         ['benefits', t('How to use it', 'አጠቃቀም')],
         ['deliverables', t('What you receive', 'የሚረከቡት')],
-        ['turnaround', t('Turnaround', 'የማስረከቢያ ጊዜ')],
+        ['turnaround', t('Delivery time', 'የማስረከቢያ ጊዜ')],
         ['revisions', t('Revisions', 'ማሻሻያዎች')],
         ['requirements', t('What to send us', 'ለእኛ የሚልኩት')],
-    ].filter(([key]) => fields[key] || fields[key + '_am']);
+    ].filter(([key]) => {
+        const value = t(fields[key] ?? '', fields[key + '_am']);
+        return Boolean(value && value.trim() !== description?.trim());
+    });
     const collection =
         p.kind === 'digital'
-            ? { url: '/digital-products', title: t('Digital products', 'ዲጂታል ምርቶች') }
+            ? {
+                  url: '/digital-products',
+                  title: t('Digital products', 'ዲጂታል ምርቶች'),
+              }
             : p.kind === 'service'
               ? { url: '/services', title: t('Services', 'አገልግሎቶች') }
               : { url: '/shop', title: t('Shop', 'ሱቅ') };
@@ -53,7 +60,10 @@ export default function Product({
             image={p.image}
         >
             <div className="bc-wrap bc-detail">
-                <nav className="bc-detail-crumb" aria-label={t('Breadcrumb', 'የገጽ መንገድ')}>
+                <nav
+                    className="bc-detail-crumb"
+                    aria-label={t('Breadcrumb', 'የገጽ መንገድ')}
+                >
                     <Link href={collection.url}>{collection.title}</Link>
                     <ChevronRight aria-hidden="true" />
                     <span aria-current="page">{name}</span>
@@ -73,9 +83,11 @@ export default function Product({
                         <h1 className="bc-detail-title">{name}</h1>
                         <ProductPrice product={p} />
                         {description && (
-                            <p className="bc-detail-description">{description}</p>
+                            <p className="bc-detail-description">
+                                {description}
+                            </p>
                         )}
-                        {p.kind === 'digital' && (
+                        {p.kind === 'digital' && fileCounts.size > 0 && (
                             <section className="bc-detail-inclusions">
                                 <h2>{t('Included files', 'የተካተቱ ፋይሎች')}</h2>
                                 <ul>
@@ -98,12 +110,17 @@ export default function Product({
                                 <h2>{t('Inside the pack', 'በጥቅሉ ውስጥ')}</h2>
                                 <ul>
                                     {parts.map((item) => (
-                                        <li key={item.id} className="bc-detail-part">
+                                        <li
+                                            key={item.id}
+                                            className="bc-detail-part"
+                                        >
                                             <span>
                                                 {item.quantity} ×{' '}
                                                 <Link
                                                     className="bc-text-link"
-                                                    href={'/products/' + item.slug}
+                                                    href={
+                                                        '/products/' + item.slug
+                                                    }
                                                 >
                                                     {t(item.name, item.name_am)}
                                                 </Link>
@@ -115,7 +132,9 @@ export default function Product({
                                 {partsTotal > p.selling_minor && (
                                     <p className="bc-small">
                                         {t('Save', 'የሚቆጥቡት')}{' '}
-                                        <Price minor={partsTotal - p.selling_minor} />{' '}
+                                        <Price
+                                            minor={partsTotal - p.selling_minor}
+                                        />{' '}
                                         {t(
                                             'compared with buying these items separately.',
                                             'ምርቶቹን ለየብቻ ከመግዛት አንጻር።',
@@ -131,8 +150,8 @@ export default function Product({
                                     <Truck aria-hidden="true" />
                                     {p.stock > 0
                                         ? t(
-                                              'In stock · Delivery fee shown at checkout',
-                                              'በክምችት አለ · የማድረሻ ዋጋ ከክፍያ በፊት ይታያል',
+                                              'In stock. Check delivery cost at checkout.',
+                                              'በክምችት አለ። የማድረሻ ዋጋው ሲያዙ ይታያል።',
                                           )
                                         : t('Out of stock', 'በክምችት የለም')}
                                 </p>
@@ -142,8 +161,8 @@ export default function Product({
                                 <p className="bc-detail-delivery">
                                     <Download aria-hidden="true" />
                                     {t(
-                                        'Private download after verified payment',
-                                        'ክፍያ ከተረጋገጠ በኋላ የግል ማውረጃ',
+                                        'Download your files once payment is confirmed.',
+                                        'ክፍያዎ ሲረጋገጥ ፋይሎችዎን ያውርዱ።',
                                     )}
                                 </p>
                             )}
@@ -153,14 +172,22 @@ export default function Product({
                                 {details.map(([key, label]) => (
                                     <div key={key}>
                                         <dt>{label}</dt>
-                                        <dd>{t(fields[key], fields[key + '_am'])}</dd>
+                                        <dd>
+                                            {t(
+                                                fields[key],
+                                                fields[key + '_am'],
+                                            )}
+                                        </dd>
                                     </div>
                                 ))}
                             </dl>
                         )}
                         {p.kind === 'service' && (
                             <Link href="/contact" className="bc-text-link">
-                                {t('Ask about this service', 'ስለዚህ አገልግሎት ይጠይቁ')}
+                                {t(
+                                    'Ask about this service',
+                                    'ስለዚህ አገልግሎት ይጠይቁ',
+                                )}
                             </Link>
                         )}
                     </div>

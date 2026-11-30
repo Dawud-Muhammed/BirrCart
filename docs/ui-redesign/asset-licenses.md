@@ -1,6 +1,6 @@
 # Photography and product previews
 
-The featured Studio Desk Pack uses a locally hosted studio still life alongside the shop’s existing pack preview. The real photograph provides editorial context for the seed offer. The separate **Pack preview** opens the offered product. If the owner selects another featured pack or replaces the sample image, the feature uses that product’s configured image.
+The preceding redesign featured a locally hosted studio still life alongside the shop’s existing pack preview. The current catalog uses original, product-specific BirrCart imagery. The current asset register describes each seed image, its dimensions, source and usage. [Catalog images](../design.md#assets)
 
 | Asset | Source, license and use |
 | --- | --- |
@@ -10,4 +10,4 @@ The featured Studio Desk Pack uses a locally hosted studio still life alongside 
 
 The owner's Pinterest examples supplied layout and image hierarchy references. Their images, product names, logos, review counts, prices and promotional claims were excluded from the storefront.
 
-Bricolage Grotesque supplies the display and wordmark face. The self-hosted Latin variable WOFF2 is 41,344 bytes. The upstream author is the Bricolage Grotesque Project Authors. The SIL Open Font License is bundled under `public/fonts/store/Bricolage-LICENSE.txt`. The existing self-hosted DM Sans and Noto Sans Ethiopic serve interface text. Font fallbacks use size and vertical-metric adjustments, and all faces use swap. [Upstream licence](https://github.com/google/fonts/tree/main/ofl/bricolagegrotesque) · [Distributed Latin subset](https://cdn.jsdelivr.net/fontsource/fonts/bricolage-grotesque:vf@latest/latin-wght-normal.woff2)
+The preceding design used Bricolage Grotesque for the display and wordmark face. The self-hosted Latin variable WOFF2 is 41,344 bytes. The upstream author is the Bricolage Grotesque Project Authors. The SIL Open Font License is bundled under `public/fonts/store/Bricolage-LICENSE.txt`. The current design uses self-hosted DM Sans and Noto Sans Ethiopic for headings and interface text. Font fallbacks use size and vertical-metric adjustments, and all faces use swap. [Upstream licence](https://github.com/google/fonts/tree/main/ofl/bricolagegrotesque) · [Distributed Latin subset](https://cdn.jsdelivr.net/fontsource/fonts/bricolage-grotesque:vf@latest/latin-wght-normal.woff2)

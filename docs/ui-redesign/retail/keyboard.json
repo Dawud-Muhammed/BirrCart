@@ -1,0 +1,56 @@
+[
+  {
+    "language": "en",
+    "width": 390,
+    "skipToMain": true,
+    "menuKeyboardAndFocusReturn": true,
+    "departmentSearchEnteredWithKeyboard": true,
+    "selectedDepartment": "digital",
+    "resultingPage": "/search"
+  },
+  {
+    "language": "en",
+    "width": 768,
+    "skipToMain": true,
+    "menuKeyboardAndFocusReturn": "trigger hidden at this width",
+    "departmentSearchEnteredWithKeyboard": true,
+    "selectedDepartment": "digital",
+    "resultingPage": "/search"
+  },
+  {
+    "language": "en",
+    "width": 1440,
+    "skipToMain": true,
+    "menuKeyboardAndFocusReturn": "trigger hidden at this width",
+    "departmentSearchEnteredWithKeyboard": true,
+    "selectedDepartment": "digital",
+    "resultingPage": "/search"
+  },
+  {
+    "language": "am",
+    "width": 390,
+    "skipToMain": true,
+    "menuKeyboardAndFocusReturn": true,
+    "departmentSearchEnteredWithKeyboard": true,
+    "selectedDepartment": "digital",
+    "resultingPage": "/search"
+  },
+  {
+    "language": "am",
+    "width": 768,
+    "skipToMain": true,
+    "menuKeyboardAndFocusReturn": "trigger hidden at this width",
+    "departmentSearchEnteredWithKeyboard": true,
+    "selectedDepartment": "digital",
+    "resultingPage": "/search"
+  },
+  {
+    "language": "am",
+    "width": 1440,
+    "skipToMain": true,
+    "menuKeyboardAndFocusReturn": "trigger hidden at this width",
+    "departmentSearchEnteredWithKeyboard": true,
+    "selectedDepartment": "digital",
+    "resultingPage": "/search"
+  }
+]

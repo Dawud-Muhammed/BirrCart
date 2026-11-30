@@ -78,8 +78,8 @@ const captions: Record<string, string> = {
     commissions:
         "Approve eligible earnings, record a completed transfer, or inspect a refund adjustment.",
     staff: "Grant delivery access to an existing verified account. Revoking access removes its active assignments.",
-    redemptions: "Review reward issuance, expiry and redeemed orders.",
-    jobs: "Retry a failed queued operation after correcting its underlying issue.",
+    redemptions: "See who received a reward, when it expires, and which order used it.",
+    jobs: "After fixing the problem, retry the task.",
 };
 const labels: Record<string, string> = {
     price_minor: "Price",
@@ -88,6 +88,9 @@ const labels: Record<string, string> = {
     adjustment_minor: "Adjustment",
     weight: "Odds",
     subject_id: "Record",
+    uuid: "Task number",
+    queue: "Task group",
+    commission_bps: "Commission (%)",
     active: "Visibility",
 };
 function cellDisplay(
@@ -95,22 +98,46 @@ function cellDisplay(
     value: Cell,
     money: (minor: number) => string,
     word: (label: string) => string,
-) {
+): React.ReactNode {
     if (value === null || value === undefined) return "—";
     if (key.endsWith("_minor")) return money(Number(value));
     if (key.endsWith("_at")) return <AddisDate value={String(value)} />;
-    if (key === "weight") return Number(value) / 100 + "%";
+    if (key === "weight" || key === "commission_bps") return Number(value) / 100 + "%";
     if (key === "active") return word(value ? "Active" : "Inactive");
-    if (key === "changes")
+    if (key === "changes") {
+        let changes: unknown = value;
+        if (typeof value === "string") {
+            try {
+                changes = JSON.parse(value);
+            } catch {
+                return value;
+            }
+        }
+        if (typeof changes === "string" || typeof changes === "number") return changes;
+        if (!changes || typeof changes !== "object") return "—";
+        const entries = Object.entries(changes);
+        if (!entries.length) return "—";
         return (
             <details>
                 <summary>{word("Details")}</summary>
-                <pre>
-                    {JSON.stringify(typeof value === "string" ? JSON.parse(value) : value, null, 2)}
-                </pre>
+                <dl className="bc-audit-fields">
+                    {entries.map(([field, next]) => (
+                        <div key={field}>
+                            <dt>{word(labels[field] ?? field.replaceAll("_", " "))}</dt>
+                            <dd>{Array.isArray(next)
+                                ? next.map((item) => word(String(item))).join(", ")
+                                : typeof next === "boolean"
+                                  ? word(next ? "Yes" : "No")
+                                  : typeof next === "object" && next !== null
+                                    ? <ul>{Object.entries(next).map(([k, v]) => <li key={k}>{word(k.replaceAll("_", " "))} · {String(v)}</li>)}</ul>
+                                    : cellDisplay(field, next, money, word)}</dd>
+                        </div>
+                    ))}
+                </dl>
             </details>
         );
-    if (["kind", "slot", "status"].includes(key)) return word(String(value).replaceAll("_", " "));
+    }
+    if (["kind", "slot", "status", "subject", "action"].includes(key)) return word(String(value).replaceAll("_", " "));
     return String(value);
 }
 function ReportView({ report, full }: { report: Reports; full: boolean }) {
@@ -351,12 +378,12 @@ function Workspace({
                                 )}
                                 <form className="bc-search" method="get">
                                     <label>
-                                        <span className="sr-only">{word("Search records")}</span>
+                                        <span className="sr-only">{word("Search this list")}</span>
                                         <input
                                             type="search"
                                             name="q"
                                             defaultValue={query}
-                                            placeholder={word("Search records")}
+                                            placeholder={word("Search this list")}
                                         />
                                     </label>
                                     {!!filters.length && (
@@ -432,7 +459,7 @@ function Workspace({
                                                 {section === "jobs" && (
                                                     <ActionForm
                                                         url="/owner/manage/jobs"
-                                                        submitText={word("Retry job")}
+                                                        submitText={word("Retry task")}
                                                     >
                                                         <input
                                                             type="hidden"
@@ -449,7 +476,7 @@ function Workspace({
                                         <h2>{word("No matching records")}</h2>
                                         <p>
                                             {query || status
-                                                ? word("Change your search or filter.")
+                                                ? word("Try another search or clear the filters.")
                                                 : word(
                                                       "Records will appear here as the store is used.",
                                                   )}

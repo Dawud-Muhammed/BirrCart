@@ -40,7 +40,7 @@ export default function Register({ passwordRules }: Props) {
                                     name="name"
                                     aria-invalid={!!errors.name}
                                     aria-describedby={errors.name ? "register-name-error" : undefined}
-                                    placeholder={msg("Full name")}
+
                                 />
                                 <InputError
                                     id="register-name-error" message={errors.name}
@@ -74,7 +74,7 @@ export default function Register({ passwordRules }: Props) {
                                     name="password"
                                     aria-invalid={!!errors.password}
                                     aria-describedby={errors.password ? "register-password-error" : undefined}
-                                    placeholder={msg("Password")}
+
                                     passwordrules={passwordRules}
                                 />
                                 <InputError id="register-password-error" message={errors.password} />
@@ -90,7 +90,7 @@ export default function Register({ passwordRules }: Props) {
                                     name="password_confirmation"
                                     aria-invalid={!!errors.password_confirmation}
                                     aria-describedby={errors.password_confirmation ? "register-password_confirmation-error" : undefined}
-                                    placeholder={msg("Confirm password")}
+
                                     passwordrules={passwordRules}
                                 />
                                 <InputError
@@ -119,5 +119,4 @@ export default function Register({ passwordRules }: Props) {
 
 Register.layout = {
     title: 'Create an account',
-    description: 'Enter your details below to create your account',
 };

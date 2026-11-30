@@ -10,7 +10,8 @@ export default function Info({
     section: string;
     canonical: string;
 }) {
-    const { t, support, staging } = useStore();
+    const { t, support } = useStore();
+    const canMessageStore = Boolean(support.whatsapp || support.telegram);
     const title = (
         {
             about: t('About BirrCart', 'ስለ ብር ካርት'),
@@ -28,8 +29,8 @@ export default function Info({
                         <>
                             <p>
                                 {t(
-                                    'BirrCart is one independent store in Addis Ababa. Our catalog brings physical goods, downloadable files and professional services into one checkout in Ethiopian birr.',
-                                    'ብር ካርት በአዲስ አበባ የሚገኝ ገለልተኛ ሱቅ ነው። ዕቃዎችን፣ ዲጂታል ፋይሎችንና ሙያዊ አገልግሎቶችን በአንድ ትዕዛዝ በብር መግዛት ይችላሉ።',
+                                    'BirrCart is an independent shop in Addis Ababa. Order stationery, download a planner, or book creative services. Prices are in Ethiopian birr.',
+                                    'ብር ካርት በአዲስ አበባ የሚገኝ ገለልተኛ ሱቅ ነው። የጽሕፈት መሣሪያዎችን ይዘዙ፣ የዕቅድ ማውጫዎችን ያውርዱ፣ ወይም የንድፍ አገልግሎት ያዙ። ዋጋዎች በብር ናቸው።',
                                 )}
                             </p>
                             <Link href="/shop" className="bc-button">
@@ -75,9 +76,9 @@ export default function Info({
                                     'መረጃዎን ለማግኘት፣ ለማረም፣ ለማስወገድ ወይም ስለ ማቆያ ጊዜ ለማወቅ የሱቅ ድጋፍን ያግኙ። ካስፈለገ የትዕዛዝ መለያዎን ያካትቱ።',
                                 )}
                             </p>
-                            <Link className="bc-text-link" href="/contact">
+                            {canMessageStore && <Link className="bc-text-link" href="/contact">
                                 {t('Contact the store', 'ሱቁን ያግኙ')}
-                            </Link>
+                            </Link>}
                         </>
                     )}
                     {section === 'support' && (
@@ -85,8 +86,8 @@ export default function Info({
                             <h2>{t('Where is my order?', 'ትዕዛዜ የት ነው?')}</h2>
                             <p>
                                 {t(
-                                    'Open your order receipt to check payment, delivery and service progress. Signed-in customers can also open their orders from their account.',
-                                    'ክፍያ፣ ማድረስና አገልግሎት ያሉበትን ደረጃ ለማየት የትዕዛዝ ደረሰኝዎን ይክፈቱ። ወደ መለያ የገቡ ደንበኞች ትዕዛዞችን ከመለያቸው ማየት ይችላሉ።',
+                                    'Your receipt shows payment and delivery updates. If you ordered with an account, open My orders. If you ordered as a guest, open your saved receipt link.',
+                                    'የክፍያና የማድረስ ሁኔታን በደረሰኝዎ ላይ ይመልከቱ። በመለያዎ ካዘዙ «የእኔ ትዕዛዞች»ን ይክፈቱ። በእንግድነት ካዘዙ ያስቀመጡትን የደረሰኝ አገናኝ ይክፈቱ።',
                                 )}
                             </p>
                             <Link href="/account" className="bc-text-link">
@@ -101,16 +102,17 @@ export default function Info({
                                     'ክፍያ ከተረጋገጠ በኋላ በትዕዛዝ ደረሰኝ ላይ ያለውን የፋይል አገናኝ ይክፈቱ። ጊዜው ካለፈ ገጹን በማደስ አዲስ አገናኝ ያግኙ።',
                                 )}
                             </p>
-                            <Link href="/contact" className="bc-text-link">
+                            {canMessageStore && <Link href="/contact" className="bc-text-link">
                                 {t('Contact support', 'ድጋፍ ያግኙ')}
-                            </Link>
+                            </Link>}
                         </>
                     )}
                     {section === 'contact' && (
                         <>
+                            {canMessageStore && <>
                             <p>
                                 {t(
-                                    'For an order question, include your order reference. For a service inquiry, describe the work, deliverables and preferred timing.',
+                                    'For help with an order, include your order number. For a service, tell us what you need and when.',
                                     'ስለ ትዕዛዝ ሲጠይቁ የትዕዛዝ መለያዎን ያካትቱ። ስለ አገልግሎት ሲጠይቁ ሥራውን፣ የሚፈልጉትን ውጤትና የጊዜ ገደብ ይግለጹ።',
                                 )}
                             </p>
@@ -132,17 +134,10 @@ export default function Info({
                                     </a>
                                 )}
                             </div>
-                            {!support.whatsapp && !support.telegram && (
+                            </>}
+                            {!canMessageStore && (
                                 <p className="bc-notice">
-                                    {staging
-                                        ? t(
-                                              'Support contacts await owner configuration in this demo.',
-                                              'በዚህ የሙከራ ሱቅ የድጋፍ አድራሻዎች በባለቤቱ ይዋቀራሉ።',
-                                          )
-                                        : t(
-                                              'Store contact channels are currently unavailable.',
-                                              'የሱቅ መገናኛ አድራሻዎች ለጊዜው አይገኙም።',
-                                          )}
+                                    {t('Direct messages are currently unavailable.', 'ለጊዜው ቀጥታ መልእክት መላክ አይቻልም።')}
                                 </p>
                             )}
                             <Link className="bc-text-link" href="/support">

@@ -284,3 +284,34 @@ test('storefront first HTML, themes, keyboard, translations and responsive layou
         }
     }
 });
+
+test('department search works from the phone header and missing pages keep the chosen language', async ({ page, browser }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto('/');
+    const search = page.getByRole('search');
+    await search.getByRole('combobox').selectOption('digital');
+    await search.getByRole('searchbox').fill('weekly planner');
+    await search.getByRole('button', { name: 'Search', exact: true }).click();
+    await expect(page.locator('.bc-product-card')).toHaveCount(1);
+    await expect(page.locator('.bc-product-card')).toContainText('Weekly Planner');
+    const result = new URL(page.url());
+    expect(result.pathname).toBe('/search');
+    expect(result.searchParams.get('kind')).toBe('digital');
+    expect(result.searchParams.get('q')).toBe('weekly planner');
+
+    await setLanguage(page, 'am');
+    const missing = await page.request.get('/missing-catalog-page');
+    expect(missing.status()).toBe(404);
+    expect(await missing.text()).toContain('<html lang="am"');
+
+    const noScript = await browser.newContext({ javaScriptEnabled: false, colorScheme: 'dark' });
+    try {
+        await noScript.addCookies(await page.context().cookies());
+        const errorPage = await noScript.newPage();
+        await errorPage.goto(new URL('/missing-catalog-page', page.url()).href);
+        await expect(errorPage.locator('html')).toHaveAttribute('lang', 'am');
+        await expect(errorPage.locator('body')).toHaveCSS('background-color', 'rgb(16, 23, 18)');
+    } finally {
+        await noScript.close();
+    }
+});

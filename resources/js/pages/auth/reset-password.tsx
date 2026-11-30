@@ -56,7 +56,7 @@ export default function ResetPassword({ token, email, passwordRules }: Props) {
                                 autoComplete="new-password"
                                 className="mt-1 block w-full"
                                 autoFocus
-                                placeholder={msg("Password")}
+
                                 passwordrules={passwordRules}
                             />
                             <InputError id="reset-password-password-error" message={errors.password} />
@@ -71,7 +71,7 @@ export default function ResetPassword({ token, email, passwordRules }: Props) {
                                 aria-describedby={errors.password_confirmation ? "reset-password-password_confirmation-error" : undefined}
                                 autoComplete="new-password"
                                 className="mt-1 block w-full"
-                                placeholder={msg("Confirm password")}
+
                                 passwordrules={passwordRules}
                             />
                             <InputError
@@ -96,5 +96,4 @@ export default function ResetPassword({ token, email, passwordRules }: Props) {
 
 ResetPassword.layout = {
     title: 'Reset password',
-    description: 'Please enter your new password below',
 };

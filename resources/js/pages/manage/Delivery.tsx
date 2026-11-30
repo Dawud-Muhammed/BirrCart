@@ -22,9 +22,7 @@ export default function Delivery({ assignments }: { assignments: Assignment[] })
         >
             <div className="ops-column">
                 {!assignments.length && (
-                    <Panel title={t("No current assignments", "አሁን የተሰጠ ሥራ የለም")}>
-                        <p>{t("Assigned deliveries will appear here.", "የተመደቡ ትዕዛዞች እዚህ ይታያሉ።")}</p>
-                    </Panel>
+                    <p className="bc-empty-state">{t("No current assignments", "አሁን የተሰጠ ሥራ የለም")}</p>
                 )}
                 {assignments.map((a) => (
                     <Panel key={a.reference} title={a.name}>

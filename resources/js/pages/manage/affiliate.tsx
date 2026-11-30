@@ -1,6 +1,6 @@
 import { PageHeader } from '@/components/store/system';
 import { Link } from '@inertiajs/react';
-import { Check, Copy, Link2 } from 'lucide-react';
+import { Check, Copy } from 'lucide-react';
 import { useState } from 'react';
 import { StoreLayout, useStore } from '../../components/store/StoreLayout';
 import { ActionForm, AddisDate, Pager } from './shared';
@@ -50,6 +50,17 @@ export default function Affiliate({
         service: t('services', 'አገልግሎቶች'),
         bundle: t('bundles', 'ጥቅሎች'),
     };
+    if (!program.enabled && !affiliate) {
+        return (
+            <StoreLayout title={t('Affiliate program', 'የአጋርነት ፕሮግራም')} canonical={canonical} privatePage={!!user}>
+                <div className="bc-work bc-program">
+                    <PageHeader title={t('Affiliate program', 'የአጋርነት ፕሮግራም')} />
+                    <p>{t('Applications are currently closed.', 'በአሁኑ ወቅት ማመልከቻ አንቀበልም።')}</p>
+                    <Link className="bc-text-link" href="/shop">{t('Browse the shop', 'ሱቁን ይጎብኙ')}</Link>
+                </div>
+            </StoreLayout>
+        );
+    }
     return (
         <StoreLayout
             canonical={canonical}
@@ -63,12 +74,11 @@ export default function Affiliate({
                     )} />
                 <div className="bc-program-grid">
                     <section className="bc-card">
-                        <Link2 aria-hidden="true" />
                         <h2>{t('Your referral link', 'የእርስዎ መጋበዣ አገናኝ')}</h2>
                         {affiliate && (
                             <p className="bc-tag">{status[affiliate.status]}</p>
                         )}
-                        {referralUrl ? (
+                        {program.enabled && referralUrl ? (
                             <>
                                 <label>
                                     {t('Personal link', 'የግል አገናኝ')}
@@ -114,22 +124,17 @@ export default function Affiliate({
                             </>
                         ) : affiliate ? (
                             <p>
-                                {affiliate.status === 'pending'
+                                {!program.enabled
+                                    ? t('Referrals are paused. Your past earnings are listed below.', 'ለጊዜው አዲስ ደንበኛ መጋበዝ ቆሟል። ቀደም ብለው ያገኙትን ኮሚሽን ከታች ይመልከቱ።')
+                                    : affiliate.status === 'pending'
                                     ? t(
-                                          'The store owner will review your application here.',
+                                          'Your application is with the store for review.',
                                           'ባለቤቱ ማመልከቻዎን ይገመግማል።',
                                       )
                                     : t(
                                           'Contact the store to discuss your application.',
                                           'ስለማመልከቻዎ መደብሩን ያነጋግሩ።',
                                       )}
-                            </p>
-                        ) : !program.enabled ? (
-                            <p>
-                                {t(
-                                    'Applications are currently closed.',
-                                    'በአሁኑ ወቅት ማመልከቻ አንቀበልም።',
-                                )}
                             </p>
                         ) : user ? (
                             <ActionForm

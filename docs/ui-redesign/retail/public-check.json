@@ -1,0 +1,56 @@
+[
+  {
+    "route": "/",
+    "uiTextContainingTestLanguage": [],
+    "emptyLinks": 0,
+    "brokenVisibleImage": 0
+  },
+  {
+    "route": "/shop",
+    "uiTextContainingTestLanguage": [],
+    "emptyLinks": 0,
+    "brokenVisibleImage": 0
+  },
+  {
+    "route": "/products/studio-desk-pack",
+    "uiTextContainingTestLanguage": [],
+    "emptyLinks": 0,
+    "brokenVisibleImage": 0
+  },
+  {
+    "route": "/products/weekly-planner",
+    "uiTextContainingTestLanguage": [],
+    "emptyLinks": 0,
+    "brokenVisibleImage": 0
+  },
+  {
+    "route": "/about",
+    "uiTextContainingTestLanguage": [],
+    "emptyLinks": 0,
+    "brokenVisibleImage": 0
+  },
+  {
+    "route": "/contact",
+    "uiTextContainingTestLanguage": [],
+    "emptyLinks": 0,
+    "brokenVisibleImage": 0
+  },
+  {
+    "route": "/support",
+    "uiTextContainingTestLanguage": [],
+    "emptyLinks": 0,
+    "brokenVisibleImage": 0
+  },
+  {
+    "route": "/cart",
+    "uiTextContainingTestLanguage": [],
+    "emptyLinks": 0,
+    "brokenVisibleImage": 0
+  },
+  {
+    "route": "/checkout",
+    "uiTextContainingTestLanguage": [],
+    "emptyLinks": 0,
+    "brokenVisibleImage": 0
+  }
+]

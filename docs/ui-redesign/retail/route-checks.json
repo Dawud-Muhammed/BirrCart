@@ -1,0 +1,309 @@
+{
+  "viewports": {
+    "phone": [
+      390,
+      844
+    ],
+    "tablet": [
+      768,
+      1024
+    ],
+    "desktop": [
+      1440,
+      900
+    ]
+  },
+  "locales": [
+    "en",
+    "am"
+  ],
+  "themes": [
+    "light",
+    "dark"
+  ],
+  "source": "Loopback HTTP with synthetic data and testing-only payment methods. Error 419, 429, 500 and 503 render their existing Laravel Blade views in the isolated test process.",
+  "states": 68,
+  "viewportCaptures": 816,
+  "fullPageCaptures": 816,
+  "axeScans": 272,
+  "axeViolationInstances": 0,
+  "captureErrors": 0,
+  "horizontalOverflow": 0,
+  "undersizedTargetInstances": 0,
+  "languageMismatches": 0,
+  "flags": {},
+  "checksPerScreen": {
+    "home": {
+      "captures": 12,
+      "axeScans": 4
+    },
+    "shop": {
+      "captures": 12,
+      "axeScans": 4
+    },
+    "digital": {
+      "captures": 12,
+      "axeScans": 4
+    },
+    "services": {
+      "captures": 12,
+      "axeScans": 4
+    },
+    "search": {
+      "captures": 12,
+      "axeScans": 4
+    },
+    "search-empty": {
+      "captures": 12,
+      "axeScans": 4
+    },
+    "category": {
+      "captures": 12,
+      "axeScans": 4
+    },
+    "bundles": {
+      "captures": 12,
+      "axeScans": 4
+    },
+    "physical": {
+      "captures": 12,
+      "axeScans": 4
+    },
+    "digital-detail": {
+      "captures": 12,
+      "axeScans": 4
+    },
+    "service": {
+      "captures": 12,
+      "axeScans": 4
+    },
+    "bundle": {
+      "captures": 12,
+      "axeScans": 4
+    },
+    "cart-empty": {
+      "captures": 12,
+      "axeScans": 4
+    },
+    "checkout-empty": {
+      "captures": 12,
+      "axeScans": 4
+    },
+    "about": {
+      "captures": 12,
+      "axeScans": 4
+    },
+    "contact": {
+      "captures": 12,
+      "axeScans": 4
+    },
+    "privacy": {
+      "captures": 12,
+      "axeScans": 4
+    },
+    "support": {
+      "captures": 12,
+      "axeScans": 4
+    },
+    "login": {
+      "captures": 12,
+      "axeScans": 4
+    },
+    "register": {
+      "captures": 12,
+      "axeScans": 4
+    },
+    "forgot": {
+      "captures": 12,
+      "axeScans": 4
+    },
+    "reset": {
+      "captures": 12,
+      "axeScans": 4
+    },
+    "affiliate-public": {
+      "captures": 12,
+      "axeScans": 4
+    },
+    "spin-public": {
+      "captures": 12,
+      "axeScans": 4
+    },
+    "cart": {
+      "captures": 12,
+      "axeScans": 4
+    },
+    "checkout": {
+      "captures": 12,
+      "axeScans": 4
+    },
+    "checkout-outside": {
+      "captures": 12,
+      "axeScans": 4
+    },
+    "verify-email": {
+      "captures": 12,
+      "axeScans": 4
+    },
+    "challenge": {
+      "captures": 12,
+      "axeScans": 4
+    },
+    "challenge-recovery": {
+      "captures": 12,
+      "axeScans": 4
+    },
+    "confirm-password": {
+      "captures": 12,
+      "axeScans": 4
+    },
+    "account": {
+      "captures": 12,
+      "axeScans": 4
+    },
+    "profile": {
+      "captures": 12,
+      "axeScans": 4
+    },
+    "appearance": {
+      "captures": 12,
+      "axeScans": 4
+    },
+    "security": {
+      "captures": 12,
+      "axeScans": 4
+    },
+    "order-pending": {
+      "captures": 12,
+      "axeScans": 4
+    },
+    "order-manual": {
+      "captures": 12,
+      "axeScans": 4
+    },
+    "order-verified": {
+      "captures": 12,
+      "axeScans": 4
+    },
+    "guest-order": {
+      "captures": 12,
+      "axeScans": 4
+    },
+    "affiliate-dashboard": {
+      "captures": 12,
+      "axeScans": 4
+    },
+    "spin-customer": {
+      "captures": 12,
+      "axeScans": 4
+    },
+    "delivery": {
+      "captures": 12,
+      "axeScans": 4
+    },
+    "owner": {
+      "captures": 12,
+      "axeScans": 4
+    },
+    "operations": {
+      "captures": 12,
+      "axeScans": 4
+    },
+    "owner-orders": {
+      "captures": 12,
+      "axeScans": 4
+    },
+    "owner-order": {
+      "captures": 12,
+      "axeScans": 4
+    },
+    "owner-review": {
+      "captures": 12,
+      "axeScans": 4
+    },
+    "owner-reports": {
+      "captures": 12,
+      "axeScans": 4
+    },
+    "owner-products": {
+      "captures": 12,
+      "axeScans": 4
+    },
+    "owner-bundles": {
+      "captures": 12,
+      "axeScans": 4
+    },
+    "owner-promotions": {
+      "captures": 12,
+      "axeScans": 4
+    },
+    "owner-files": {
+      "captures": 12,
+      "axeScans": 4
+    },
+    "owner-zones": {
+      "captures": 12,
+      "axeScans": 4
+    },
+    "owner-homepage": {
+      "captures": 12,
+      "axeScans": 4
+    },
+    "owner-affiliates": {
+      "captures": 12,
+      "axeScans": 4
+    },
+    "owner-commissions": {
+      "captures": 12,
+      "axeScans": 4
+    },
+    "owner-prizes": {
+      "captures": 12,
+      "axeScans": 4
+    },
+    "owner-redemptions": {
+      "captures": 12,
+      "axeScans": 4
+    },
+    "owner-settings": {
+      "captures": 12,
+      "axeScans": 4
+    },
+    "owner-staff": {
+      "captures": 12,
+      "axeScans": 4
+    },
+    "owner-history": {
+      "captures": 12,
+      "axeScans": 4
+    },
+    "owner-jobs": {
+      "captures": 12,
+      "axeScans": 4
+    },
+    "error-403": {
+      "captures": 12,
+      "axeScans": 4
+    },
+    "error-404": {
+      "captures": 12,
+      "axeScans": 4
+    },
+    "error-419": {
+      "captures": 12,
+      "axeScans": 4
+    },
+    "error-429": {
+      "captures": 12,
+      "axeScans": 4
+    },
+    "error-500": {
+      "captures": 12,
+      "axeScans": 4
+    },
+    "error-503": {
+      "captures": 12,
+      "axeScans": 4
+    }
+  }
+}

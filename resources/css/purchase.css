@@ -78,6 +78,10 @@
     font-size: var(--bc-text-lg);
     overflow-wrap: anywhere;
 }
+.bc-cart-item small {
+    display: inline-block;
+    margin-inline-end: var(--bc-s3);
+}
 .bc-cart-total {
     grid-column: 2;
     color: var(--bc-ink);
@@ -153,3 +157,26 @@
     min-block-size: var(--bc-target);
     min-inline-size: var(--bc-target);
 }
+
+/* A continuous form keeps contact, delivery and payment in reading order. */
+.bc-checkout-details {
+    background: var(--bc-surface);
+    border: var(--bc-border-width) solid var(--bc-rule);
+    border-radius: var(--bc-radius-card);
+    padding-inline: var(--bc-panel-inset);
+}
+.bc-purchase .bc-checkout-details { gap: 0; }
+.bc-purchase .bc-checkout-details > .bc-panel {
+    border: 0;
+    border-radius: 0;
+    padding: var(--bc-s5) 0;
+}
+.bc-checkout-details > .bc-panel + .bc-panel {
+    border-top: var(--bc-border-width) solid var(--bc-rule);
+}
+.bc-checkout-details > .bc-notice { margin-top: var(--bc-s4); }
+.bc-purchase .bc-purchase-summary {
+    border: var(--bc-border-width) solid var(--bc-rule);
+    background: var(--bc-surface);
+}
+.bc-purchase-summary .bc-total { color: var(--bc-green); }

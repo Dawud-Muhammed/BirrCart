@@ -43,6 +43,9 @@ class CartController
             'zones' => DB::table('delivery_zones')->where('active', true)->orderBy('name')->get(['id', 'name', 'name_am', 'fee_minor']),
             'checkout_token' => $token,
             'methods' => array_values(PaymentMethods::all()),
+            'has_reward' => $page === 'store/Checkout' && $request->user() && DB::table('spins')
+                ->where('user_id', $request->user()->id)->whereNotNull('code')->whereNull('order_id')
+                ->where('expires_at', '>', now())->where('value_minor', '>', 0)->exists(),
         ]);
     }
 

@@ -36,6 +36,7 @@ interface OrderProps {
     services: { name: string; status: string }[];
     downloads: { name: string; url: string }[];
     history: { event: string; created_at: string }[];
+    can_pay: boolean;
     payment_url: string | null;
     instructions: string | null;
     guest_access_url: string | null;
@@ -47,6 +48,7 @@ export default function Order({
     services,
     downloads,
     history,
+    can_pay,
     payment_url,
     instructions,
     guest_access_url,
@@ -68,6 +70,7 @@ export default function Order({
                             "services",
                             "downloads",
                             "history",
+                            "can_pay",
                             "payment_url",
                             "instructions",
                         ],
@@ -116,14 +119,11 @@ export default function Order({
                             </div>
                             {pending && (
                                 <>
-                                    <p className="bc-small">
-                                        {t(
-                                            "This page checks for payment confirmation automatically.",
-                                            "ይህ ገጽ የክፍያ ማረጋገጫን በራሱ ይፈትሻል።",
-                                        )}
-                                    </p>
+                                    {!can_pay && <p className="bc-notice">
+                                        {t("Payment is unavailable for this order. Keep your order number if you contact the store.", "ለዚህ ትዕዛዝ ክፍያ ለጊዜው አይቻልም። ሱቁን ሲያነጋግሩ የትዕዛዝ ቁጥርዎን ይያዙ።")}
+                                    </p>}
                                     {instructions && <p>{instructions}</p>}
-                                    {order.method === "sandbox" && order.mode === "demo" && (
+                                    {can_pay && order.method === "sandbox" && order.mode === "demo" && (
                                         <button
                                             className="bc-button"
                                             disabled={pay.processing}
@@ -136,7 +136,7 @@ export default function Order({
                                             {t("Simulate successful payment", "የተሳካ ክፍያ ይሞክሩ")}
                                         </button>
                                     )}
-                                    {order.method === "chapa" &&
+                                    {can_pay && order.method === "chapa" &&
                                         (payment_url ? (
                                             <a className="bc-button" href={payment_url}>
                                                 {t("Continue to payment", "ወደ ክፍያ ይቀጥሉ")}
@@ -150,7 +150,7 @@ export default function Order({
                                                 {t("Open secure payment", "የክፍያ ገጽ ይክፈቱ")}
                                             </button>
                                         ))}
-                                    {order.method === "manual" && (
+                                    {can_pay && order.method === "manual" && (
                                         <form
                                             className="bc-form"
                                             onSubmit={(e) => {

@@ -1,10 +1,4 @@
 @font-face {
-    font-family: 'BC Display';
-    src: url('/fonts/store/bricolage-latin.woff2') format('woff2');
-    font-weight: 200 800;
-    font-display: swap;
-}
-@font-face {
     font-family: 'BC Sans';
     src: url('/fonts/store/dm-sans.woff2') format('woff2');
     font-weight: 100 1000;
@@ -24,30 +18,27 @@
     descent-override: 25%;
     line-gap-override: 0%;
 }
-@font-face {
-    font-family: 'BC Display Fallback';
-    src: local('Arial'), local('Liberation Sans');
-    size-adjust: 100%;
-    ascent-override: 94%;
-    descent-override: 25%;
-    line-gap-override: 0%;
-}
 
 :root {
     color-scheme: light;
-    --bc-paper: #faf9f5;
+    --bc-paper: #ffffff;
     --bc-surface: #ffffff;
-    --bc-ink: #1c322c;
-    --bc-forest: #174637;
-    --bc-gold: #e2bf68;
-    --bc-on-forest: #fbfaf4;
-    --bc-green: var(--bc-forest);
-    --bc-on-green: var(--bc-on-forest);
-    --bc-muted: #4c635b;
-    --bc-rule: #cbd3c9;
-    --bc-field-edge: #798a80;
-    --bc-tint: #e6ede5;
-    --bc-cream: #f0efe7;
+    --bc-ink: #161b18;
+    --bc-forest: #033d1c;
+    --bc-gold: #c6e8a9;
+    --bc-on-forest: #ffffff;
+    --bc-green: #086735;
+    --bc-on-green: #ffffff;
+    --bc-muted: #515b55;
+    --bc-rule: #d9ded9;
+    --bc-field-edge: #778479;
+    --bc-tint: #eaf2e6;
+    --bc-cream: #f5f6f3;
+    --bc-green-hover: #064e28;
+    --bc-sale: #b12422;
+    --bc-on-sale: #ffffff;
+    --bc-sale-tint: #fae9e7;
+    --bc-image-mat: #f3f4f0;
     --bc-error: #942d38;
     --bc-error-tint: #f8e9e9;
     --bc-on-error: var(--bc-surface);
@@ -55,26 +46,26 @@
     --bc-success-tint: #e2ede5;
     --bc-wait: #624618;
     --bc-wait-tint: #f4ecd7;
-    --bc-focus: #226c59;
+    --bc-focus: #166936;
     --bc-overlay: rgb(13 35 28 / 50%);
-    --bc-elevation: 0 12px 36px rgb(16 45 32 / 14%);
+    --bc-elevation: 0 7px 22px rgb(15 49 27 / 10%);
     --bc-sans: 'BC Sans', 'BC Ethiopic', 'BC Sans Fallback', sans-serif;
-    --bc-display: 'BC Display', 'BC Ethiopic', 'BC Display Fallback', sans-serif;
+    --bc-display: var(--bc-sans);
     --bc-serif: var(--bc-display);
     --bc-text-xs: .8125rem;
-    --bc-text-sm: .9375rem;
+    --bc-text-sm: .875rem;
     --bc-text-base: 1rem;
-    --bc-text-lg: clamp(1.1rem, 1.6vw, 1.3rem);
-    --bc-text-xl: clamp(1.35rem, 2vw, 1.75rem);
-    --bc-text-2xl: clamp(1.7rem, 3.4vw, 2.75rem);
-    --bc-text-3xl: clamp(2.1rem, 5vw, 4.35rem);
-    --bc-text-display: clamp(2.85rem, 6.2vw, 6rem);
-    --bc-logo-size: clamp(1.65rem, 2.2vw, 2.2rem);
+    --bc-text-lg: clamp(1.05rem, 1.4vw, 1.2rem);
+    --bc-text-xl: clamp(1.2rem, 1.8vw, 1.55rem);
+    --bc-text-2xl: clamp(1.5rem, 2.6vw, 2.15rem);
+    --bc-text-3xl: clamp(1.8rem, 3.1vw, 2.85rem);
+    --bc-text-display: clamp(2.3rem, 4.6vw, 4.75rem);
+    --bc-logo-size: clamp(1.38rem, 2vw, 1.85rem);
     --bc-s1: .25rem; --bc-s2: .5rem; --bc-s3: .75rem; --bc-s4: 1rem;
     --bc-s5: 1.25rem; --bc-s6: 1.5rem; --bc-s7: 2rem; --bc-s8: 2.5rem;
     --bc-s9: 3rem; --bc-s10: 4rem; --bc-s11: 5rem; --bc-s12: 7rem;
-    --bc-gap: clamp(1rem, 3.5vw, 4rem);
-    --bc-section-space: clamp(2.4rem, 5vw, 5rem);
+    --bc-gap: clamp(1rem, 3.5vw, 3rem);
+    --bc-section-space: clamp(1.8rem, 3.2vw, 3rem);
     --bc-panel-inset: clamp(var(--bc-s4), 2vw, var(--bc-s6));
     --bc-panel-gap: clamp(var(--bc-s6), 4.7vw, var(--bc-s11));
     --bc-page-start: clamp(var(--bc-s7), 4vw, var(--bc-s10));
@@ -84,35 +75,49 @@
     --bc-reading: 68ch;
     --bc-form: 30rem;
     --bc-target: 2.75rem;
-    --bc-radius-input: .35rem;
-    --bc-radius-card: .75rem;
+    --bc-radius-input: .3rem;
+    --bc-radius-card: .55rem;
     --bc-radius-pill: 999rem;
     --bc-stroke: 1.7;
     --bc-icon-sm: 1rem; --bc-icon: 1.25rem; --bc-icon-lg: 1.5rem;
     --bc-fast: 140ms; --bc-medium: 260ms; --bc-slow: 540ms;
     --bc-ease: cubic-bezier(.22,.74,.28,1);
     --bc-z-skip: 50; --bc-z-drawer: 40; --bc-z-overlay: 35; --bc-z-nav: 5;
-    --bc-tight: -.05em;
+    --bc-tight: -.033em;
 }
-.dark {
+@utility bc-dark-palette {
     color-scheme: dark;
-    --bc-paper: #142521;
-    --bc-surface: #1d302a;
-    --bc-ink: #edf3e9;
-    --bc-green: #bbdfc3;
-    --bc-on-green: #152e24;
-    --bc-muted: #b5c8bb;
-    --bc-rule: #415b4f;
-    --bc-field-edge: #829c89;
-    --bc-tint: #293e34;
-    --bc-cream: #22362f;
+    --bc-paper: #101712;
+    --bc-surface: #1a241d;
+    --bc-ink: #f2f5ee;
+    --bc-green: #94dc9e;
+    --bc-on-green: #0d301b;
+    --bc-muted: #bec9bd;
+    --bc-rule: #36463a;
+    --bc-field-edge: #7d9480;
+    --bc-tint: #253b29;
+    --bc-cream: #1e2b22;
+    --bc-green-hover: #b2edb8;
+    --bc-sale: #ffaaa0;
+    --bc-on-sale: #3c110e;
+    --bc-sale-tint: #442621;
+    --bc-image-mat: #dce3d9;
     --bc-error: #ffb5be;
     --bc-error-tint: #452c32;
     --bc-success: #c3e6ca;
     --bc-success-tint: #294738;
     --bc-wait: #f0d795;
     --bc-wait-tint: #3f3826;
-    --bc-focus: #e2bf68;
+    --bc-focus: #bce5a7;
+}
+.dark {
+    @apply bc-dark-palette;
+}
+@media (scripting: none) and (prefers-color-scheme: dark) {
+    :root[data-appearance="system"] {
+        @apply bc-dark-palette;
+        background-color: var(--bc-paper);
+    }
 }
 :root, .dark {
     --background: var(--bc-paper); --foreground: var(--bc-ink);

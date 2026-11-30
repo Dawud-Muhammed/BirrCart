@@ -1,14 +1,16 @@
 # BirrCart interface redesign
 
+This report records the preceding design at `26e70f2`. The [current retail design](../design.md) follows the owner’s subsequent visual reference.
+
 BirrCart’s storefront now opens with the scheduled Studio Desk Pack, its configured price, a locally hosted studio photograph and a separate link to the product preview. Shoppers can move from a shelf to a product, build a mixed order, check delivery coverage and return to a receipt in the same bilingual shell. The owner sees the payment and the next fulfillment action together. The courier sees the assigned delivery and its available actions.
 
 ## Compare the screens
 
 | Page | Before | After |
 |---|---|---|
-| Weekly offer on a phone | [Before](screens/before/home-390-light.webp) | [After](../../tests/Browser/store.spec.ts-snapshots/home-390-light-linux.png) |
-| Weekly Planner download | [Before](screens/before/digital-390-light.webp) | [After](../../tests/Browser/store.spec.ts-snapshots/digital-390-light-linux.png) |
-| Owner order in dark mode | [Before](screens/before/owner-order-1440-dark.webp) | [After](../../tests/Browser/store.spec.ts-snapshots/owner-order-1440-dark-linux.png) |
+| Weekly offer on a phone | [Before](screens/before/home-390-light.webp) | [After](screens/after/key-pages/home-en-light-390.webp) |
+| Weekly Planner download | [Before](screens/before/digital-390-light.webp) | [After](screens/after/key-pages/digital-detail-en-light-390.webp) |
+| Owner order in dark mode | [Before](screens/before/owner-order-1440-dark.webp) | [After](screens/after/key-pages/owner-order-en-dark-1440.webp) |
 
 The [before and after gallery index](galleries.md) pairs every route across sizes, languages and themes. The [phase comparisons](screens/phases/) use the same synthetic records. The gallery rows run from English light and dark to Amharic light and dark. The columns show 390, 768 and 1440 CSS pixels. The [acceptance snapshots](../../tests/Browser/store.spec.ts-snapshots/) preserve individual captures of the three representative pages.
 

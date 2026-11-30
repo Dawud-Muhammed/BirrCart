@@ -27,6 +27,7 @@ final class Chapa
         return Cache::lock('chapa-start:'.$order->id, 20)->block(4, function () use ($order) {
             $attempt = DB::table('payment_attempts')->where('order_id', $order->id)->firstOrFail();
             abort_unless($attempt->method === 'chapa' && $attempt->status === 'pending' && ! $attempt->cancellation_requested_at, 409);
+            abort_unless(PaymentMethods::canContinue($attempt->method, $attempt->mode), 409);
             if ($attempt->payment_url) {
                 return $attempt->payment_url;
             }
@@ -58,7 +59,7 @@ final class Chapa
     public function verify(int $attemptId): void
     {
         $attempt = DB::table('payment_attempts')->where('id', $attemptId)->first();
-        if (! $attempt || $attempt->method !== 'chapa' || $attempt->status !== 'pending') {
+        if (! $attempt || $attempt->method !== 'chapa' || $attempt->status !== 'pending' || ($attempt->mode !== 'live' && ! app()->environment('testing'))) {
             return;
         }
         $order = DB::table('orders')->where('id', $attempt->order_id)->firstOrFail();

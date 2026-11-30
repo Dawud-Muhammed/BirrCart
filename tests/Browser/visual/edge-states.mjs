@@ -6,7 +6,7 @@ import { chromium, expect } from "@playwright/test";
 // Run against a local client build using intercepted Inertia documents and responses.
 // No request may reach the network. No sessions, database or payment credentials required.
 const origin = "http://birrcart-fixture.test";
-const output = "docs/ui-redesign/screens/edge-states";
+const output = process.argv[2] ?? "docs/ui-redesign/screens/edge-states";
 const manifest = JSON.parse(await readFile("public/build/manifest.json", "utf8"));
 const appFile = manifest["resources/js/app.tsx"].file;
 const cssFile = manifest["resources/css/app.css"].file;
@@ -205,9 +205,14 @@ try {
                     if (req.method() === "POST") {
                         assert.equal(id, "editor-invalid");
                         assert.equal(url.pathname, "/owner/manage/zones");
-                        const body = req.postData() || "";
-                        assert.match(body, /name_am/);
-                        assert.match(body, /fee_minor/);
+                        const contentType = req.headers()["content-type"] || "";
+                        const body = contentType.startsWith("multipart/form-data")
+                            ? Object.fromEntries(await new Response(req.postDataBuffer(), {
+                                  headers: { "Content-Type": contentType },
+                              }).formData())
+                            : req.postDataJSON();
+                        assert.ok(body.name_am);
+                        assert.equal(String(body.fee_minor), "1250");
                         invalid = true;
                         submitted++;
                         return route.fulfill({
@@ -278,14 +283,16 @@ try {
                         await expect(main.locator('form[action="/spin-and-win"]')).toHaveCount(0);
                         target = main.locator('a[href="/login"]');
                     } else if (id.startsWith("payment-")) {
-                        target = main.locator("#payment-method-heading");
                         if (id === "payment-unconfigured") {
+                            target = main.getByText(copy.disabled, { exact: false });
                             await expect(main.locator("input[type=radio]")).toHaveCount(0);
                             await expect(
                                 main.getByText(copy.disabled, { exact: false }),
                             ).toBeVisible();
-                            await expect(main.locator("button[type=submit]")).toBeDisabled();
+                            await expect(main.locator('form, input[type="email"]')).toHaveCount(0);
+                            await expect(main.locator('a[href="/cart"]').last()).toBeVisible();
                         } else {
+                            target = main.locator("#payment-method-heading");
                             await expect(main.locator("input[type=radio]")).toHaveCount(2);
                             for (const m of methods)
                                 await expect(
@@ -306,11 +313,13 @@ try {
                             .filter({ has: page.locator("input[name=name_am]") });
                         await form.locator("input[name=name]").fill(copy.draft);
                         await form.locator("input[name=name_am]").fill("የሙከራ ማድረሻ");
-                        await form.locator("input[name=fee_minor]").fill("12.50");
+                        const fee = form.locator('input[inputmode="decimal"]');
+                        await fee.fill("12.50");
                         await form.locator("button").last().click();
                         await expect(form.getByRole("alert")).toContainText(copy.retained);
                         await expect(form.locator("input[name=name]")).toHaveValue(copy.draft);
-                        await expect(form.locator("input[name=fee_minor]")).toHaveValue("12.50");
+                        await expect(fee).toHaveValue("12.50");
+                        await expect(form.locator("input[name=fee_minor]")).toHaveValue("1250");
                         await expect(form.locator("button").last()).toBeEnabled();
                         assert.equal(submitted, 1);
                         target = form.getByRole("alert");

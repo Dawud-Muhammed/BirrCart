@@ -125,10 +125,10 @@ for (const [id, url] of Object.entries({
     screen(id, url);
 screen("cart", "/cart", "bag");
 screen("checkout", "/checkout", "bag", async (page) =>
-    page.locator("select").first().selectOption({ index: 1 }),
+    page.locator("main select").first().selectOption({ index: 1 }),
 );
 screen("checkout-outside", "/checkout", "bag", async (page) =>
-    page.locator("select").first().selectOption("outside"),
+    page.locator("main select").first().selectOption("outside"),
 );
 screen("verify-email", "/email/verify", "unverified");
 screen("challenge", "/two-factor-challenge", "challenge");
@@ -191,24 +191,32 @@ async function capture(row, lang) {
         await post(page, "/language/" + lang);
         page.lastLocale = lang;
     }
+    const standaloneError = row.id.startsWith("error-");
+    const pathname = row.pathname ?? "/__visual-fixture/" + row.id;
     if (row.profile === "error") {
         const html = execFileSync("php", [fixturePath, "error", row.id.slice(6), lang], {
             encoding: "utf8",
         });
-        await page.setContent(html);
-    } else {
-        const response = await page.goto(row.pathname, { waitUntil: "domcontentloaded" });
+        await page.route("**" + pathname, (route) =>
+            route.fulfill({ status: Number(row.id.slice(6)), contentType: "text/html; charset=utf-8", body: html }),
+        );
+    } else if (!standaloneError) {
+        const response = await page.goto(pathname, { waitUntil: "domcontentloaded" });
+        if (response.status() !== 200) throw Error("Unexpected HTTP " + response.status());
         if (row.configure) await row.configure(page, lang);
-        const expected = row.id === "error-403" ? 403 : row.id === "error-404" ? 404 : 200;
-        if (response.status() !== expected) throw Error("Unexpected HTTP " + response.status());
         const actual = new URL(page.url()).pathname;
-        if (actual !== row.pathname.split("?")[0])
+        if (actual !== pathname.split("?")[0])
             throw Error("Unexpected redirect to " + actual.split("/").slice(0, 3).join("/"));
     }
-    await page.locator("h1, main, [role=main]").first().waitFor({ state: "attached" });
-    await page.evaluate(() => document.fonts.ready);
     for (const theme of themes) {
         await page.emulateMedia({ colorScheme: theme });
+        // The standalone error template reads the preferred appearance as its document loads.
+        if (standaloneError) {
+            const response = await page.goto(pathname, { waitUntil: "networkidle" });
+            if (response.status() !== Number(row.id.slice(6))) throw Error("Unexpected error-page response");
+        }
+        await page.locator("h1, main, [role=main]").first().waitFor({ state: "attached" });
+        await page.evaluate(() => document.fonts.ready);
         for (const [width, height] of widths) {
             await page.setViewportSize({ width, height });
             await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
@@ -224,7 +232,7 @@ async function capture(row, lang) {
                 title:
                     document
                         .querySelector("h1")
-                        ?.textContent?.trim()
+                        ?.innerText?.trim()
                         .slice(0, 120)
                         .replace(/BC-[A-Z0-9]{26}/g, "[sample order]") || "",
                 mode: document.documentElement.classList.contains("dark") ? "dark" : "light",

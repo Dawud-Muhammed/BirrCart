@@ -59,8 +59,7 @@ export default function Spin({
                         </div>
                         <h2>{t('Your free spin', 'የእርስዎ ነፃ ዕድል')}</h2>
                         <p>
-                            {t('Daily limit', 'በየቀኑ የሚፈቀድ')} {dailyLimit} ·{' '}
-                            {t('Account limit', 'በአካውንት የሚፈቀድ')} {lifetimeLimit}
+                            {t('Per day', 'በቀን')} {dailyLimit} / {t('Per account', 'በመለያ')} {lifetimeLimit}
                         </p>
                         {verifiedOnly && (
                             <p>
@@ -73,7 +72,7 @@ export default function Spin({
                         {minimumAge > 0 && (
                             <p>
                                 {t(
-                                    'Minimum account age in days',
+                                    'Minimum days since you joined',
                                     'የመለያ ዝቅተኛ ዕድሜ በቀናት',
                                 )}{' '}
                                 · {minimumAge}
@@ -91,7 +90,7 @@ export default function Spin({
                         )}
                         {latest && (
                             <p aria-live="polite">
-                                {t('Last result', 'የመጨረሻ ውጤት')} ·{' '}
+                                {t('Last result', 'የመጨረሻ ውጤት')} {' '}
                                 <strong>
                                     {t(latest.label, latest.label_am)}
                                 </strong>

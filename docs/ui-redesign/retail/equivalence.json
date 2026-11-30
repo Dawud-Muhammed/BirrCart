@@ -1,0 +1,27 @@
+{
+  "replacementVerification": "CSS-only no-script dark-theme fallback. Fresh page loads after the application and server renderer rebuild.",
+  "screenIDs": [
+    "home",
+    "digital-detail",
+    "cart",
+    "owner-order"
+  ],
+  "viewportPairs": 48,
+  "fullPagePairs": 48,
+  "exactViewportMatches": 46,
+  "exactFullPageMatches": 47,
+  "differentPixelCounts": {
+    "home-am-dark-768.full.jpg": 847,
+    "home-am-dark-768.png": 608,
+    "home-en-light-1440.png": 1413
+  },
+  "automatedAccessibilityScans": 16,
+  "axeViolations": 0,
+  "horizontalOverflow": 0,
+  "undersizedTargetInstances": 0,
+  "maxChannelChangeOutOf255": {
+    "home-am-dark-768.full.jpg": 60.0,
+    "home-am-dark-768.png": 53.0,
+    "home-en-light-1440.png": 91.0
+  }
+}

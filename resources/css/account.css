@@ -62,3 +62,18 @@
 .bc-store :is(.bc-identity, .bc-settings-body) [data-slot="input"][aria-invalid="true"] {
     border-color: var(--bc-error);
 }
+
+.bc-store .bc-identity {
+    padding: var(--bc-panel-inset);
+    background: var(--bc-surface);
+    border: var(--bc-border-width) solid var(--bc-rule);
+    border-radius: var(--bc-radius-card);
+}
+.bc-store .bc-account-orders .bc-account-order {
+    padding-inline: var(--bc-s3);
+    background: var(--bc-surface);
+}
+.bc-store .bc-account-order:is(:hover, :focus-visible) {
+    background: var(--bc-tint);
+}
+.bc-store .bc-reading-page p { font-size: var(--bc-text-base); }

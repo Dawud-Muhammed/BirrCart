@@ -1,0 +1,40 @@
+{
+  "fullRouteMatrix": {
+    "entry": "Home",
+    "onWire": [
+      {
+        "asset": "assets/app-B-Vi-eU7.css",
+        "sha256": "98a1382ca146c0fc67d73ecb8f2ff45afa42d19abb11eabe46459e33adee08fc"
+      },
+      {
+        "asset": "assets/app-BBHWogBi.js",
+        "sha256": "5a26a77b3165fa219231ce98a39bdf50620fdc69a7fc22358f829581bf1d56cf"
+      },
+      {
+        "asset": "assets/Home-BxSBg6In.js",
+        "sha256": "fefef1c929d8fe5c8555a7f0d01c00d045e6a041f0b85c856f016bbec93f2d0e"
+      }
+    ],
+    "playwright": "1.65.1",
+    "axe": "4.14.1"
+  },
+  "afterNoScriptThemeCorrection": {
+    "entry": "Home",
+    "onWire": [
+      {
+        "asset": "assets/app-BGJRaldT.css",
+        "sha256": "73702d1c2167829a8aa54dddaa9770640216d9358a8be23107c3c8338ce11dfb"
+      },
+      {
+        "asset": "assets/app-BBHWogBi.js",
+        "sha256": "5a26a77b3165fa219231ce98a39bdf50620fdc69a7fc22358f829581bf1d56cf"
+      },
+      {
+        "asset": "assets/Home-BxSBg6In.js",
+        "sha256": "fefef1c929d8fe5c8555a7f0d01c00d045e6a041f0b85c856f016bbec93f2d0e"
+      }
+    ],
+    "playwright": "1.65.1",
+    "axe": "4.14.1"
+  }
+}

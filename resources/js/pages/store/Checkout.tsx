@@ -10,9 +10,10 @@ interface CheckoutProps {
     zones: Zone[];
     methods: PaymentMethod[];
     checkout_token: string;
+    has_reward: boolean;
 }
 type QuoteState = { key: string; cart: CartQuote; error: string };
-export default function Checkout({ cart, zones, methods, checkout_token }: CheckoutProps) {
+export default function Checkout({ cart, zones, methods, checkout_token, has_reward }: CheckoutProps) {
     const { t, money, user, lang } = useStore();
     const form = useForm({
         checkout_token,
@@ -96,6 +97,11 @@ export default function Checkout({ cart, zones, methods, checkout_token }: Check
             cart.requires_delivery && (!data.zone_id || outside || waiting || Boolean(quote.error));
     const noPaymentDue =
         !deliveryPending && !waiting && !outside && !quote.error && quote.cart.total_minor === 0;
+    const unavailable = methods.length === 0 && cart.subtotal_minor > 0 && !has_reward;
+    const unavailableMessage = t(
+        "No payment method is currently available. Your items are still in your cart.",
+        "ለጊዜው የክፍያ ዘዴ የለም። የመረጧቸው ዕቃዎች በጋሪዎ ውስጥ ናቸው።",
+    );
     const canOrder =
         cart.items.length > 0 &&
         !waiting &&
@@ -142,6 +148,10 @@ export default function Checkout({ cart, zones, methods, checkout_token }: Check
                             {t("Shop", "ሱቅ")}
                         </Link>
                     </EmptyState>
+                ) : unavailable ? (
+                    <EmptyState action={<Link className="bc-button" href="/cart">{t("Return to cart", "ወደ ጋሪ ይመለሱ")}</Link>}>
+                        {unavailableMessage}
+                    </EmptyState>
                 ) : (
                     <form
                         className="bc-order-layout"
@@ -157,7 +167,12 @@ export default function Checkout({ cart, zones, methods, checkout_token }: Check
                             form.post("/checkout", { preserveScroll: true });
                         }}
                     >
-                        <div className="bc-stack">
+                        <div className="bc-stack bc-checkout-details">
+                                {!noPaymentDue && !methods.length && (
+                                    <p className="bc-notice">
+                                        {unavailableMessage}
+                                    </p>
+                                )}
                             <section className="bc-panel bc-form">
                                 <h2>{t("Contact details", "የመገናኛ መረጃ")}</h2>
                                 {!user && (
@@ -284,10 +299,10 @@ export default function Checkout({ cart, zones, methods, checkout_token }: Check
                             )}
                             {cart.requires_service && (
                                 <section className="bc-panel bc-form">
-                                    <h2>{t("Service brief", "የአገልግሎት መግለጫ")}</h2>
+                                    <h2>{t("Your project", "የአገልግሎት መግለጫ")}</h2>
                                     <label className="bc-field">
                                         {t(
-                                            "Describe your project and required deliverables",
+                                            "What would you like us to make?",
                                             "ፕሮጀክትዎንና የሚጠብቁትን ውጤት ይግለጹ",
                                         )}
                                         <textarea
@@ -309,15 +324,15 @@ export default function Checkout({ cart, zones, methods, checkout_token }: Check
                                     </label>
                                 </section>
                             )}
-                            <section className="bc-panel">
+                            {(noPaymentDue || methods.length > 0 || errors.method) && <section className="bc-panel">
                                 <h2 id="payment-method-heading">
                                     {t("Payment method", "የክፍያ ዘዴ")}
                                 </h2>
                                 {noPaymentDue ? (
                                     <p className="bc-notice">
                                         {t(
-                                            "Your reward covers the full total. No payment is due.",
-                                            "ሽልማትዎ ሙሉ ድምሩን ሸፍኗል። ክፍያ አያስፈልግም።",
+                                            "No payment is due.",
+                                            "ክፍያ አያስፈልግም።",
                                         )}
                                     </p>
                                 ) : (
@@ -338,22 +353,15 @@ export default function Checkout({ cart, zones, methods, checkout_token }: Check
                                                 />
                                                 <span>
                                                     <b>{t(m.label, m.label_am)}</b>
-                                                    <small>{m.instructions}</small>
+                                                    {m.id === "manual" && m.instructions && <small>{m.instructions}</small>}
+                                                    {m.id === "manual" && <small>{t("Send your transfer reference after placing the order. The store will check your payment.", "ከዘዙ በኋላ የዝውውር ቁጥርዎን ይላኩ። ሱቁ ክፍያዎን ያረጋግጣል።")}</small>}
                                                 </span>
                                             </label>
                                         ))}
                                     </fieldset>
                                 )}
-                                {!noPaymentDue && !methods.length && (
-                                    <p className="bc-notice">
-                                        {t(
-                                            "No payment method is currently available. Your cart is saved in this session.",
-                                            "ለጊዜው የክፍያ ዘዴ የለም። ጋሪዎ በዚህ ክፍለ ጊዜ ተቀምጧል።",
-                                        )}
-                                    </p>
-                                )}
                                 {issue("method")}
-                            </section>
+                            </section>}
                         </div>
                         <div className="bc-stack">
                             <OrderSummary values={quote.cart} deliveryPending={deliveryPending}>
@@ -370,7 +378,7 @@ export default function Checkout({ cart, zones, methods, checkout_token }: Check
                                         ))}
                                     </ul>
                                 </details>
-                                <label className="bc-field">
+                                {has_reward && <label className="bc-field">
                                     {t("Reward code (optional)", "የሽልማት ኮድ (አማራጭ)")}
                                     <input
                                         spellCheck={false}
@@ -386,7 +394,7 @@ export default function Checkout({ cart, zones, methods, checkout_token }: Check
                                         onChange={(e) => setData("reward_code", e.target.value)}
                                     />
                                     {issue("reward_code")}
-                                </label>
+                                </label>}
                                 <div aria-live="polite">
                                     {waiting && !outside && (
                                         <p className="bc-small">

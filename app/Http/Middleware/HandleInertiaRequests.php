@@ -43,6 +43,7 @@ class HandleInertiaRequests extends Middleware
             'name' => config('app.name'),
             'locale' => app()->getLocale(),
             'cartCount' => fn () => array_sum($request->session()->get('cart', [])),
+            'affiliateEnabled' => (bool) $settings->affiliate_enabled,
             'spinEnabled' => (bool) ($settings->spin_enabled && $settings->rules_approved_at && $settings->rewards_approved_at),
             'staging' => app()->environment('local', 'staging'),
             'support' => ['whatsapp' => $settings->whatsapp_url ?: config('store.whatsapp'), 'telegram' => $settings->telegram_url ?: config('store.telegram')],

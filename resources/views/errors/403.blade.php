@@ -1,1 +1,1 @@
-@include('errors.store', ['code' => 403, 'en' => 'Access restricted', 'am' => 'መዳረሻ ተገድቧል', 'hint' => 'Sign in with the account that owns this record.', 'hintAm' => 'በትክክለኛው መለያ ይግቡ።'])
+@include('errors.store', ['code' => 403, 'en' => 'You can’t open this page', 'am' => 'ይህን ገጽ መክፈት አይችሉም', 'hint' => 'Check that you’re signed in with the right account.', 'hintAm' => 'በትክክለኛው መለያ ይግቡ።'])

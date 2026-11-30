@@ -13,7 +13,6 @@ export default function Appearance() {
             <h1 className="bc-settings-title">{msg("Appearance settings")}</h1>
 
             <div className="space-y-6">
-                <p>{msg("Update the appearance settings for your account")}</p>
                 <AppearanceTabs />
             </div>
         </>

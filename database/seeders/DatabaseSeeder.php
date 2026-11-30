@@ -11,6 +11,6 @@ class DatabaseSeeder extends Seeder
         if (! app()->environment('local', 'testing', 'staging')) {
             throw new \RuntimeException('Demo inventory requires a local, testing or staging environment.');
         }
-        $this->call([StoreDemoSeeder::class, ProgramDemoSeeder::class]);
+        $this->call([StoreDemoSeeder::class, CatalogImageSeeder::class, ProgramDemoSeeder::class]);
     }
 }

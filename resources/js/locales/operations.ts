@@ -2,6 +2,8 @@ import { useStore } from "@/components/store/StoreLayout";
 
 const amharic: Record<string, string> = {
     "Store overview": "የሱቁ አጠቃላይ እይታ",
+    "Task number": "የሥራ ቁጥር",
+    "Task group": "የሥራ ምድብ",
     Overview: "አጠቃላይ እይታ",
     "Sales reports": "የሽያጭ ሪፖርቶች",
     "Catalog & stock": "ካታሎግና ክምችት",
@@ -76,16 +78,16 @@ const amharic: Record<string, string> = {
     "Update record": "መዝገቡን ያስተካክሉ",
     "New record": "አዲስ መዝገብ",
     "Close editor": "ማስተካከያውን ይዝጉ",
-    "Search records": "መዝገቦችን ይፈልጉ",
+    "Search this list": "መዝገቦችን ይፈልጉ",
     "Filter by status": "በሁኔታ ይለዩ",
     "All statuses": "ሁሉም ሁኔታዎች",
     "Apply search and filters": "ፍለጋና ማጣሪያን ይተግብሩ",
     "Replace file": "ፋይሉን ይተኩ",
     Review: "ይገምግሙ",
     "Edit record": "መዝገቡን ያርትዑ",
-    "Retry job": "ሥራውን ደግመው ያስኪዱ",
+    "Retry task": "ሥራውን ደግመው ያስኪዱ",
     "No matching records": "የሚዛመድ መዝገብ የለም",
-    "Change your search or filter.": "የፍለጋ ቃሉን ወይም ማጣሪያውን ይቀይሩ።",
+    "Try another search or clear the filters.": "የፍለጋ ቃሉን ወይም ማጣሪያውን ይቀይሩ።",
     "Records will appear here as the store is used.": "ሱቁ ሥራ ላይ ሲውል መዝገቦች እዚህ ይታያሉ።",
     "Add an individual item to a bundle or edit its quantity.": "ወደ ጥቅሉ ምርት ያክሉ ወይም መጠኑን ይቀይሩ።",
     "Upload a file for a digital product or replace an active version.":
@@ -94,10 +96,9 @@ const amharic: Record<string, string> = {
         "ብቁ ገቢን ያጽድቁ፣ የተጠናቀቀ ዝውውር ይመዝግቡ ወይም በተመላሽ ክፍያ ምክንያት የተደረገውን ማስተካከያ ይመልከቱ።",
     "Grant delivery access to an existing verified account. Revoking access removes its active assignments.":
         "ለተረጋገጠ ነባር መለያ የማድረሻ ፈቃድ ይስጡ። ፈቃዱን ሲሰርዙ የመለያው ንቁ ምደባዎች ይነሳሉ።",
-    "Review reward issuance, expiry and redeemed orders.":
+    "See who received a reward, when it expires, and which order used it.":
         "የተሰጡ ሽልማቶችን፣ ማብቂያ ጊዜያቸውንና የዋሉባቸውን ትዕዛዞች ይመልከቱ።",
-    "Retry a failed queued operation after correcting its underlying issue.":
-        "ችግሩን ካስተካከሉ በኋላ ያልተሳካውን ሥራ ዳግም ያስኪዱ።",
+    "After fixing the problem, retry the task.": "ችግሩን ካስተካከሉ በኋላ ሥራውን እንደገና ያስጀምሩ።",
     Details: "ዝርዝር",
     Price: "ዋጋ",
     "Delivery fee": "የማድረሻ ክፍያ",
@@ -147,7 +148,7 @@ const amharic: Record<string, string> = {
     inactive: "የቦዘነ",
     "Name in English": "ስም በእንግሊዝኛ",
     "Name in Amharic": "ስም በአማርኛ",
-    "URL slug": "የድረ ገጽ አጭር መለያ",
+    "Product link name": "በምርቱ አገናኝ ላይ የሚታይ ስም",
     Type: "ዓይነት",
     physical: "የሚደርስ ዕቃ",
     digital: "ዲጂታል",
@@ -157,7 +158,7 @@ const amharic: Record<string, string> = {
     "Available physical units": "ያሉ የዕቃ ብዛት",
     "Description in English": "መግለጫ በእንግሊዝኛ",
     "Description in Amharic": "መግለጫ በአማርኛ",
-    "Image URL or /images/ path": "የምስል አገናኝ ወይም /images/ መስመር",
+    "Product image link": "የምርት ምስል አገናኝ",
     Bundle: "ጥቅል",
     "Included product": "የተካተተ ምርት",
     "Quantity (0 removes this item)": "ብዛት (0 ምርቱን ያስወግዳል)",
@@ -185,7 +186,7 @@ const amharic: Record<string, string> = {
     "product offer": "የምርት ቅናሽ",
     none: "የለም",
     None: "የለም",
-    "Probability in basis points (100 = 1%)": "ዕድል በመቶኛ ነጥብ (100 = 1%)",
+    "Chance of winning (%)": "የማሸነፍ ዕድል (%)",
     "Discount (ETB)": "ቅናሽ (ብር)",
     "Eligible product for product offers": "ለሽልማቱ የሚመረጥ ምርት",
     "Valid days": "የሚያገለግልባቸው ቀናት",
@@ -208,7 +209,7 @@ const amharic: Record<string, string> = {
     "Telegram link (https://t.me/…)": "የቴሌግራም አገናኝ (https://t.me/…)",
     "Affiliate terms": "የአጋርነት ውሎች",
     "Accept applications and referrals": "ማመልከቻዎችንና ሪፈራሎችን ይቀበሉ",
-    "Commission basis points (500 = 5%)": "የኮሚሽን መጠን በመቶኛ ነጥብ (500 = 5%)",
+    "Commission (%)": "ኮሚሽን (%)",
     "Referral duration in days": "የሪፈራል ጊዜ በቀን",
     "Days before payout": "ክፍያ እስኪፈጸም ያሉ ቀናት",
     "Eligible product types": "ብቁ የምርት ዓይነቶች",
@@ -236,7 +237,25 @@ const amharic: Record<string, string> = {
     "requirements in Amharic": "መስፈርቶች በአማርኛ",
 };
 
+const plainEnglish: Record<string, string> = {
+    chapa: "Chapa",
+    manual: "Bank transfer",
+    sandbox: "Test payment",
+    reward: "Store reward",
+    test: "Test",
+    demo: "Test",
+    live: "Live",
+    store: "Covered by the store",
+    "Commission ledger": "Commissions",
+    "Operational metrics": "Store activity",
+    "provider unavailable": "The payment service is unavailable.",
+    "transaction mismatch": "The payment details do not match this order.",
+    "initialization unconfirmed": "Payment could not be started.",
+    "provider reports failure": "The payment service reports that payment failed.",
+    "provider cancellation pending": "Waiting for the payment service to confirm cancellation.",
+};
+
 export function useOperationalCopy() {
     const { lang } = useStore();
-    return (label: string) => (lang === "am" ? (amharic[label] ?? label) : label);
+    return (label: string) => ((lang === "am" ? amharic[label] : plainEnglish[label]) ?? label);
 }

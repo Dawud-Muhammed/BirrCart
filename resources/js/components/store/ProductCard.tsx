@@ -1,5 +1,11 @@
 import { Link, useForm } from '@inertiajs/react';
-import { BriefcaseBusiness, Download, Layers3, Package, ShoppingBag } from 'lucide-react';
+import {
+    BriefcaseBusiness,
+    Download,
+    Layers3,
+    Package,
+    ShoppingBag,
+} from 'lucide-react';
 import { useState } from 'react';
 import { useStore } from './StoreLayout';
 import { Price } from './system';
@@ -21,13 +27,32 @@ export function Kind({ kind }: { kind: Product['kind'] }) {
         </span>
     );
 }
+const catalogArt = new Set([
+    'studio-notebook',
+    'studio-desk-pack',
+    'weekly-planner',
+    'application-log',
+    'study-plan',
+    'content-calendar',
+    'client-brief',
+    'stock-worksheet',
+    'brand-starter-session',
+    'poster-design',
+    'social-media-plan',
+    'short-video-edit',
+    'content-writing',
+    'website-design-review',
+    'product-catalogue-layout',
+    'campaign-planning',
+]);
+
 export function ProductImage({
     product,
     priority = false,
     decorative = false,
     sizes,
 }: {
-    product: Pick<Product, 'image' | 'name' | 'name_am'>;
+    product: Pick<Product, 'image' | 'name' | 'name_am'> & { slug?: string };
     priority?: boolean;
     decorative?: boolean;
     sizes?: string;
@@ -35,47 +60,45 @@ export function ProductImage({
     const { t } = useStore();
     if (!product.image)
         return (
-            <div className="bc-no-image" aria-hidden={decorative || undefined} role={decorative ? undefined : 'img'} aria-label={decorative ? undefined : t('Image unavailable', 'ምስል የለም')}>
+            <div
+                className="bc-no-image"
+                aria-hidden={decorative || undefined}
+                role={decorative ? undefined : 'img'}
+                aria-label={
+                    decorative ? undefined : t('Image unavailable', 'ምስል የለም')
+                }
+            >
                 <Package aria-hidden="true" />
             </div>
         );
-    const hero = product.image === '/images/store/studio-desk-pack.webp';
-    const sample =
-        /^\/images\/store\/(studio-desk-pack|studio-notebook|brand-studio|weekly-planner|application-log|study-plan|content-calendar|client-brief|stock-worksheet)\.webp$/.test(
-            product.image,
-        );
-    const thumb = product.image.replace(/\.webp$/, '-thumb.webp');
-    const originalWidth = hero
-        ? 1440
-        : ['studio-notebook', 'brand-studio'].some((s) =>
-                product.image?.endsWith('/' + s + '.webp'),
-            )
-          ? 900
-          : 800;
-    const sourceSet = sample
-        ? [
-              thumb + ' 420w',
-              ...(hero ? ['/images/store/studio-desk-pack-small.webp 840w'] : []),
-              product.image + ' ' + originalWidth + 'w',
-          ].join(', ')
-        : undefined;
+    const image =
+        product.image === '/images/store/brand-studio.webp' &&
+        product.slug &&
+        catalogArt.has(product.slug)
+            ? '/images/store/' + product.slug + '.webp'
+            : product.image;
+    const key = /^\/images\/store\/([a-z0-9-]+)\.webp$/.exec(image)?.[1];
+    const responsive = key !== undefined && catalogArt.has(key);
+    const thumb = image.replace(/\.webp$/, '-thumb.webp');
     return (
         <img
-            src={sample && !priority ? thumb : product.image}
-            srcSet={sourceSet}
+            src={responsive && !priority ? thumb : image}
+            srcSet={
+                responsive ? thumb + ' 360w, ' + image + ' 960w' : undefined
+            }
             sizes={
-                sizes ??
-                (sample
-                    ? priority
-                        ? '(max-width: 650px) 100vw, 55vw'
-                        : '(max-width: 840px) 46vw, 31vw'
-                    : undefined)
+                responsive
+                    ? (sizes ??
+                      (priority
+                          ? '(min-width: 48rem) 50vw, 100vw'
+                          : '(min-width: 70rem) 18vw, (min-width: 48rem) 25vw, 45vw'))
+                    : undefined
             }
             alt={decorative ? '' : t(product.name, product.name_am)}
             loading={priority ? 'eager' : 'lazy'}
             fetchPriority={priority ? 'high' : undefined}
-            width={sample ? originalWidth : 800}
-            height={hero ? 960 : sample ? originalWidth * 0.75 : 600}
+            width={960}
+            height={720}
         />
     );
 }
@@ -93,20 +116,29 @@ export function ProductPrice({ product }: { product: Product }) {
 }
 export function ProductCard({ product }: { product: Product }) {
     const { t } = useStore();
+    const saved = product.price_minor - product.selling_minor;
+    const percent =
+        product.price_minor > 0
+            ? Math.floor((saved * 100) / product.price_minor)
+            : 0;
     return (
         <article className="bc-product-card">
             <Link href={'/products/' + product.slug}>
                 <div className="bc-cover">
                     <ProductImage product={product} decorative />
-                    {product.price_minor > product.selling_minor && (
-                        <span className="bc-offer-chip">{t('On offer', 'በቅናሽ')}</span>
-                    )}
                 </div>
                 <div className="bc-cover-caption">
+                    {saved > 0 && (
+                        <span className="bc-offer-chip">
+                            {percent > 0
+                                ? t(percent + '% off', percent + '% ቅናሽ')
+                                : t('On offer', 'በቅናሽ')}
+                        </span>
+                    )}
+                    <ProductPrice product={product} />
                     <h3>{t(product.name, product.name_am)}</h3>
                     <div className="bc-cover-meta">
                         <Kind kind={product.kind} />
-                        <ProductPrice product={product} />
                     </div>
                 </div>
             </Link>
@@ -145,7 +177,10 @@ export function AddToCart({ product }: { product: Product }) {
             <div aria-live="polite">
                 {added && (
                     <Link className="bc-text-link" href="/cart">
-                        {t('Added to cart. View cart', 'ወደ ጋሪ ተጨምሯል። ጋሪዎን ይመልከቱ')}
+                        {t(
+                            'Added to cart. View cart',
+                            'ወደ ጋሪ ተጨምሯል። ጋሪዎን ይመልከቱ',
+                        )}
                     </Link>
                 )}
                 {Object.values(form.errors).map((s) => (
@@ -158,7 +193,8 @@ export function AddToCart({ product }: { product: Product }) {
     );
 }
 export function EarnLink() {
-    const { t } = useStore();
+    const { t, affiliateEnabled } = useStore();
+    if (!affiliateEnabled) return null;
     return (
         <Link className="bc-earn" href="/affiliate-program">
             {t('Earn with ብር Cart', 'ከብር Cart ጋር ይሥሩ')}

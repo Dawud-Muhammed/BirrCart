@@ -6,44 +6,47 @@ The featured pack pairs one physical Studio Notes notebook with the three-page W
 
 | Screen         | Main action                                                  | Phone layout                                                 | Wide layout                                                                            |
 | -------------- | ------------------------------------------------------------ | ------------------------------------------------------------ | -------------------------------------------------------------------------------------- |
-| Home           | Open the owner’s scheduled featured pack                     | Full-width pack photograph above its price and purchase link | Paper panel alongside the photograph, followed by catalog shortcuts and featured items |
+| Home           | Open the owner’s scheduled featured pack                     | Pack name, price and action next to a mobile product crop | Wide product image, department circles and a deduplicated offer shelf |
 | Digital detail | Inspect the format and included file names, then add to cart | Product artwork followed by the price and file details       | Product artwork and purchase information in adjacent columns                           |
 | Owner order    | Inspect payment, review evidence and assign delivery         | Stacked forms and history                                    | Summary, review and assignment controls in the owner workspace                         |
 
 ## Tokens
 
-The storefront declarations live in `resources/css/store.css`. Color and appearance follow the shared `appearance` cookie and local preference. All theme choices use the same semantic tokens.
+The reference image uses a narrow dark-green top strip, white navigation, a prominent search field, compact sans-serif type, green buttons, round category images and red discount labels. BirrCart uses its own products, prices and artwork. A dark palette uses the same visual hierarchy. The shared roles live in `resources/css/tokens.css`.
 
-| Role             | Light     | Dark      |
-| ---------------- | --------- | --------- |
-| Page             | `#f9f8f3` | `#161c18` |
-| Panel            | `#fffefa` | `#1e2820` |
-| Text             | `#202a23` | `#f1f1e8` |
-| Secondary text   | `#526255` | `#b6c5b6` |
-| Primary action   | `#194c36` | `#afdab6` |
-| Text on primary  | `#fffdf4` | `#142c1e` |
-| Gold accent text | `#835b10` | `#e8c47b` |
+| Role | Light | Dark |
+|---|---|---|
+| Page | `#ffffff` | `#101712` |
+| Panel | `#ffffff` | `#1a241d` |
+| Text | `#161b18` | `#f2f5ee` |
+| Secondary text | `#515b55` | `#bec9bd` |
+| Primary action | `#086735` | `#94dc9e` |
+| Text on primary | `#ffffff` | `#0d301b` |
+| Sale badge | `#b12422` | `#ffaaa0` |
 
-DM Sans is the interface face. DM Serif Text is used for the wordmark and display titles. Noto Sans Ethiopic supplies Ethiopic characters. The interface sizes text in rem units. The drawer traps keyboard focus and restores it to the trigger through Radix Dialog. Physical fees, sale prices and totals come from Laravel. Delivery and payment timelines are displayed in Africa/Addis_Ababa.
+DM Sans supplies the interface, wordmark and headings, with Noto Sans Ethiopic for Amharic. The bitmap does not identify the original typeface. These self-hosted faces match its compact sans-serif appearance across both scripts. Hover and keyboard focus highlight actions, card images and headings. Reduced-motion preferences suppress decorative movement. Catalog prices, delivery fees and payment statuses come from the application. [Current screenshots and browser checks](ui-redesign/retail/)
 
 ## Assets
 
-| Files                                                                            | Origin and terms                                                                                                                                                                                                                                                                   |
-| -------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `public/fonts/store/dm-sans.woff2`, `dm-serif.woff2`, `noto-sans-ethiopic.woff2` | Fontsource subset distributions of DM Sans, DM Serif Text and Noto Sans Ethiopic. SIL Open Font License 1.1 notices accompany the files.                                                                                                                                           |
-| `public/images/store/studio-desk-pack.webp` and the small responsive rendition   | Original synthetic product photograph, generated using the built-in OpenAI image-generation tool. Brief: overhead editorial still life on mustard, a forest-green clothbound Studio Notes notebook, a printed weekly planner, brass clip and cream pencil in late-afternoon light. |
-| `public/images/store/studio-notebook.webp`                                       | Original synthetic product photograph, generated with the same tool. Brief: a single forest-green clothbound A5 notebook on terracotta under directional studio light with a gold stamped cover.                                                                                   |
-| `public/images/store/brand-studio.webp`                                          | Original synthetic service portfolio illustration generated with the same tool. Brief: geometric brand specimen sheets and rust, cream and ochre stationery on a warm peach surface.                                                                                               |
-| Six remaining WebP covers and six PDFs under `database/demo`                     | Original sample artwork and worksheets made for this repository. The PDFs use Liberation Sans, distributed under SIL OFL. The seeded copies are in private storage. All six downloads contain functional print-ready worksheets in English.                                        |
-| Icons                                                                            | Lucide, ISC license distributed with `lucide-react`. The four-petal BirrCart mark is original project artwork.                                                                                                                                                                     |
+| Files | Origin and use |
+| --- | --- |
+| `public/fonts/store/*.woff2` | Self-hosted font subsets. The respective font licenses are included in the same directory. |
+| `public/images/store/studio-pack-hero-*`, `studio-pack-mobile-*` and `studio-desk-pack*.webp` | Original BirrCart product mockup of Studio Notes and a printable weekly plan, generated specifically for this catalog. The desktop crop leaves space for a live heading. The phone crop shows both items. |
+| `studio-notebook`, `weekly-planner`, `application-log`, `study-plan`, `content-calendar`, `stock-worksheet`, `client-brief` | Original BirrCart product and document-cover mockups. Each has a 960 × 720 WebP plus a 360 × 270 thumbnail. The six paid files continue to use private storage. |
+| `brand-starter-session`, `poster-design`, `social-media-plan`, `short-video-edit`, `content-writing`, `website-design-review`, `product-catalogue-layout`, `campaign-planning` | Eight original commissioned-style concept images generated for the BirrCart catalog, each showing an example of that service's deliverable. |
+| Earlier editorial and shared-service artwork | Source attribution and historic use are recorded in the [redesign asset register](ui-redesign/asset-licenses.md). |
 
-Font distributions and project source terms can be checked in the [DM Sans repository directory](https://github.com/google/fonts/tree/main/ofl/dmsans), [DM Serif Text directory](https://github.com/google/fonts/tree/main/ofl/dmseriftext), [Noto Sans Ethiopic directory](https://github.com/google/fonts/tree/main/ofl/notosansethiopic) and [Liberation Fonts repository](https://github.com/liberationfonts/liberation-fonts).
+The current stationery and service images were generated with OpenAI ImageGen and encoded locally. They are product mockups and visual examples. Physical stock photography and actual client portfolio work can be supplied through the merchant catalog. Customer-uploaded or merchant-selected image URLs take priority. The reference screenshot provided layout and photographic direction.
+
+The default local seed supplies the branded images. To refresh artwork on existing catalog rows, run `php artisan db:seed --class=CatalogImageSeeder` against the intended store. This image-only seeder preserves stock, pricing and configured merchant images. It fills missing images on the 16 known slugs and replaces the previous stock service image with the product's own artwork.
 
 ## Checks
 
+The current retail audit covers English and Amharic across phone, tablet and desktop. A separate browser run checked eight edge cases, including unavailable payments, a sold-out item and a rejected delivery-area edit that retains the entered fee in birr. Each case passed in both languages and themes at all three widths. [Current audit and gallery](ui-redesign/retail/)
+
 `tests/Feature/StorefrontTest.php` exercises scheduled content, price eligibility, Amharic search, category and type filtering, hidden products, canonical URLs, bundle details, private file metadata, language persistence, sitemap controls and per-page query ceilings. The homepage ceiling is ten statements, the catalog ceiling eight and digital detail six in the isolated PostgreSQL test environment. A clean local or staging seed creates synthetic data only. The seed rejects production.
 
-### Storefront accessibility
+### Earlier storefront accessibility measurements
 
 On 30 November 2026, Chromium checks covered the seeded homepage and Weekly Planner at 320×700, 390×844, 768×1024, 1024×768 and 1440×900 CSS pixels. Each page was checked in light and dark mode with reduced motion enabled. Axe reported zero violations for the tested WCAG A/AA rules, including text contrast and visible labels matching accessible names. Each page fit the viewport without horizontal scrolling. In both themes, the first Tab exposed the skip link with a 3 px solid focus ring and Enter moved focus to the main landmark. Playwright also exercises the mobile menu using Enter and Escape and verifies that closing it returns focus to its trigger.
 
@@ -53,7 +56,7 @@ Orca running against Chromium’s Linux accessibility tree announced “Skip to 
 
 A separate local Firefox 159 run opened the catalog and Weekly Planner, added and removed the planner, checked the 390-pixel product and cart layout and 320-pixel cart reflow, and exercised mobile menu, Escape and focus return. The repeatable visual regression gate runs in Chromium.
 
-### Mobile transfer and rendering
+### Earlier mobile transfer and rendering measurements
 
 The page-weight tests in `tests/Browser/budgets.spec.ts` use a fresh 390×844 Chromium context with the cache disabled. They count navigation and resource timing entries for the initial viewport, including HTML, scripts, images and fonts. Independent runs measured three cold loads per route with 120 ms added latency, 1.6 Mbit/s downstream and 0.8 Mbit/s upstream. The PHP development server served production assets without transfer compression. The read-only deployment container used Caddy compression and server rendering.
 
@@ -64,4 +67,4 @@ The page-weight tests in `tests/Browser/budgets.spec.ts` use a fresh 390×844 Ch
 
 Container LCP ranged from 1.54 to 2.04 s on the homepage and 1.09 to 1.23 s on Weekly Planner. The field targets at the 75th percentile are LCP ≤ 2.5 s, INP ≤ 200 ms and CLS ≤ 0.1. Production traffic is required to assess field percentiles, including INP.
 
-The seeder provides one notebook, six digital worksheets, eight bookable service packages and one physical-plus-digital pack. A smoke journey adds the pack, chooses Bole delivery and confirms a 625 ETB demo order (540 ETB for the pack and 85 ETB delivery). One verified payment unlocks the planner immediately while delivery remains pending. Real delivery coverage, merchant verification and business policies require separate production approval.
+The seeder provides one notebook, six digital worksheets, eight service packages and one physical-plus-digital pack. The automated purchase test uses an isolated database to check that a verified payment unlocks the planner while notebook delivery remains pending. The storefront offers payment once the merchant configures a live method. [Payment setup](payments.md)

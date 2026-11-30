@@ -1,6 +1,6 @@
 # Launch checklist
 
-The working installation runs on the owner’s PC with synthetic Addis Ababa inventory, a private test mailbox and simulated payment. GitHub holds the application on the development branch. The connected Vercel team is on Hobby. Public staging and production URLs, hosted recovery measurements and live payment settlement remain open.
+The working installation runs on the owner’s PC with the seeded Addis Ababa catalog and a private development mailbox. The customer checkout offers only configured live payment methods. Automated tests use isolated payment fixtures. GitHub holds the application on the development branch. The connected Vercel team is on Hobby. Public staging and production URLs, hosted recovery measurements and live payment settlement remain open.
 
 ## Acceptance evidence
 

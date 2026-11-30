@@ -1,3 +1,4 @@
+import { HundredthsInput } from "@/components/commerce/HundredthsInput";
 import { FormField } from "@/components/store/Fields";
 import { useOperationalCopy } from "@/locales/operations";
 import { useStore } from "@/components/store/StoreLayout";
@@ -12,7 +13,7 @@ export interface Option {
 interface Field {
     key: string;
     label: string;
-    type?: "text" | "long" | "number" | "money" | "date" | "check" | "select" | "file" | "url";
+    type?: "text" | "long" | "number" | "money" | "percent" | "date" | "check" | "select" | "file" | "url";
     choices?: { key: string; label: string }[];
     optional?: boolean;
     initial?: string;
@@ -66,7 +67,7 @@ function catalogFields(section: string, options: Option[], previous: Row): Field
         case "products":
             return [
                 ...names,
-                text("slug", "URL slug"),
+                text("slug", "Product link name"),
                 choice("kind", "Type", ["physical", "digital", "service", "bundle"]),
                 text("category", "Category"),
                 amount("price_minor", "Regular price"),
@@ -83,7 +84,7 @@ function catalogFields(section: string, options: Option[], previous: Row): Field
                     type: "long",
                     optional: true,
                 },
-                text("image", "Image URL or /images/ path", true),
+                text("image", "Product image link", true),
                 active,
                 ...[
                     "format",
@@ -154,7 +155,7 @@ function catalogFields(section: string, options: Option[], previous: Row): Field
             return [
                 ...names,
                 choice("kind", "Reward type", ["discount", "product_offer", "none"]),
-                num("weight", "Probability in basis points (100 = 1%)", "1000"),
+                { key: "weight", label: "Chance of winning (%)", type: "percent", initial: "1000" },
                 { ...amount("value_minor", "Discount"), optional: true },
                 product(options, "Eligible product for product offers", "product_id", true),
                 num("valid_days", "Valid days", "7"),
@@ -229,15 +230,13 @@ function fieldInput(f: Field, v: Cell | undefined, word: (label: string) => stri
         input = (
             <input {...common} type="datetime-local" defaultValue={dateValue(String(fallback))} />
         );
-    else if (f.type === "money")
+    else if (f.type === "money" || f.type === "percent")
         input = (
-            <input
-                {...common}
-                type="text"
-                inputMode="decimal"
-                pattern="[0-9]+([.][0-9]{1,2})?"
-                placeholder="0.00"
-                defaultValue={v == null ? "" : (Number(v) / 100).toFixed(2)}
+            <HundredthsInput
+                key={String(fallback)}
+                name={f.key}
+                initial={fallback === "" ? undefined : Number(fallback)}
+                required={!f.optional}
             />
         );
     else if (f.type === "file")
@@ -290,16 +289,6 @@ export function Editor({
             url={"/owner/manage/" + section}
             onSaved={onSaved}
             submitText={word(section === "files" ? "Save private file" : "Save changes")}
-            transform={(form) => {
-                for (const f of specs.filter((f) => f.type === "money")) {
-                    const amount = form.get(f.key);
-                    const val = typeof amount === "string" ? amount.trim() : "";
-                    if (val) {
-                        const [whole, part = ""] = val.split(".");
-                        form.set(f.key, String(Number(whole + part.padEnd(2, "0"))));
-                    }
-                }
-            }}
         >
             {row.id && <input type="hidden" name="id" value={String(row.id)} />}
             {row.version && <input type="hidden" name="version" value={String(row.version)} />}
@@ -378,7 +367,7 @@ export function SettingsForm({
                     s.affiliate_enabled,
                 )}
                 {inputFor(
-                    num("commission_bps", "Commission basis points (500 = 5%)"),
+                    { key: "commission_bps", label: "Commission (%)", type: "percent" },
                     s.commission_bps,
                 )}
                 {inputFor(num("referral_days", "Referral duration in days"), s.referral_days)}

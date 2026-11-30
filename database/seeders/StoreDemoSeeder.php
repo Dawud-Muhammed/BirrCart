@@ -66,7 +66,7 @@ final class StoreDemoSeeder extends Seeder
                 $serviceIds[] = $this->add(Str::slug($name), $name, $am, 'service', $category, $price, $desc, $descAm, [
                     'deliverables' => $desc, 'deliverables_am' => $descAm, 'turnaround' => '3 business days after the brief is accepted', 'turnaround_am' => 'መግለጫው ከተቀበለ በኋላ በ3 የሥራ ቀናት',
                     'revisions' => 'One revision', 'revisions_am' => 'አንድ ማሻሻያ', 'requirements' => 'Share your business name, audience, goal and any existing material.', 'requirements_am' => 'የንግድዎን ስም፣ ታዳሚ፣ ግብና ያሉዎትን ሰነዶች ያጋሩ።',
-                ], image: 'brand-studio');
+                ]);
             }
             $pack = $this->add('studio-desk-pack', 'The Studio Desk Pack', 'የስቱዲዮ ጠረጴዛ ጥቅል', 'bundle', 'Studio Packs', 54000,
                 'A clothbound notebook for your desk and a printable weekly planner for the plans ahead.',
@@ -91,7 +91,7 @@ final class StoreDemoSeeder extends Seeder
     }
 
     /** @param array<string, string> $details */
-    private function add(string $slug, string $name, string $nameAm, string $kind, string $category, int $price, string $desc, string $descAm, array $details = [], int $stock = 0, ?string $image = null): int
+    private function add(string $slug, string $name, string $nameAm, string $kind, string $category, int $price, string $desc, string $descAm, array $details = [], int $stock = 0): int
     {
         $existing = DB::table('products')->where('slug', $slug)->value('id');
         if ($existing) {
@@ -101,7 +101,7 @@ final class StoreDemoSeeder extends Seeder
         return (int) DB::table('products')->insertGetId([
             'slug' => $slug, 'name' => $name, 'name_am' => $nameAm, 'kind' => $kind, 'category' => $category, 'description' => $desc,
             'description_am' => $descAm, 'price_minor' => $price, 'stock' => $stock, 'active' => true,
-            'image' => '/images/store/'.($image ?? $slug).'.webp', 'details' => json_encode($details, JSON_THROW_ON_ERROR), 'created_at' => now(), 'updated_at' => now(),
+            'image' => '/images/store/'.$slug.'.webp', 'details' => json_encode($details, JSON_THROW_ON_ERROR), 'created_at' => now(), 'updated_at' => now(),
         ]);
     }
 }

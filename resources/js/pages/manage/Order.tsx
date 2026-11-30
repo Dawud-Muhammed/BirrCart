@@ -1,3 +1,4 @@
+import { HundredthsInput } from "@/components/commerce/HundredthsInput";
 import { useOperationalCopy } from "@/locales/operations";
 import { PackageCheck } from "lucide-react";
 import { Timeline } from "@/components/store/system";
@@ -123,14 +124,14 @@ export default function Order({
                         </dl>
                         {payment.provider_reference && (
                             <p className="ops-ref">
-                                {t("Provider reference", "የክፍያ አቅራቢ ማጣቀሻ")}
+                                {t("Payment reference", "የክፍያ ቁጥር")}
                                 <br />
                                 {payment.provider_reference}
                             </p>
                         )}
                         {payment.evidence && (
                             <p>
-                                {t("Buyer evidence", "የደንበኛ ማስረጃ")}
+                                {t("Customer transfer reference", "ደንበኛው የላከው የዝውውር ቁጥር")}
                                 <br />
                                 {payment.evidence}
                             </p>
@@ -150,7 +151,7 @@ export default function Order({
                         {pending && payment.method === "chapa" && (
                             <Mutation
                                 action={base + "/reconcile"}
-                                label={t("Check provider status", "የክፍያ ሁኔታን ፈትሽ")}
+                                label={t("Check payment status", "የክፍያ ሁኔታን ፈትሽ")}
                             />
                         )}
                         {manualReview && (
@@ -162,24 +163,18 @@ export default function Order({
                                 >
                                     <input type="hidden" name="decision" value="approve" />
                                     <label>
-                                        {t("Receiving ledger reference", "የተቀባይ ሂሳብ ማጣቀሻ")}
+                                        {t("Reference on your bank statement", "በባንክ መግለጫዎ ላይ ያለው የዝውውር ቁጥር")}
                                         <input name="reference" required maxLength={160} />
                                     </label>
                                     <label>
                                         {t(
-                                            "Settled amount in santim (ETB × 100)",
-                                            "የደረሰ መጠን በሳንቲም",
+                                            "Amount received (ETB)",
+                                            "የደረሰው ገንዘብ (በብር)",
                                         )}
-                                        <input
-                                            name="amount_minor"
-                                            inputMode="numeric"
-                                            type="number"
-                                            min="0"
-                                            required
-                                        />
+                                        <HundredthsInput name="amount_minor" required />
                                     </label>
                                     <label>
-                                        {t("Ledger currency", "የክፍያ ምንዛሬ")}
+                                        {t("Currency received", "የተቀበሉት የገንዘብ ዓይነት")}
                                         <input
                                             name="currency"
                                             placeholder="ETB"
@@ -189,7 +184,7 @@ export default function Order({
                                     </label>
                                     <label>
                                         {t(
-                                            "Merchant account and evidence checked",
+                                            "Which account and payment details did you check?",
                                             "የተመረመረው ሂሳብና ማስረጃ",
                                         )}
                                         <textarea name="note" maxLength={500} required />

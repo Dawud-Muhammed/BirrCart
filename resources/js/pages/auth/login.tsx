@@ -70,7 +70,7 @@ export default function Login({ status, canResetPassword }: Props) {
                                     required
                                     tabIndex={2}
                                     autoComplete="current-password"
-                                    placeholder={msg("Password")}
+
                                 />
                                 <InputError id="login-password-error" message={errors.password} />
                             </div>
@@ -112,5 +112,4 @@ export default function Login({ status, canResetPassword }: Props) {
 
 Login.layout = {
     title: 'Log in to your account',
-    description: 'Enter your email and password below to log in',
 };

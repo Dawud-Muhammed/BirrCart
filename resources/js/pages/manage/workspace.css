@@ -5,11 +5,11 @@
     overflow-wrap: anywhere;
 }
 .bc-work h1 {
-    font: 400 var(--bc-text-3xl)/1.12 var(--bc-serif);
+    font: 700 var(--bc-text-3xl)/1.12 var(--bc-display);
     margin-block-end: var(--bc-s6);
 }
 .bc-work h2 {
-    font: 400 var(--bc-text-xl)/1.2 var(--bc-serif);
+    font: 650 var(--bc-text-xl)/1.2 var(--bc-display);
 }
 .bc-work p,
 .bc-work dt,
@@ -46,7 +46,7 @@
     gap: var(--bc-s4);
     padding: var(--bc-s5);
     background: var(--bc-surface);
-    border: 1px solid var(--bc-rule);
+    border: var(--bc-border-width) solid var(--bc-rule);
     border-radius: var(--bc-radius-card);
 }
 .bc-work
@@ -76,7 +76,7 @@
 .bc-work .bc-icon {
     min-width: var(--bc-target);
     justify-content: center;
-    border: 1px solid var(--bc-muted);
+    border: var(--bc-border-width) solid var(--bc-muted);
     border-radius: var(--bc-radius-input);
 }
 .bc-work .bc-tag {
@@ -123,7 +123,7 @@
     min-height: var(--bc-target);
     background: var(--bc-surface);
     color: var(--bc-ink);
-    border: 1px solid var(--bc-muted);
+    border: var(--bc-border-width) solid var(--bc-muted);
     border-radius: var(--bc-radius-input);
     padding: var(--bc-s2) var(--bc-s3);
     font: inherit;
@@ -248,7 +248,7 @@
 }
 .bc-stat :is(strong, dd) {
     display: block;
-    font: 400 var(--bc-text-xl)/1.2 var(--bc-serif);
+    font: 650 var(--bc-text-xl)/1.2 var(--bc-display);
     margin-top: var(--bc-s2);
     font-variant-numeric: tabular-nums;
 }
@@ -270,7 +270,7 @@
 }
 .bc-work .bc-records {
     gap: 0;
-    border: 1px solid var(--bc-rule);
+    border: var(--bc-border-width) solid var(--bc-rule);
     border-radius: var(--bc-radius-card);
     overflow: clip;
 }
@@ -353,7 +353,7 @@
 }
 .bc-report-table caption {
     margin-block-end: var(--bc-s4);
-    font: 400 var(--bc-text-xl)/1.2 var(--bc-serif);
+    font: 650 var(--bc-text-xl)/1.2 var(--bc-display);
     text-align: start;
 }
 .bc-report-table :is(th, td) {
@@ -375,3 +375,15 @@
 .bc-report-table tbody tr:last-child > * {
     border: 0;
 }
+
+.bc-audit-fields {
+    display: grid;
+    gap: var(--bc-s2);
+    margin-block: var(--bc-s2);
+}
+.bc-audit-fields > div {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    gap: var(--bc-s3);
+}
+.bc-audit-fields dd { margin: 0; }
