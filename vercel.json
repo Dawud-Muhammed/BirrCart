@@ -1,0 +1,23 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "container",
+  "regions": ["fra1"],
+  "daemons": {
+    "queue": {
+      "root": ".",
+      "entrypoint": "Dockerfile.vercel",
+      "command": ["/app/deploy/run", "queue"],
+      "instances": {"fra1": 1},
+      "resources": {"requests": {"memory": "1Gi"}},
+      "terminationGracePeriodSeconds": 75
+    },
+    "scheduler": {
+      "root": ".",
+      "entrypoint": "Dockerfile.vercel",
+      "command": ["/app/deploy/run", "scheduler"],
+      "instances": {"fra1": 1},
+      "resources": {"requests": {"memory": "1Gi"}},
+      "terminationGracePeriodSeconds": 30
+    }
+  }
+}

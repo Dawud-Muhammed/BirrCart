@@ -1,0 +1,39 @@
+FROM node:24-bookworm-slim@sha256:873f586f3794f52281bd039bf02c048a0be08fde619338f9941bad1eb6b34530 AS node
+FROM composer:2@sha256:5b2137f112f939a92788ceb5e55f54859d9dbf467a44037cf7760bdda949f365 AS composer
+
+FROM dunglas/frankenphp:1-php8.5-bookworm@sha256:584ba154d93a5fa5d4e24fdd5ded41cfe2f103d577802787fb71c197d582851d AS php
+RUN install-php-extensions pdo_pgsql pcntl intl
+WORKDIR /app
+
+FROM php AS build
+RUN apt-get update && apt-get install -y --no-install-recommends unzip && rm -rf /var/lib/apt/lists/*
+COPY --from=composer /usr/bin/composer /usr/local/bin/composer
+COPY --from=node /usr/local/bin/node /usr/local/bin/node
+COPY --from=node /usr/local/lib/node_modules/npm /usr/local/lib/node_modules/npm
+RUN ln -s /usr/local/lib/node_modules/npm/bin/npm-cli.js /usr/local/bin/npm
+ENV COMPOSER_ALLOW_SUPERUSER=1
+COPY composer.json composer.lock package.json package-lock.json .npmrc ./
+RUN composer install --no-dev --prefer-dist --no-interaction --no-scripts --no-autoloader \
+    && npm ci --include=dev --no-audit --no-fund
+COPY . .
+RUN mkdir -p bootstrap/cache storage/framework/cache/data storage/framework/sessions storage/framework/views storage/logs \
+    && composer dump-autoload --no-dev --optimize --no-interaction \
+    && BIRRCART_BUNDLE_SSR=1 npm run build:ssr \
+    && rm -rf node_modules
+
+FROM php AS runtime
+WORKDIR /app
+ENV APP_ENV=production APP_DEBUG=false LOG_CHANNEL=stderr \
+    LARAVEL_STORAGE_PATH=/tmp/birrcart/storage XDG_DATA_HOME=/tmp/birrcart/data XDG_CONFIG_HOME=/tmp/birrcart/config \
+    SESSION_DRIVER=database CACHE_STORE=database QUEUE_CONNECTION=database \
+    SESSION_SECURE_COOKIE=true SESSION_ENCRYPT=true
+COPY --from=node /usr/local/bin/node /usr/local/bin/node
+COPY --from=build /app /app
+RUN chmod 0755 /app/deploy/run && cp "$PHP_INI_DIR/php.ini-production" "$PHP_INI_DIR/php.ini" \
+    && printf '%s\n' 'upload_max_filesize=25M' 'post_max_size=27M' 'expose_php=Off' > "$PHP_INI_DIR/conf.d/zz-birrcart.ini"
+EXPOSE 80
+# FrankenPHP's base probes Caddy's admin port. BirrCart disables that port and
+# also uses this image for non-HTTP workers. The web health endpoint is /up.
+HEALTHCHECK NONE
+ENTRYPOINT []
+CMD ["/app/deploy/run", "web"]

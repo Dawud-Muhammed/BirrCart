@@ -70,7 +70,8 @@ test('a referred mobile order unlocks the file and reaches delivered through sep
     await expect(
         affiliate.getByText('Pending review', { exact: true }),
     ).toBeVisible();
-    const owner = await (await makeContext()).newPage();
+    const ownerSession = await makeContext();
+    let owner = await ownerSession.newPage();
     await signIn(owner, accounts.owner);
     await owner.goto('/owner/manage/affiliates');
     await owner
@@ -126,8 +127,10 @@ test('a referred mobile order unlocks the file and reaches delivered through sep
     await expect(
         owner.getByText('Ready for delivery', { exact: true }).first(),
     ).toBeVisible();
-    // Reload after the mutation to remove the transient form success indicator.
-    await owner.reload();
+    // Open the saved order without mutation feedback or prior scroll history.
+    await owner.close();
+    owner = await ownerSession.newPage();
+    await owner.goto('/owner/orders/' + ref);
     for (const width of [390, 768, 1024, 1440]) {
         await owner.setViewportSize({
             width,

@@ -14,11 +14,13 @@ The working installation runs on the owner’s PC with synthetic Addis Ababa inv
 | Spin readiness | Server-side odds, eligibility, limits, expiry, one-use redemption and concurrent contention exercised with synthetic approval. | Owner reviews the applicable rules and actual prize list. Public activation is a separate setting. Spin is hidden in the local handover configuration. |
 | Operations and recovery | Access-controlled reports and export, operational counters, failed-job queue, PostgreSQL dump/restore and authorized private-file recovery. [Restore results](backup.md) | Select staffed incident contact, retention, monitored backups, recovery targets and a hosted restore drill. |
 | Accessibility and performance | Browser journeys, bilingual responsive layouts, keyboard focus, accessibility checks, lab performance and budgets are documented with their scope. [Measurement record](design.md) | Validate the deployed origin and collect real-user p75 LCP, INP and CLS after traffic exists. |
-| Vercel | Container and daemon configuration and a staging/rollback procedure are in the repository. [Hosting runbook](deployment.md) | An eligible team, isolated backing services, HTTPS origin, operational proof and owner-controlled access are required. |
+| Vercel | Local release containers served SSR, retained the cart across HTTP-container replacement, restricted S3 reads, processed work independently and restored the order and six objects into a second database and bucket. [Hosting runbook](deployment.md) | An eligible team, isolated backing services, HTTPS origin, operational proof and owner-controlled access are required. |
 
 ## Test record
 
 On 30 November 2026, the full PHP suite passed 64 tests with 508 assertions on PostgreSQL. Two separate PostgreSQL sessions contested the same reward and exactly one redemption completed. The independent restore drill compared 11 tables and verified both authorized file bytes and a denial for another customer. The callback and real-clock scheduler observations are recorded with timestamps in the background evidence above.
+
+All five local Chromium acceptance cases passed in a clean comparison, including the authenticated and guest sales journeys, independent courier and affiliate workspaces, and two cold-transfer budgets. Twelve stored reference screenshots cover the homepage, digital product and owner order on phone and desktop in both themes.
 
 Larastan level 7, Pint, TypeScript, frontend lint and both Vite builds passed. Composer and npm reported zero known advisories for the installed dependency sets. The GitHub Actions workflow repeats the application checks using a separate PostgreSQL database, test mailbox and Chromium. It also runs the independent contention, restore and scheduler drills. Browser setup and visual comparisons are in `tests/Browser`.
 

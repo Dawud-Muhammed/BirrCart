@@ -18,6 +18,9 @@ export default defineConfig({
             formVariants: true,
         }),
     ]),
+    ssr: {
+        noExternal: process.env.BIRRCART_BUNDLE_SSR === '1' ? true : undefined,
+    },
     server: {
         watch: {
             ignored: [
