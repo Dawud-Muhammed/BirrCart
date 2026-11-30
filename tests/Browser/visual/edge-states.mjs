@@ -24,7 +24,7 @@ const product = {
     description: "",
     category: "Stationery",
     stock: 0,
-    image: "/images/store/studio-notebook.webp",
+    image: null,
 };
 const item = {
     product_id: 1,
@@ -113,7 +113,7 @@ const screenDefinitions = {
     "spin-off": [
         "store/Home",
         "/",
-        () => ({ sections: [], deals: [], products: [{ ...product, stock: 4 }] }),
+        () => ({ sections: [], deals: [], products: [{ ...product, stock: 4 }], availableKinds: [product.kind], featuredSectionIndex: null, featuredComponents: [] }),
     ],
     "spin-guest": [
         "manage/spin",

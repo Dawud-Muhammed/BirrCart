@@ -1,15 +1,6 @@
-.bc-category-tools,
-.bc-track-controls {
-    display: flex;
-    align-items: center;
-    gap: var(--bc-s1);
-}
-.bc-category-tools {
-    gap: var(--bc-s3);
-}
 .bc-department-list {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(7em, 100%), 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
     gap: var(--bc-s3);
     list-style: none;
     padding: 0;
@@ -17,52 +8,69 @@
 }
 .bc-store .bc-department {
     min-width: 0;
-    display: grid;
-    justify-items: center;
-    align-content: start;
-    gap: var(--bc-s2);
-    padding: var(--bc-s1);
-    color: var(--bc-ink);
-    text-align: center;
-    font-size: var(--bc-text-sm);
-    line-height: 1.3;
-    font-weight: 600;
-}
-.bc-department-pic {
-    display: grid;
-    place-items: center;
-    inline-size: clamp(4.25rem, 7vw, 5.5rem);
-    aspect-ratio: 1;
-    overflow: clip;
-    border-radius: var(--bc-radius-pill);
-    background: var(--bc-cream);
-}
-.bc-department-pic img {
-    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: var(--bc-s3);
+    min-height: var(--bc-target);
     height: 100%;
-    object-fit: cover;
-}
-.bc-track-controls {
-    display: none;
-}
-.bc-track-controls button {
-    display: inline-grid;
-    place-items: center;
-    inline-size: var(--bc-target);
-    min-block-size: var(--bc-target);
-    border: var(--bc-border-width) solid var(--bc-rule);
-    border-radius: var(--bc-radius-pill);
-    color: var(--bc-green);
+    padding: var(--bc-s4);
+    border: 1px solid var(--bc-rule);
     background: var(--bc-surface);
+    border-radius: var(--bc-radius-input);
+    color: var(--bc-ink);
+    font-size: var(--bc-text-base);
+    line-height: 1.24;
+    font-weight: 720;
 }
-.bc-track-controls svg,
+.bc-store .bc-department svg {
+    flex: none;
+    width: var(--bc-icon-lg);
+    height: var(--bc-icon-lg);
+    color: var(--bc-primary);
+}
+@media (max-width: 40rem) {
+    .bc-department-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: var(--bc-s2);
+    }
+    .bc-store .bc-department {
+        padding: var(--bc-s3);
+        gap: var(--bc-s2);
+    }
+}
 .bc-filter-disclosure svg,
 .bc-cover-meta svg {
     width: var(--bc-icon-sm);
     height: var(--bc-icon-sm);
 }
-.bc-previous-chevron {
-    transform: rotate(180deg);
+.bc-store .bc-no-image {
+    display: grid;
+    place-items: center;
+    isolation: isolate;
+    position: relative;
+    min-width: 0;
+    color: var(--bc-primary);
+    background-color: var(--bc-paper);
+    background-image: linear-gradient(
+        135deg,
+        transparent 45%,
+        color-mix(in srgb, var(--bc-cyan) 10%, transparent)
+    );
+}
+.bc-store .bc-no-image svg {
+    width: clamp(2rem, 5vw, 4.25rem);
+    height: auto;
+    stroke-width: 1.45;
+    padding: var(--bc-s2);
+    border: 1px solid var(--bc-rule);
+    border-radius: var(--bc-radius-input);
+    background: var(--bc-surface);
+}
+.bc-store .bc-detail-art > .bc-no-image svg {
+    width: clamp(3rem, 9vw, 6.5rem);
+}
+.bc-cart-item .bc-no-image svg {
+    max-width: 60%;
 }
 .bc-product-shelf {
     display: grid;
@@ -89,7 +97,7 @@
 .bc-cover {
     overflow: clip;
     aspect-ratio: 4/3;
-    background: var(--bc-cream);
+    background: var(--bc-subtle);
     border-start-start-radius: inherit;
     border-start-end-radius: inherit;
 }
@@ -197,28 +205,6 @@
     min-height: var(--bc-target);
     color: var(--bc-muted);
     font-size: var(--bc-text-sm);
-}
-@supports (scroll-snap-type: x mandatory) {
-    @media (max-width: 47.99rem) {
-        .bc-department-list {
-            display: flex;
-            overflow-x: auto;
-            overscroll-behavior-inline: contain;
-            scroll-snap-type: x mandatory;
-            padding: var(--bc-s1);
-            margin-inline: calc(-1 * var(--bc-s1));
-        }
-        .bc-department-list > li {
-            flex: 0 0 5.65em;
-            scroll-snap-align: start;
-        }
-        .bc-track-controls {
-            display: flex;
-        }
-        .bc-home .bc-category-tools .bc-text-link {
-            display: none;
-        }
-    }
 }
 @media (min-width: 40rem) {
     .bc-product-shelf {

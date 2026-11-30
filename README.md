@@ -75,4 +75,4 @@ For the browser tests, start the built SSR service and a **separate, test-only**
 | Prove background confirmation after a request has ended | [Queue and scheduler evidence](docs/queue-evidence.md) |
 | Original schedule, dependencies and assumptions | [Milestones](MILESTONES.md) |
 
-The project includes the [Laravel starter notice](docs/licenses/Laravel-MIT.md), [Buildr MIT notice](docs/licenses/Buildr-MIT.txt) and [bundled font licences](public/fonts/store). The storefront design and example product artwork were created for BirrCart.
+The project includes the [Laravel starter notice](docs/licenses/Laravel-MIT.md), [Buildr MIT notice](docs/licenses/Buildr-MIT.txt) and [bundled font licences](public/fonts/store). The owner supplied the BirrCart logo. The public catalog previews come from the actual printable files.

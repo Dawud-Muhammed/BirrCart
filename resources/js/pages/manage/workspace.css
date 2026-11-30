@@ -69,7 +69,7 @@
 }
 .bc-work :is(.bc-link, .bc-card-head a, .bc-pager a),
 .ops-call {
-    color: var(--bc-green);
+    color: var(--bc-primary);
     text-decoration: underline;
     text-underline-offset: var(--bc-s1);
 }
@@ -131,7 +131,7 @@
 .bc-work input[type="checkbox"] {
     inline-size: var(--bc-s5);
     block-size: var(--bc-s5);
-    accent-color: var(--bc-green);
+    accent-color: var(--bc-primary);
 }
 .bc-work .bc-check {
     display: flex;
@@ -177,13 +177,13 @@
     display: grid;
     place-items: center;
     border-radius: var(--bc-radius-pill);
-    background: var(--bc-forest);
-    color: var(--bc-on-forest);
+    background: var(--bc-brand-blue);
+    color: var(--bc-on-brand);
 }
 .bc-wheel svg {
     width: var(--bc-s8);
     height: var(--bc-s8);
-    stroke: var(--bc-on-forest);
+    stroke: var(--bc-on-brand);
 }
 .bc-work .bc-owner-layout {
     display: grid;
@@ -196,7 +196,8 @@
 }
 .bc-work .bc-side {
     min-width: 0;
-    background: var(--bc-tint);
+    background: var(--bc-surface);
+    border: 1px solid var(--bc-rule);
     padding: var(--bc-s2);
     border-radius: var(--bc-radius-card);
 }
@@ -208,8 +209,8 @@
     cursor: pointer;
 }
 .bc-work .bc-side a[aria-current="page"] {
-    background: var(--bc-forest);
-    color: var(--bc-on-forest);
+    background: var(--bc-brand-blue);
+    color: var(--bc-on-brand);
     border-radius: var(--bc-radius-input);
 }
 .bc-work .bc-side a:hover {
@@ -232,14 +233,16 @@
 }
 .bc-stat {
     padding: var(--bc-s4);
-    background: var(--bc-tint);
+    background: var(--bc-surface);
     color: var(--bc-ink);
     border-radius: var(--bc-radius-card);
     overflow-wrap: anywhere;
 }
 .bc-stat:first-child {
-    background: var(--bc-forest);
-    color: var(--bc-on-forest);
+    border-color: var(--bc-primary);
+    border-inline-start: 4px solid var(--bc-cyan);
+    background: var(--bc-surface);
+    color: var(--bc-ink);
 }
 .bc-stat :is(span, dt) {
     display: block;

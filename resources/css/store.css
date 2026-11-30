@@ -52,8 +52,8 @@
     border-bottom: var(--bc-border-width) solid var(--bc-rule);
 }
 .bc-top {
-    background: var(--bc-forest);
-    color: var(--bc-on-forest);
+    background: var(--bc-surface);
+    color: var(--bc-ink);
     font-size: var(--bc-text-xs);
     letter-spacing: normal;
 }
@@ -107,11 +107,11 @@
 }
 .bc-brand {
     gap: 0;
-    font-family: var(--bc-serif);
+    font-family: var(--bc-display);
     font-size: var(--bc-text-2xl);
     line-height: 1;
     letter-spacing: var(--bc-tight);
-    color: var(--bc-green) !important;
+    color: var(--bc-primary) !important;
     white-space: nowrap;
 }
 .bc-desktop-nav {
@@ -133,7 +133,7 @@
     left: 0;
     right: 0;
     height: 2px;
-    background: var(--bc-green);
+    background: var(--bc-primary);
 }
 .bc-header-actions {
     gap: var(--bc-s2);
@@ -167,7 +167,7 @@
     border-radius: var(--bc-radius-pill);
     background: var(--bc-tint);
     font-size: var(--bc-text-xs);
-    color: var(--bc-green);
+    color: var(--bc-primary);
 }
 .bc-menu {
     display: none;
@@ -220,7 +220,7 @@
     padding-top: var(--bc-gap);
 }
 .bc-simple-hero h1 {
-    font-family: var(--bc-serif);
+    font-family: var(--bc-display);
     font-size: var(--bc-text-display);
     line-height: 1.015;
     letter-spacing: var(--bc-tight);
@@ -240,9 +240,9 @@
 .bc-store a.bc-button {
     justify-content: center;
     gap: var(--bc-s2);
-    background: var(--bc-green);
-    color: var(--bc-on-green);
-    border: var(--bc-border-width) solid var(--bc-green);
+    background: var(--bc-primary);
+    color: var(--bc-on-primary);
+    border: var(--bc-border-width) solid var(--bc-primary);
     border-radius: var(--bc-radius-input);
     padding: var(--bc-s3) var(--bc-s4);
     min-height: 46px;
@@ -261,7 +261,7 @@
 .bc-button.bc-secondary,
 .bc-store a.bc-secondary {
     background: transparent;
-    color: var(--bc-green);
+    color: var(--bc-primary);
     border-color: var(--bc-rule);
 }
 .bc-price {
@@ -285,7 +285,7 @@
 .bc-panel h2,
 .bc-compact-title,
 .bc-program-row h2 {
-    font: 400 var(--bc-text-2xl)/1.12 var(--bc-serif);
+    font: 400 var(--bc-text-2xl)/1.12 var(--bc-display);
     letter-spacing: var(--bc-tight);
     text-wrap: balance;
 }
@@ -296,7 +296,7 @@
     align-items: center;
     min-height: var(--bc-target);
     min-width: var(--bc-target);
-    color: var(--bc-green);
+    color: var(--bc-primary);
     font-size: var(--bc-text-sm);
     font-weight: 660;
     text-decoration: underline;
@@ -315,7 +315,7 @@
 .bc-item-image,
 .bc-no-image {
     overflow: hidden;
-    background: var(--bc-cream);
+    background: var(--bc-subtle);
     border-radius: var(--bc-radius-input);
 }
 .bc-item-image img,
@@ -352,10 +352,10 @@
     font-size: var(--bc-text-xl);
 }
 .bc-program-row svg {
-    color: var(--bc-green);
+    color: var(--bc-primary);
 }
 .bc-footer {
-    background: var(--bc-cream);
+    background: var(--bc-subtle);
     margin-top: var(--bc-footer-space);
 }
 .bc-footer-main {
@@ -547,7 +547,7 @@
 .bc-notice,
 .bc-banner {
     padding: var(--bc-s3) var(--bc-s4);
-    border-left: 3px solid var(--bc-green);
+    border-left: 3px solid var(--bc-primary);
     background: var(--bc-tint);
     color: var(--bc-ink);
     border-radius: var(--bc-radius-input);
@@ -573,7 +573,7 @@
     width: 18px;
     height: 18px;
     margin-top: var(--bc-s1);
-    accent-color: var(--bc-green);
+    accent-color: var(--bc-primary);
 }
 .bc-method span,
 .bc-info {
@@ -597,7 +597,7 @@
 }
 .bc-simple-hero {
     padding: var(--bc-section-space);
-    background: var(--bc-cream);
+    background: var(--bc-subtle);
     display: grid;
     gap: var(--bc-s4);
     justify-items: start;

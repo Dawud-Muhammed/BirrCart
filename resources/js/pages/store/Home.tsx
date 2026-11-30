@@ -1,9 +1,8 @@
 import { Link } from '@inertiajs/react';
-import { ChevronRight } from 'lucide-react';
-import { useEffect, useRef } from 'react';
+import { BriefcaseBusiness, Download, Layers3, Package } from 'lucide-react';
 import { ProductCard, ProductImage } from '../../components/store/ProductCard';
 import { StoreLayout, useStore } from '../../components/store/StoreLayout';
-import { StudioHero } from '../../components/store/StudioHero';
+import { FeaturedProduct } from '../../components/store/FeaturedProduct';
 import { SectionHeader } from '../../components/store/system';
 import type { HomeSection, Product } from '../../components/store/types';
 
@@ -15,107 +14,79 @@ export default function Home({
     sections,
     products,
     deals,
+    availableKinds,
+    featuredSectionIndex,
+    featuredComponents = [],
     canonical,
 }: {
     sections: HomeSection[];
     products: Product[];
     deals: Product[];
+    availableKinds: Product['kind'][];
+    featuredSectionIndex: number | null;
+    featuredComponents?: Product[];
     canonical: string;
 }) {
     const { t, spinEnabled } = useStore();
-    const arranged = (slot: HomeSection['slot']) =>
-        sections.filter((section) => section.slot === slot && section.product);
-    const packs = arranged('weekly_pack');
-    const picks = arranged('featured');
-    const recommendations = arranged('recommended');
-    const feature = packs[0] ?? picks[0];
+    const feature =
+        featuredSectionIndex == null
+            ? undefined
+            : sections[featuredSectionIndex];
     const hero = feature?.product ?? products[0];
-    const description = t(
-        feature?.body || hero?.description || '',
-        feature?.body_am || hero?.description_am,
-    );
-    const shortDescriptions: Record<string, string> = {
-        'A clothbound notebook for your desk and a printable weekly planner for the plans ahead.':
-            'A clothbound notebook and a printable weekly planner.',
-        'ለጠረጴዛዎ በጨርቅ የተሸፈነ ማስታወሻና ለቀጣዩ ሳምንት ሊታተም የሚችል የእቅድ ቅጽ።':
-            'በጨርቅ የተሸፈነ ማስታወሻና የሳምንት እቅድ ቅጽ።',
-    };
-    const others = distinctProducts(
-        packs.slice(1).map((section) => section.product!),
-    ).filter((item) => item.id !== hero?.id);
-    const excluded = new Set([hero?.id, ...others.map((item) => item.id)]);
     const offers = deals.filter(
         (item) => item.selling_minor < item.price_minor,
     );
-    const spotlight = recommendations.find(
-        ({ product }) =>
-            product &&
-            !excluded.has(product.id) &&
-            !offers.some((offer) => offer.id === product.id),
+    const selections = sections.filter((section) =>
+        ['weekly_pack', 'featured', 'recommended'].includes(section.slot),
     );
-    if (spotlight?.product) excluded.add(spotlight.product.id);
+    const spotlight = selections.find(
+        (section) =>
+            section.slot === 'recommended' &&
+            section.product &&
+            section.product.id !== hero?.id &&
+            (section.title ||
+                section.body ||
+                section.title_am ||
+                section.body_am),
+    );
     const selection = distinctProducts([
         ...offers,
-        ...picks.map((section) => section.product!),
-        ...recommendations.map((section) => section.product!),
-    ]).filter((item) => !excluded.has(item.id));
-    for (const item of products) {
-        if (selection.length >= 5) break;
-        if (
-            !excluded.has(item.id) &&
-            !selection.some((selected) => selected.id === item.id)
-        )
-            selection.push(item);
-    }
-    const catalog = distinctProducts([
+        ...selections.flatMap((section) =>
+            section.product ? [section.product] : [],
+        ),
         ...products,
-        ...selection,
-        ...sections.flatMap(({ product }) => (product ? [product] : [])),
-    ]);
-    const listings = [
+    ])
+        .filter(
+            (item) =>
+                item.id !== hero?.id && item.id !== spotlight?.product?.id,
+        )
+        .slice(0, 5);
+    const categories = [
         {
             kind: 'physical',
-            name: t('Stationery', 'የጽሕፈት መሳሪያ'),
+            icon: Package,
+            name: t('Physical goods', 'ዕቃዎች'),
             href: '/shop?kind=physical',
         },
         {
             kind: 'digital',
+            icon: Download,
             name: t('Downloads', 'ማውረጃዎች'),
             href: '/digital-products',
         },
-        { kind: 'service', name: t('Services', 'አገልግሎቶች'), href: '/services' },
-        { kind: 'bundle', name: t('Packs', 'ጥቅሎች'), href: '/shop?kind=bundle' },
-    ].flatMap((group) => {
-        const product = catalog.find((item) => item.kind === group.kind);
-        if (!product) return [];
-        const name =
-            group.kind === 'physical' &&
-            catalog.some(
-                (item) =>
-                    item.kind === 'physical' && item.category !== 'Stationery',
-            )
-                ? t('Physical goods', 'ዕቃዎች')
-                : group.name;
-        return [{ name, href: group.href, product }];
-    });
-    const audiences = new Map([
-        ['Students', t('For students', 'ለተማሪዎች')],
-        ['Content Creators', t('For creators', 'ለፈጣሪዎች')],
-        ['Small Businesses', t('For businesses', 'ለንግድ ባለቤቶች')],
-    ]);
-    for (const [category, name] of audiences) {
-        const product = catalog.find(
-            (item) => item.category === category && item.kind === 'digital',
-        );
-        if (product)
-            listings.push({
-                name,
-                href:
-                    '/digital-products?category=' +
-                    encodeURIComponent(category),
-                product,
-            });
-    }
+        {
+            kind: 'service',
+            icon: BriefcaseBusiness,
+            name: t('Services', 'አገልግሎቶች'),
+            href: '/services',
+        },
+        {
+            kind: 'bundle',
+            icon: Layers3,
+            name: t('Packs', 'ጥቅሎች'),
+            href: '/shop?kind=bundle',
+        },
+    ].filter((group) => availableKinds.some((kind) => kind === group.kind));
     const banners = sections.filter(
         (section) =>
             section.slot === 'banner' && (section.title || section.body),
@@ -123,76 +94,27 @@ export default function Home({
     const reviews = sections.filter(
         (section) => section.slot === 'review' && section.body,
     );
-    const home = useRef<HTMLDivElement>(null);
-    const track = useRef<HTMLUListElement>(null);
-    useEffect(() => {
-        const root = home.current;
-        const connection = (
-            navigator as Navigator & { connection?: { saveData?: boolean } }
-        ).connection;
-        if (
-            !root ||
-            connection?.saveData ||
-            matchMedia('(prefers-reduced-motion: reduce)').matches
-        )
-            return;
-        let current = true;
-        let release: (() => void) | undefined;
-        const start = () => {
-            void import('../../components/store/homeMotion').then(
-                ({ animateHome }) => {
-                    if (current) release = animateHome(root);
-                },
-                () => {
-                    /* The server-rendered products remain available. */
-                },
-            );
-        };
-        window.addEventListener('scroll', start, { passive: true, once: true });
-        return () => {
-            current = false;
-            window.removeEventListener('scroll', start);
-            release?.();
-        };
-    }, []);
-    function moveCategories(direction: -1 | 1) {
-        const row = track.current;
-        if (row)
-            row.scrollBy({
-                left: direction * row.clientWidth * 0.75,
-                behavior: 'instant',
-            });
-    }
-    function revealCategory(link: HTMLElement) {
-        const row = track.current;
-        if (!row || row.scrollWidth <= row.clientWidth) return;
-        const bounds = row.getBoundingClientRect();
-        const item = link.getBoundingClientRect();
-        if (item.left < bounds.left || item.right > bounds.right)
-            row.scrollBy({
-                left: item.left - bounds.left - row.clientLeft,
-                behavior: 'instant',
-            });
-    }
     return (
         <StoreLayout
             title={t('BirrCart store', 'የብር ካርት ሱቅ')}
             canonical={canonical}
-            image={hero?.image}
+            image={hero?.image ?? undefined}
         >
-            <div className="bc-home bc-cinema-home" ref={home}>
+            <div className="bc-home">
                 {hero ? (
-                    <StudioHero
+                    <FeaturedProduct
                         key={hero.id}
                         product={hero}
-                        weekly={packs.length > 0}
+                        weekly={feature?.slot === 'weekly_pack'}
+                        parts={featuredComponents}
                         title={t(
                             feature?.title || hero.name,
                             feature?.title_am || hero.name_am,
                         )}
-                        description={
-                            shortDescriptions[description] ?? description
-                        }
+                        description={t(
+                            feature?.body || hero.description,
+                            feature?.body_am || hero.description_am,
+                        )}
                     />
                 ) : (
                     <section className="bc-wrap bc-simple-hero">
@@ -203,84 +125,25 @@ export default function Home({
                     </section>
                 )}
                 <div className="bc-wrap bc-home-body">
-                    {listings.length > 0 && (
+                    {categories.length > 0 && (
                         <section className="bc-departments">
                             <SectionHeader
                                 title={t('Shop by category', 'በምድብ ይግዙ')}
-                                action={
-                                    <div className="bc-category-tools">
-                                        <Link
-                                            className="bc-text-link"
-                                            href="/shop"
-                                        >
-                                            {t('View all', 'ሁሉንም ይመልከቱ')}
-                                        </Link>
-                                        <div className="bc-track-controls">
-                                            <button
-                                                type="button"
-                                                aria-controls="store-categories"
-                                                aria-label={t(
-                                                    'Previous categories',
-                                                    'ቀዳሚ ምድቦች',
-                                                )}
-                                                onClick={() =>
-                                                    moveCategories(-1)
-                                                }
-                                            >
-                                                <ChevronRight
-                                                    className="bc-previous-chevron"
-                                                    aria-hidden="true"
-                                                />
-                                            </button>
-                                            <button
-                                                type="button"
-                                                aria-controls="store-categories"
-                                                aria-label={t(
-                                                    'Next categories',
-                                                    'ቀጣይ ምድቦች',
-                                                )}
-                                                onClick={() =>
-                                                    moveCategories(1)
-                                                }
-                                            >
-                                                <ChevronRight aria-hidden="true" />
-                                            </button>
-                                        </div>
-                                    </div>
-                                }
                             />
-                            <ul
-                                ref={track}
-                                id="store-categories"
-                                className="bc-department-list"
-                            >
-                                {listings.map(({ name, href, product }) => (
-                                    <li key={href}>
-                                        <Link
-                                            className="bc-department"
-                                            href={href}
-                                            onFocus={(event) =>
-                                                revealCategory(
-                                                    event.currentTarget,
-                                                )
-                                            }
-                                        >
-                                            <span
-                                                className="bc-department-pic"
-                                                aria-hidden="true"
+                            <ul className="bc-department-list">
+                                {categories.map(
+                                    ({ name, href, icon: Icon }) => (
+                                        <li key={href}>
+                                            <Link
+                                                className="bc-department"
+                                                href={href}
                                             >
-                                                <ProductImage
-                                                    product={product}
-                                                    sizes="(min-width: 48rem) 27vw, 170px"
-                                                    decorative
-                                                />
-                                            </span>
-                                            <span className="bc-bento-label">
-                                                {name}
-                                            </span>
-                                        </Link>
-                                    </li>
-                                ))}
+                                                <Icon aria-hidden="true" />
+                                                <span>{name}</span>
+                                            </Link>
+                                        </li>
+                                    ),
+                                )}
                             </ul>
                         </section>
                     )}
@@ -348,18 +211,6 @@ export default function Home({
                                     decorative
                                     sizes="(max-width: 40rem) 38vw, 30vw"
                                 />
-                            </div>
-                        </section>
-                    )}
-                    {others.length > 0 && (
-                        <section className="bc-section bc-retail-shelf">
-                            <SectionHeader
-                                title={t('More packs', 'ተጨማሪ ጥቅሎች')}
-                            />
-                            <div className="bc-product-shelf">
-                                {others.map((item) => (
-                                    <ProductCard key={item.id} product={item} />
-                                ))}
                             </div>
                         </section>
                     )}

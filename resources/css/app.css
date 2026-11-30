@@ -9,7 +9,6 @@
 @import './account.css';
 @import './discovery-motion.css';
 @import './presentation.css';
-@import './cinematic-home.css';
 
 @source '../views';
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';

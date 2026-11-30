@@ -1,7 +1,9 @@
 <!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}" data-appearance="{{ $appearance ?? 'system' }}" @class(['dark' => ($appearance ?? 'system') == 'dark'])>
     <head>
-        <meta name="theme-color" content="#123e30">
+        <meta name="theme-color" content="{{ ($appearance ?? 'system') === 'dark' ? 'black' : 'white' }}">
+        <link rel="icon" href="/favicon.ico" sizes="any">
+        <link rel="apple-touch-icon" href="/brand/apple-touch-icon.png">
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
 
@@ -15,6 +17,7 @@
 
                     if (prefersDark) {
                         document.documentElement.classList.add('dark');
+                        document.querySelector('meta[name="theme-color"]').content = 'black';
                     }
                 }
             })();
@@ -23,18 +26,18 @@
         {{-- Inline style to set the HTML background color based on our theme in app.css --}}
         <style>
             html {
-                background-color: #fbfaf4;
+                background-color: #ffffff;
             }
 
             html.dark {
-                background-color: #101712;
+                background-color: #000000;
             }
         </style>
 
         @viteReactRefresh
         @vite(['resources/css/app.css', 'resources/js/app.tsx', "resources/js/pages/{$page['component']}.tsx"])
         <x-inertia::head>
-            <title>{{ config('app.name', 'Laravel') }}</title>
+            <title>{{ config('app.name', 'BirrCart') }}</title>
         </x-inertia::head>
     </head>
     <body class="font-sans antialiased">

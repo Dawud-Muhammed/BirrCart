@@ -9,7 +9,7 @@ export interface Product {
     price_minor: number;
     selling_minor: number;
     stock: number;
-    image?: string;
+    image?: string | null;
     category: string;
     details?: Record<string, string>;
     quantity?: number;
@@ -28,7 +28,7 @@ export interface CartItem {
     name: string;
     name_am?: string;
     kind: Product['kind'];
-    image?: string;
+    image?: string | null;
     quantity: number;
     unit_minor: number;
     total_minor: number;

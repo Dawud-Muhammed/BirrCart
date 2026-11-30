@@ -57,7 +57,7 @@ export default function Product({
             title={name}
             description={description}
             canonical={canonical}
-            image={p.image}
+            image={p.image ?? undefined}
         >
             <div className="bc-wrap bc-detail">
                 <nav

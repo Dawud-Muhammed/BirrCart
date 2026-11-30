@@ -38,13 +38,13 @@ export function Panel({ title, children, variant }: { title: string; children: R
 }
 
 export function Mutation({ action, label, children }: { action: string; label: string; children?: ReactNode }) {
-    const { t } = useStore();
+    const { t, validationText } = useStore();
     return (
         <Form action={action} method="post" options={{ preserveScroll: true }} className="ops-form bc-fields">
             {({ processing, errors, recentlySuccessful }) => (
                 <>
                     {children}
-                    {Object.keys(errors).length > 0 && <div className="bc-error" role="alert">{Object.values(errors).join(' ')}</div>}
+                    {Object.keys(errors).length > 0 && <div className="bc-error" role="alert">{Object.values(errors).map(validationText).join(' ')}</div>}
                     <div className="ops-controls">
                         <button className="bc-button" disabled={processing} type="submit">
                             {processing ? t('Saving…', 'በመመዝገብ ላይ…') : label}

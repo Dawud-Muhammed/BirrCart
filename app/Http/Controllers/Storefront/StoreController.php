@@ -4,10 +4,12 @@ namespace App\Http\Controllers\Storefront;
 
 use App\Http\Controllers\Controller;
 use App\Storefront\Catalog;
+use App\Storefront\StoreLanguage;
 use Illuminate\Database\Query\Builder;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
+use Illuminate\Support\Facades\Cookie;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\Rule;
 use Inertia\Inertia;
@@ -26,10 +28,17 @@ final class StoreController extends Controller
             'slot' => $s->slot, 'title' => $s->title, 'title_am' => $s->title_am, 'body' => $s->body, 'body_am' => $s->body_am,
             'product' => $s->product_id ? $this->catalog->product($linked->get($s->product_id)) : null,
         ])->values();
+        $products = $this->catalog->visible()->orderBy('p.id')->limit(8)->get()->map($this->catalog->product(...));
+        $withProducts = $sections->whereNotNull('product');
+        $feature = $withProducts->firstWhere('slot', 'weekly_pack') ?? $withProducts->firstWhere('slot', 'featured');
+        $hero = $feature['product'] ?? $products->first();
 
         return Inertia::render('store/Home', [
             'sections' => $sections,
-            'products' => $this->catalog->visible()->orderBy('p.id')->limit(8)->get()->map($this->catalog->product(...)),
+            'products' => $products,
+            'availableKinds' => DB::table('products')->where('active', true)->distinct()->orderBy('kind')->pluck('kind'),
+            'featuredSectionIndex' => $feature === null ? null : $sections->search($feature),
+            'featuredComponents' => ($hero['kind'] ?? null) === 'bundle' ? $this->catalog->bundleContents($hero['id']) : [],
             'deals' => DB::query()->fromSub($this->catalog->visible(), 'catalog')->whereColumn('selling_minor', '<', 'price_minor')->orderBy('id')->limit(4)->get()->map($this->catalog->product(...)),
             'canonical' => $request->url(),
         ]);
@@ -87,8 +96,7 @@ final class StoreController extends Controller
     {
         $product = $this->catalog->visible()->where('p.slug', $slug)->first();
         abort_unless($product !== null, 404);
-        $parts = $product->kind === 'bundle' ? $this->catalog->visible()->join('bundle_items as b', 'b.product_id', '=', 'p.id')
-            ->where('b.bundle_id', $product->id)->addSelect('b.quantity')->orderBy('p.id')->get()->map($this->catalog->product(...)) : collect();
+        $parts = $product->kind === 'bundle' ? $this->catalog->bundleContents($product->id) : collect();
 
         return Inertia::render('store/Product', [
             'product' => $this->catalog->product($product), 'parts' => $parts, 'canonical' => $request->url(),
@@ -104,8 +112,19 @@ final class StoreController extends Controller
     public function language(Request $request, string $lang): RedirectResponse
     {
         $request->session()->put('locale', $lang);
+        $target = $request->input('return_to');
+        if (! is_string($target)) {
+            $previous = (string) $request->headers->get('referer');
+            $origin = $request->getSchemeAndHttpHost();
+            $target = str_starts_with($previous, $origin.'/') ? substr($previous, strlen($origin)) : '/';
+        }
+        if (! str_starts_with($target, '/') || str_starts_with($target, '//') || str_contains($target, '\\') || preg_match('/[[:cntrl:]]/', $target)) {
+            $target = '/';
+        }
 
-        return back();
+        Cookie::queue(StoreLanguage::cookie($lang));
+
+        return redirect()->to($target, 303);
     }
 
     public function sitemap(): Response

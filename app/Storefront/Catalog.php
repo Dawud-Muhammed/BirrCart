@@ -3,6 +3,7 @@
 namespace App\Storefront;
 
 use Illuminate\Database\Query\Builder;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 use stdClass;
 
@@ -39,5 +40,12 @@ final class Catalog
             ->where(fn (Builder $q) => $q->whereNull('starts_at')->orWhere('starts_at', '<=', $now))
             ->where(fn (Builder $q) => $q->whereNull('ends_at')->orWhere('ends_at', '>', $now))
             ->orderBy('position')->orderBy('id');
+    }
+
+    /** @return Collection<int, array<string, mixed>> */
+    public function bundleContents(int $bundleId): Collection
+    {
+        return $this->visible()->join('bundle_items as b', 'b.product_id', '=', 'p.id')
+            ->where('b.bundle_id', $bundleId)->addSelect('b.quantity')->orderBy('p.id')->get()->map($this->product(...));
     }
 }

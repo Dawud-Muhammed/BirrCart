@@ -50,7 +50,7 @@ export default function Spin({
             <div className="bc-work bc-program">
                 <PageHeader title={t('Spin & Win', 'ያሽከርክሩና ያሸንፉ')} description={t(
                         'Take a free spin for a chance at a reward on your next BirrCart order.',
-                        'በሚቀጥለው የብር Cart ትዕዛዝዎ ሽልማት ለማግኘት በነፃ ይሞክሩ።',
+                        'በሚቀጥለው የብር ካርት ትዕዛዝዎ ሽልማት ለማግኘት በነፃ ይሞክሩ።',
                     )} />
                 <div className="bc-program-grid">
                     <section className="bc-card bc-spin">

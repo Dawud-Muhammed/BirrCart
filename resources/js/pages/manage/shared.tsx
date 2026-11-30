@@ -60,7 +60,7 @@ export function ActionForm({
     onSaved?: () => void;
     transform?: (form: FormData) => void;
 }) {
-    const { t } = useStore();
+    const { t, validationText } = useStore();
     const [busy, setBusy] = useState(false);
     const [errors, setErrors] = useState<Record<string, string>>({});
     const [saved, setSaved] = useState(false);
@@ -94,7 +94,7 @@ export function ActionForm({
             {Object.keys(errors).length > 0 && (
                 <ul className="bc-errors" role="alert">
                     {Object.entries(errors).map(([key, msg]) => (
-                        <li key={key}>{msg}</li>
+                        <li key={key}>{validationText(msg)}</li>
                     ))}
                 </ul>
             )}

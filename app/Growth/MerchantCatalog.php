@@ -141,12 +141,18 @@ final class MerchantCatalog
         }
         try {
             DB::transaction(function () use ($data, $path, $disk, $actor) {
-                DB::table('products')->where('id', $data['product_id'])->lockForUpdate()->firstOrFail();
+                $product = DB::table('products')->where('id', $data['product_id'])->lockForUpdate()->firstOrFail();
                 if (! empty($data['replace_id'])) {
-                    $changed = DB::table('digital_files')->where('id', $data['replace_id'])->where('product_id', $data['product_id'])
-                        ->where('active', true)->update(['active' => false, 'updated_at' => now()]);
-                    if (! $changed) {
+                    $active = DB::table('digital_files')->where('id', $data['replace_id'])->where('product_id', $product->id)->where('active', true);
+                    $previous = (clone $active)->lockForUpdate()->first();
+                    if (! $previous) {
                         throw ValidationException::withMessages(['replace_id' => __('This version was already replaced. Refresh the file list.')]);
+                    }
+                    $active->update(['active' => false, 'updated_at' => now()]);
+                    if (preg_match('~^catalog/demo/([a-z0-9-]+)\.pdf$~D', $previous->path, $match)
+                        && $product->image === '/images/catalog/'.$match[1].'.webp'
+                        && ! DB::table('digital_files')->where('product_id', $product->id)->where('path', $previous->path)->where('active', true)->exists()) {
+                        DB::table('products')->where('id', $product->id)->update(['image' => null, 'updated_at' => now()]);
                     }
                 }
                 $id = DB::table('digital_files')->insertGetId(['product_id' => $data['product_id'], 'disk' => $disk, 'path' => $path, 'name' => $data['name'],

@@ -1,14 +1,8 @@
 @font-face {
-    font-family: 'Lobster';
-    src: url('/fonts/store/lobster-latin.woff2') format('woff2');
+    font-family: 'Google Sans';
+    src: url('/fonts/store/google-sans-latin.woff2') format('woff2');
     font-style: normal;
-    font-weight: 400;
-    font-display: swap;
-}
-@font-face {
-    font-family: 'BC Sans';
-    src: url('/fonts/store/dm-sans.woff2') format('woff2');
-    font-weight: 100 1000;
+    font-weight: 400 700;
     font-display: swap;
 }
 @font-face {
@@ -35,42 +29,37 @@
 
 :root {
     color-scheme: light;
-    --bc-paper: #fbfaf4;
+    --bc-paper: #ffffff;
     --bc-surface: #ffffff;
-    --bc-ink: #161b18;
-    --bc-forest: #123e30;
-    --bc-gold: #e7c888;
-    --bc-on-forest: #ffffff;
-    --bc-green: #16533e;
-    --bc-on-green: #ffffff;
-    --bc-muted: #515b52;
-    --bc-rule: #d6dace;
-    --bc-field-edge: #778479;
-    --bc-tint: #eaf2e6;
-    --bc-cream: #f4efe2;
-    --bc-green-hover: #064e28;
-    --bc-sale: #b12422;
+    --bc-ink: #102d63;
+    --bc-brand-blue: #0047be;
+    --bc-cyan: #00bdce;
+    --bc-cyan-ink: #00677d;
+    --bc-on-brand: #ffffff;
+    --bc-primary: #0047be;
+    --bc-on-primary: #ffffff;
+    --bc-muted: #40577a;
+    --bc-rule: #d0deee;
+    --bc-field-edge: #6b809c;
+    --bc-tint: #eaf6ff;
+    --bc-subtle: #ffffff;
+    --bc-primary-hover: #003994;
+    --bc-sale: #0047be;
     --bc-on-sale: #ffffff;
-    --bc-sale-tint: #fae9e7;
-    --bc-image-mat: #f3f4f0;
-    --bc-error: #942d38;
-    --bc-error-tint: #f8e9e9;
+    --bc-sale-tint: #eaf6ff;
+    --bc-image-mat: #ffffff;
+    --bc-error: #a12239;
+    --bc-error-tint: #fff1f4;
     --bc-on-error: var(--bc-surface);
-    --bc-success: #245342;
-    --bc-success-tint: #e2ede5;
-    --bc-wait: #624618;
-    --bc-wait-tint: #f4ecd7;
-    --bc-focus: #166936;
-    --bc-overlay: rgb(13 35 28 / 50%);
-    --bc-elevation: 0 7px 22px rgb(15 49 27 / 10%);
-    --bc-cinema-ink: #10261d;
-    --bc-cinema-night: #071911;
-    --bc-cinema-cream: #fff5de;
-    --bc-cinema-gold: #f1c97b;
-    --bc-sans: 'Lobster', 'BC Ethiopic', Georgia, serif;
-    --bc-data-font: 'BC Sans', 'BC Ethiopic', 'BC Sans Fallback', sans-serif;
+    --bc-success: #006455;
+    --bc-success-tint: #e9fbf5;
+    --bc-wait: #664300;
+    --bc-wait-tint: #fff7de;
+    --bc-focus: #005abd;
+    --bc-overlay: rgb(1 17 51 / 55%);
+    --bc-elevation: 0 8px 24px rgb(0 55 128 / 12%);
+    --bc-sans: 'Google Sans', 'BC Ethiopic', 'BC Sans Fallback', sans-serif;
     --bc-display: var(--bc-sans);
-    --bc-serif: var(--bc-display);
     --bc-text-xs: .875rem;
     --bc-text-sm: 1rem;
     --bc-text-base: 1.1rem;
@@ -107,28 +96,29 @@
 }
 @utility bc-dark-palette {
     color-scheme: dark;
-    --bc-paper: #101712;
-    --bc-surface: #1a241d;
-    --bc-ink: #f2f5ee;
-    --bc-green: #94dc9e;
-    --bc-on-green: #0d301b;
-    --bc-muted: #bec9bd;
-    --bc-rule: #36463a;
-    --bc-field-edge: #7d9480;
-    --bc-tint: #253b29;
-    --bc-cream: #1e2b22;
-    --bc-green-hover: #b2edb8;
-    --bc-sale: #ffaaa0;
-    --bc-on-sale: #3c110e;
-    --bc-sale-tint: #442621;
-    --bc-image-mat: #dce3d9;
-    --bc-error: #ffb5be;
-    --bc-error-tint: #452c32;
-    --bc-success: #c3e6ca;
-    --bc-success-tint: #294738;
-    --bc-wait: #f0d795;
-    --bc-wait-tint: #3f3826;
-    --bc-focus: #bce5a7;
+    --bc-paper: #000000;
+    --bc-surface: #000000;
+    --bc-ink: #edf6ff;
+    --bc-muted: #b0c6df;
+    --bc-primary: #86cfff;
+    --bc-on-primary: #00192c;
+    --bc-cyan-ink: #58dce8;
+    --bc-rule: #263f5b;
+    --bc-field-edge: #7897b5;
+    --bc-tint: #061e31;
+    --bc-subtle: #000000;
+    --bc-primary-hover: #c1eaff;
+    --bc-sale: #9adfff;
+    --bc-on-sale: #001a36;
+    --bc-sale-tint: #07243c;
+    --bc-image-mat: #000000;
+    --bc-error: #ffadb9;
+    --bc-error-tint: #33101b;
+    --bc-success: #8af4d1;
+    --bc-success-tint: #08251d;
+    --bc-wait: #ffe19d;
+    --bc-wait-tint: #2c210b;
+    --bc-focus: #62dbff;
 }
 .dark {
     @apply bc-dark-palette;
@@ -143,9 +133,9 @@
     --background: var(--bc-paper); --foreground: var(--bc-ink);
     --card: var(--bc-surface); --card-foreground: var(--bc-ink);
     --popover: var(--bc-surface); --popover-foreground: var(--bc-ink);
-    --primary: var(--bc-green); --primary-foreground: var(--bc-on-green);
+    --primary: var(--bc-primary); --primary-foreground: var(--bc-on-primary);
     --secondary: var(--bc-tint); --secondary-foreground: var(--bc-ink);
-    --muted: var(--bc-cream); --muted-foreground: var(--bc-muted);
+    --muted: var(--bc-subtle); --muted-foreground: var(--bc-muted);
     --accent: var(--bc-tint); --accent-foreground: var(--bc-ink);
     --destructive: var(--bc-error); --destructive-foreground: var(--bc-error);
     --border: var(--bc-rule); --input: var(--bc-field-edge); --ring: var(--bc-focus);

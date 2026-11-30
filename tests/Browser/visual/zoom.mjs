@@ -41,23 +41,10 @@ try {
                     { level, host: origin.host },
                 );
                 await page.waitForTimeout(180);
-                const sample = await page.evaluate(async () => {
-                    const rail = document.querySelector('#store-categories');
-                    let categoryFocusFailures = 0;
-                    if (rail && rail.scrollWidth > rail.clientWidth) {
-                        const previous = rail.scrollLeft;
-                        for (const link of rail.querySelectorAll('a[href]')) {
-                            link.focus();
-                            await new Promise(resolve=>setTimeout(resolve,220));
-                            const target=link.getBoundingClientRect(), region=rail.getBoundingClientRect();
-                            if(target.left<region.left-1 || target.right>region.right+1) categoryFocusFailures++;
-                        }
-                        rail.scrollTo({left:previous,behavior:'instant'});
-                    }
+                const sample = await page.evaluate(() => {
                     const selectors =
                         "main button, main a[href], header button, header a[href], main input, main select";
                     return {
-                        categoryFocusFailures,
                         width: innerWidth,
                         pageWidth: document.documentElement.scrollWidth,
                         lang: document.documentElement.lang,
@@ -71,8 +58,7 @@ try {
                                 )
                                     return false;
                                 const r = el.getBoundingClientRect();
-                                const scroller = el.parentElement?.closest(".bc-category-strip, #store-categories");
-                                return !scroller && (r.left < -1 || r.right > innerWidth + 1);
+                                return r.left < -1 || r.right > innerWidth + 1;
                             })
                             .map(
                                 (el) =>
@@ -88,7 +74,7 @@ try {
         }
     await writeFile(process.argv[2], JSON.stringify(results, null, 1) + "\n");
     const failed = results.filter(
-        (s) => s.pageWidth > s.width + 1 || s.lang !== s.wantedLanguage || s.clipped.length || s.categoryFocusFailures,
+        (s) => s.pageWidth > s.width + 1 || s.lang !== s.wantedLanguage || s.clipped.length,
     );
     console.log(
         "Browser zoom samples",

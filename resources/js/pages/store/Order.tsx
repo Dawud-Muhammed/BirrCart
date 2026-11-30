@@ -53,7 +53,7 @@ export default function Order({
     instructions,
     guest_access_url,
 }: OrderProps) {
-    const { t, money, lang } = useStore();
+    const { t, money, lang, validationText } = useStore();
     const evidence = useForm({ evidence: "" }),
         pay = useForm({});
     const [saved, setSaved] = useState(false);
@@ -198,7 +198,7 @@ export default function Order({
                                             )}
                                             {Object.entries(evidence.errors).map(([key, v]) => (
                                                 <p key={key} id={key === "evidence" ? "reference-error" : undefined} role="alert" className="bc-error">
-                                                    {v}
+                                                    {validationText(v)}
                                                 </p>
                                             ))}
                                         </form>
@@ -209,7 +209,7 @@ export default function Order({
                                 .filter((v): v is string => typeof v === "string")
                                 .map((v) => (
                                     <p key={v} role="alert" className="bc-error">
-                                        {v}
+                                        {validationText(v)}
                                     </p>
                                 ))}
                         </section>

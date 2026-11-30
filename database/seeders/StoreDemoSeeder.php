@@ -2,6 +2,7 @@
 
 namespace Database\Seeders;
 
+use App\Models\Product;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
@@ -31,21 +32,19 @@ final class StoreDemoSeeder extends Seeder
                 ['client-brief', 'Client Brief', 'የደንበኛ ፕሮጀክት መግለጫ', 'Designers', 15000, 'Collect a client’s context, audience, creative direction and delivery requirements.', 'የደንበኛውን ዳራ፣ ታዳሚ፣ አቅጣጫና የማስረከቢያ ፍላጎት ይመዝግቡ።'],
             ];
             $ids = [];
+            $stockWorksheetCreated = false;
             foreach ($downloads as [$slug, $name, $am, $category, $price, $desc, $descAm]) {
-                $id = $this->add($slug, $name, $am, 'digital', $category, $price, $desc, $descAm, [
+                $product = $this->add($slug, $name, $am, 'digital', $category, $price, $desc, $descAm, [
                     'format' => 'A4 PDF · English', 'format_am' => 'A4 PDF · በእንግሊዝኛ',
                     'benefits' => 'Print at actual size whenever you need a fresh copy.', 'benefits_am' => 'አዲስ ቅጽ ሲያስፈልግዎ በዋናው መጠን ያትሙ።',
                 ]);
+                $id = (int) $product->getKey();
                 $ids[$slug] = $id;
-                $path = 'catalog/demo/'.$slug.'.pdf';
-                $bytes = file_get_contents(database_path('demo/'.$slug.'.pdf'));
-                if ($bytes === false || ! Storage::disk($disk)->put($path, $bytes, ['visibility' => 'private'])) {
-                    throw new \RuntimeException('Could not seed the private sample PDF.');
+                if ($slug === 'stock-worksheet') {
+                    $stockWorksheetCreated = $product->wasRecentlyCreated;
                 }
-                if (! DB::table('digital_files')->where('product_id', $id)->where('path', $path)->exists()) {
-                    DB::table('digital_files')->insert(['product_id' => $id, 'disk' => $disk, 'path' => $path, 'name' => $name.'.pdf', 'active' => true, 'created_at' => now(), 'updated_at' => now()]);
-                } else {
-                    DB::table('digital_files')->where('product_id', $id)->where('path', $path)->where('disk', '!=', $disk)->update(['disk' => $disk, 'updated_at' => now()]);
+                if ($product->getAttribute('kind') === 'digital') {
+                    $this->seedFile($disk, $id, $slug, $name);
                 }
             }
             if (! isset($ids['weekly-planner'], $ids['content-calendar'], $ids['stock-worksheet'])) {
@@ -63,16 +62,19 @@ final class StoreDemoSeeder extends Seeder
             ];
             $serviceIds = [];
             foreach ($services as [$name, $am, $category, $desc, $descAm, $price]) {
-                $serviceIds[] = $this->add(Str::slug($name), $name, $am, 'service', $category, $price, $desc, $descAm, [
+                $service = $this->add(Str::slug($name), $name, $am, 'service', $category, $price, $desc, $descAm, [
                     'deliverables' => $desc, 'deliverables_am' => $descAm, 'turnaround' => '3 business days after the brief is accepted', 'turnaround_am' => 'መግለጫው ከተቀበለ በኋላ በ3 የሥራ ቀናት',
                     'revisions' => 'One revision', 'revisions_am' => 'አንድ ማሻሻያ', 'requirements' => 'Share your business name, audience, goal and any existing material.', 'requirements_am' => 'የንግድዎን ስም፣ ታዳሚ፣ ግብና ያሉዎትን ሰነዶች ያጋሩ።',
                 ]);
+                $serviceIds[] = $service->getKey();
             }
             $pack = $this->add('studio-desk-pack', 'The Studio Desk Pack', 'የስቱዲዮ ጠረጴዛ ጥቅል', 'bundle', 'Studio Packs', 54000,
                 'A clothbound notebook for your desk and a printable weekly planner for the plans ahead.',
                 'ለጠረጴዛዎ በጨርቅ የተሸፈነ ማስታወሻና ለቀጣዩ ሳምንት ሊታተም የሚችል የእቅድ ቅጽ።');
-            foreach ([$notebook, $ids['weekly-planner']] as $id) {
-                DB::table('bundle_items')->insertOrIgnore(['bundle_id' => $pack, 'product_id' => $id, 'quantity' => 1]);
+            if ($pack->wasRecentlyCreated) {
+                foreach ([$notebook->getKey(), $ids['weekly-planner']] as $id) {
+                    DB::table('bundle_items')->insert(['bundle_id' => $pack->getKey(), 'product_id' => $id, 'quantity' => 1]);
+                }
             }
             foreach ([['Bole', 'ቦሌ', 8500], ['Kirkos', 'ቂርቆስ', 6500], ['Arada', 'አራዳ', 7000]] as [$name, $am, $fee]) {
                 if (! DB::table('delivery_zones')->where('name', $name)->exists()) {
@@ -80,28 +82,45 @@ final class StoreDemoSeeder extends Seeder
                 }
             }
             if (! DB::table('homepage_sections')->exists()) {
-                foreach ([['weekly_pack', $pack], ['featured', $notebook], ['featured', $ids['weekly-planner']], ['featured', $serviceIds[0]], ['recommended', $ids['content-calendar']]] as $position => [$slot, $product]) {
+                foreach ([['weekly_pack', $pack->getKey()], ['featured', $notebook->getKey()], ['featured', $ids['weekly-planner']], ['featured', $serviceIds[0]], ['recommended', $ids['content-calendar']]] as $position => [$slot, $product]) {
                     DB::table('homepage_sections')->insert(['slot' => $slot, 'product_id' => $product, 'title' => '', 'title_am' => '', 'body' => '', 'body_am' => '', 'position' => $position, 'active' => true, 'created_at' => now(), 'updated_at' => now()]);
                 }
             }
-            if (! DB::table('promotions')->where('product_id', $ids['stock-worksheet'])->exists()) {
+            if ($stockWorksheetCreated) {
                 DB::table('promotions')->insert(['product_id' => $ids['stock-worksheet'], 'name' => 'Studio opening offer', 'price_minor' => 10000, 'starts_at' => now()->startOfDay(), 'ends_at' => now()->addWeek()->startOfDay(), 'active' => true, 'created_at' => now(), 'updated_at' => now()]);
             }
         });
     }
 
-    /** @param array<string, string> $details */
-    private function add(string $slug, string $name, string $nameAm, string $kind, string $category, int $price, string $desc, string $descAm, array $details = [], int $stock = 0): int
+    private function seedFile(string $disk, int $productId, string $slug, string $name): void
     {
-        $existing = DB::table('products')->where('slug', $slug)->value('id');
-        if ($existing) {
-            return (int) $existing;
+        $path = 'catalog/demo/'.$slug.'.pdf';
+        $files = DB::table('digital_files')->where('product_id', $productId);
+        $file = (clone $files)->where('path', $path)->first();
+        if ($file && (! $file->active || $file->disk !== $disk)) {
+            return;
         }
+        if (! $file && $files->exists()) {
+            return;
+        }
+        if (! Storage::disk($disk)->exists($path)) {
+            $bytes = file_get_contents(database_path('demo/'.$slug.'.pdf'));
+            if ($bytes === false || ! Storage::disk($disk)->put($path, $bytes, ['visibility' => 'private'])) {
+                throw new \RuntimeException('Could not seed the private catalog PDF.');
+            }
+        }
+        if (! $file) {
+            DB::table('digital_files')->insert(['product_id' => $productId, 'disk' => $disk, 'path' => $path, 'name' => $name.'.pdf', 'active' => true, 'created_at' => now(), 'updated_at' => now()]);
+        }
+    }
 
-        return (int) DB::table('products')->insertGetId([
-            'slug' => $slug, 'name' => $name, 'name_am' => $nameAm, 'kind' => $kind, 'category' => $category, 'description' => $desc,
-            'description_am' => $descAm, 'price_minor' => $price, 'stock' => $stock, 'active' => true,
-            'image' => '/images/store/'.$slug.'.webp', 'details' => json_encode($details, JSON_THROW_ON_ERROR), 'created_at' => now(), 'updated_at' => now(),
-        ]);
+    /** @param array<string, string> $details */
+    private function add(string $slug, string $name, string $nameAm, string $kind, string $category, int $price, string $desc, string $descAm, array $details = [], int $stock = 0): Product
+    {
+        return Product::query()->firstOrCreate(['slug' => $slug], fn () => Product::factory()->raw([
+            'slug' => $slug, 'name' => $name, 'name_am' => $nameAm, 'kind' => $kind, 'category' => $category,
+            'description' => $desc, 'description_am' => $descAm, 'price_minor' => $price, 'stock' => $stock,
+            'active' => true, 'image' => $kind === 'digital' ? CatalogImageSeeder::documentPreview($slug) : null, 'details' => $details,
+        ]));
     }
 }

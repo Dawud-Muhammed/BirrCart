@@ -14,7 +14,7 @@ interface CheckoutProps {
 }
 type QuoteState = { key: string; cart: CartQuote; error: string };
 export default function Checkout({ cart, zones, methods, checkout_token, has_reward }: CheckoutProps) {
-    const { t, money, user, lang } = useStore();
+    const { t, money, user, lang, validationText } = useStore();
     const form = useForm({
         checkout_token,
         name: user?.name ?? "",
@@ -114,7 +114,7 @@ export default function Checkout({ cart, zones, methods, checkout_token, has_rew
     const issue = (name: keyof typeof data) =>
         errors[name] && (
             <span className="bc-error" id={"checkout-issue-" + name} role="alert">
-                {errors[name]}
+                {validationText(errors[name] ?? "")}
             </span>
         );
     const fields = new Set([
@@ -427,7 +427,7 @@ export default function Checkout({ cart, zones, methods, checkout_token, has_rew
                                         .filter(([k]) => !fields.has(k))
                                         .map(([k, v]) => (
                                             <p key={k} className="bc-error">
-                                                {v}
+                                                {validationText(v)}
                                             </p>
                                         ))}
                                 </div>

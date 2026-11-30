@@ -2,6 +2,15 @@ import { Link, useForm } from '@inertiajs/react';
 import {
     BriefcaseBusiness,
     Download,
+    CalendarDays,
+    Clapperboard,
+    LayoutPanelTop,
+    MonitorCheck,
+    NotebookPen,
+    Palette,
+    PenLine,
+    Presentation,
+    Share2,
     Layers3,
     Package,
     ShoppingBag,
@@ -27,24 +36,23 @@ export function Kind({ kind }: { kind: Product['kind'] }) {
         </span>
     );
 }
-const catalogArt = new Set([
-    'studio-notebook',
-    'studio-desk-pack',
-    'weekly-planner',
-    'application-log',
-    'study-plan',
-    'content-calendar',
-    'client-brief',
-    'stock-worksheet',
-    'brand-starter-session',
-    'poster-design',
-    'social-media-plan',
-    'short-video-edit',
-    'content-writing',
-    'website-design-review',
-    'product-catalogue-layout',
-    'campaign-planning',
-]);
+const kindIcons = {
+    physical: Package,
+    digital: Download,
+    service: BriefcaseBusiness,
+    bundle: Layers3,
+};
+const categoryIcons = {
+    Branding: Palette,
+    Design: LayoutPanelTop,
+    Stationery: NotebookPen,
+    'Social Media': Share2,
+    'Video Editing': Clapperboard,
+    'Content Creation': PenLine,
+    'Website Design': MonitorCheck,
+    'Catalogue Design': Presentation,
+    'Digital Marketing': CalendarDays,
+} as const;
 
 export function ProductImage({
     product,
@@ -52,37 +60,44 @@ export function ProductImage({
     decorative = false,
     sizes,
 }: {
-    product: Pick<Product, 'image' | 'name' | 'name_am'> & { slug?: string };
+    product: Pick<Product, 'kind' | 'image' | 'name' | 'name_am'> & {
+        category?: string;
+    };
     priority?: boolean;
     decorative?: boolean;
     sizes?: string;
 }) {
     const { t } = useStore();
-    if (!product.image)
+    const [failed, setFailed] = useState<string>();
+    const [useOriginal, setUseOriginal] = useState<string>();
+    const image = product.image;
+    if (!image || image === failed) {
+        const category = product.category as
+            | keyof typeof categoryIcons
+            | undefined;
+        const Icon =
+            (category && Object.hasOwn(categoryIcons, category)
+                ? categoryIcons[category]
+                : null) ??
+            kindIcons[product.kind] ??
+            Package;
         return (
             <div
                 className="bc-no-image"
-                aria-hidden={decorative || undefined}
-                role={decorative ? undefined : 'img'}
-                aria-label={
-                    decorative ? undefined : t('Image unavailable', 'ምስል የለም')
-                }
+                data-kind={product.kind}
+                aria-hidden="true"
             >
-                <Package aria-hidden="true" />
+                <Icon aria-hidden="true" />
             </div>
         );
-    const image =
-        product.image === '/images/store/brand-studio.webp' &&
-        product.slug &&
-        catalogArt.has(product.slug)
-            ? '/images/store/' + product.slug + '.webp'
-            : product.image;
-    const key = /^\/images\/store\/([a-z0-9-]+)\.webp$/.exec(image)?.[1];
-    const responsive = key !== undefined && catalogArt.has(key);
+    }
+    const responsive =
+        image !== useOriginal &&
+        /^\/images\/catalog\/[a-z0-9-]+\.webp$/.test(image);
     const thumb = image.replace(/\.webp$/, '-thumb.webp');
     return (
         <img
-            src={responsive && !priority ? thumb : image}
+            src={image}
             srcSet={
                 responsive ? thumb + ' 360w, ' + image + ' 960w' : undefined
             }
@@ -99,6 +114,14 @@ export function ProductImage({
             fetchPriority={priority ? 'high' : undefined}
             width={960}
             height={720}
+            onError={(event) => {
+                if (
+                    responsive &&
+                    event.currentTarget.currentSrc.endsWith(thumb)
+                )
+                    setUseOriginal(image);
+                else setFailed(image);
+            }}
         />
     );
 }
@@ -114,7 +137,13 @@ export function ProductPrice({ product }: { product: Product }) {
         </span>
     );
 }
-export function ProductCard({ product, wide = false }: { product: Product; wide?: boolean }) {
+export function ProductCard({
+    product,
+    wide = false,
+}: {
+    product: Product;
+    wide?: boolean;
+}) {
     const { t } = useStore();
     const saved = product.price_minor - product.selling_minor;
     const percent =
@@ -122,10 +151,20 @@ export function ProductCard({ product, wide = false }: { product: Product; wide?
             ? Math.floor((saved * 100) / product.price_minor)
             : 0;
     return (
-        <article className={wide ? 'bc-product-card bc-product-lead' : 'bc-product-card'}>
+        <article
+            className={
+                wide ? 'bc-product-card bc-product-lead' : 'bc-product-card'
+            }
+        >
             <Link href={'/products/' + product.slug}>
                 <div className="bc-cover">
-                    <ProductImage product={product} decorative sizes={wide ? '(min-width: 52rem) 50vw, 45vw' : undefined} />
+                    <ProductImage
+                        product={product}
+                        decorative
+                        sizes={
+                            wide ? '(min-width: 52rem) 50vw, 45vw' : undefined
+                        }
+                    />
                     {saved > 0 && (
                         <span className="bc-offer-chip">
                             {percent > 0
@@ -146,7 +185,7 @@ export function ProductCard({ product, wide = false }: { product: Product; wide?
     );
 }
 export function AddToCart({ product }: { product: Product }) {
-    const { t } = useStore();
+    const { t, validationText } = useStore();
     const form = useForm({ product_id: product.id, quantity: 1 });
     const [added, setAdded] = useState(false);
     const soldOut = product.kind === 'physical' && product.stock < 1;
@@ -183,9 +222,9 @@ export function AddToCart({ product }: { product: Product }) {
                         )}
                     </Link>
                 )}
-                {Object.values(form.errors).map((s) => (
-                    <p className="bc-error" key={s}>
-                        {s}
+                {Object.entries(form.errors).map(([field, message]) => (
+                    <p className="bc-error" key={field}>
+                        {validationText(message)}
                     </p>
                 ))}
             </div>
@@ -197,7 +236,7 @@ export function EarnLink() {
     if (!affiliateEnabled) return null;
     return (
         <Link className="bc-earn" href="/affiliate-program">
-            {t('Earn with ብር Cart', 'ከብር Cart ጋር ይሥሩ')}
+            {t('Earn with BirrCart', 'ከBirrCart ጋር ይሥሩ')}
         </Link>
     );
 }

@@ -1,68 +1,69 @@
 @media (prefers-reduced-motion: no-preference) {
     .bc-product-card,
-    .bc-department-pic {
-        transition:
-            transform var(--bc-fast) var(--bc-ease),
-            box-shadow var(--bc-fast) var(--bc-ease),
-            border-color var(--bc-fast) var(--bc-ease);
-    }
+    .bc-department,
+    .bc-store .bc-no-image svg,
     .bc-cover img,
-    .bc-department-pic img,
-    .bc-detail-art img {
-        transition: transform var(--bc-medium) var(--bc-ease);
-    }
-    .bc-cover-caption h3,
-    .bc-department {
-        transition: color var(--bc-fast) var(--bc-ease);
-    }
-    .bc-product-card:focus-within .bc-cover img,
-    .bc-department:focus-visible img {
-        transform: scale(1.04);
+    .bc-detail-art img,
+    .bc-feature-art,
+    .bc-store .bc-department svg,
+    .bc-store .bc-text-link,
+    .bc-store .bc-footer a {
+        transition:
+            transform var(--bc-medium) var(--bc-ease),
+            color var(--bc-fast),
+            border-color var(--bc-fast),
+            box-shadow var(--bc-medium) var(--bc-ease);
     }
     .bc-product-card:focus-within h3,
     .bc-store .bc-department:focus-visible {
-        color: var(--bc-green);
+        color: var(--bc-primary);
     }
     .bc-bag [data-added='true'] {
         animation: bc-cart-increment var(--bc-medium) var(--bc-ease) 1;
     }
-    .bc-button:active,
+    .bc-store .bc-button:active,
     .bc-stepper button:active {
         transform: scale(0.98);
     }
+    .bc-store [data-scroll-entrance='shown']:not(:focus-within) {
+        animation: bc-scroll-arrive var(--bc-medium) var(--bc-ease) both;
+    }
     @media (hover: hover) and (pointer: fine) {
-        .bc-product-card:hover {
-            transform: translateY(calc(-0.5 * var(--bc-s1)));
-            border-color: var(--bc-green);
+        .bc-product-card:hover,
+        .bc-store .bc-department:hover {
+            transform: translateY(-3px);
+            border-color: var(--bc-primary);
             box-shadow: var(--bc-elevation);
         }
         .bc-product-card:hover .bc-cover img,
-        .bc-store .bc-department:hover img,
         .bc-detail-art:hover img {
-            transform: scale(1.04);
+            transform: scale(1.025);
+        }
+        .bc-product-card:hover .bc-no-image svg,
+        .bc-department:hover svg {
+            transform: rotate(-4deg) scale(1.06);
         }
         .bc-product-card:hover h3,
         .bc-store .bc-department:hover {
-            color: var(--bc-green);
+            color: var(--bc-primary);
         }
-    }
-    @supports (animation-timeline: view()) and (animation-range: exit) {
-        .bc-offer {
-            view-timeline-name: --offer-exit;
+        .bc-feature-stage:hover .bc-feature-art[data-document='true'] {
+            transform: translateY(-2px) rotate(-1deg);
         }
-        .bc-offer-exposure {
-            animation: bc-offer-pan var(--bc-slow) linear both;
-            animation-timeline: --offer-exit;
-            animation-range: exit 0% exit 90%;
+        .bc-store .bc-text-link:hover,
+        .bc-store .bc-footer a:not(.bc-brand):hover {
+            transform: translateX(2px);
         }
     }
 }
-@keyframes bc-offer-pan {
+@keyframes bc-scroll-arrive {
     from {
-        transform: scale(1);
+        opacity: 0.92;
+        translate: 0 0.45rem;
     }
     to {
-        transform: scale(1.045);
+        opacity: 1;
+        translate: none;
     }
 }
 @keyframes bc-cart-increment {

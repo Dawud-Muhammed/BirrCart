@@ -50,6 +50,8 @@ const applyTheme = (appearance: Appearance): void => {
 
     document.documentElement.classList.toggle('dark', isDark);
     document.documentElement.style.colorScheme = isDark ? 'dark' : 'light';
+    document.querySelector<HTMLMetaElement>('meta[name="theme-color"]')
+        ?.setAttribute('content', isDark ? 'black' : 'white');
 };
 
 const subscribe = (callback: () => void) => {

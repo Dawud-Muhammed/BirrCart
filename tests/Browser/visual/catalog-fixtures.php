@@ -4,6 +4,7 @@ use App\Commerce\CartQuote;
 use App\Commerce\Checkout;
 use App\Commerce\OrderLifecycle;
 use App\Models\User;
+use App\Storefront\StoreLanguage;
 use Illuminate\Contracts\Console\Kernel;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\URL;
@@ -22,7 +23,8 @@ if (isset($argv[1]) && $argv[1] === 'error') {
     if (! in_array($code, [403, 404, 419, 429, 500, 503], true) || ! in_array($locale, ['en', 'am'], true)) {
         throw new RuntimeException('Invalid error view.');
     }
-    app()->setLocale($locale);
+    request()->cookies->set(StoreLanguage::COOKIE, $locale);
+    request()->headers->set('Accept-Language', $locale);
     echo view('errors.'.$code)->render();
     exit;
 }

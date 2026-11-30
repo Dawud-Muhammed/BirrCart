@@ -1,104 +1,62 @@
-import { chromium } from 'playwright';
+import { chromium, expect } from '@playwright/test';
 import { mkdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
-const evidence = process.argv[2];
+
+const output = process.argv[2];
 const origin = new URL(
     process.env.BIRRCART_METRICS_ORIGIN || 'http://127.0.0.1:8042',
 );
-if (!evidence || origin.hostname !== '127.0.0.1')
-    throw Error('Use a loopback origin and supply an evidence directory.');
-await mkdir(evidence, { recursive: true });
+if (!output || origin.hostname !== '127.0.0.1')
+    throw Error('Use a loopback origin and provide an evidence directory.');
+await mkdir(output, { recursive: true });
 const browser = await chromium.launch();
 const report = [];
 try {
-    for (const motion of ['no-preference', 'reduce']) {
-        const context = await browser.newContext({
-            viewport: { width: 390, height: 844 },
-            reducedMotion: motion,
-        });
-        const page = await context.newPage();
-        await page.goto(origin.href);
-        await page.evaluate(() => document.fonts.ready);
-        const narrative = page.locator('.bc-cinema-copy');
-        if (await narrative.count() !== 1) throw Error('Expected the studio homepage');
-        const supported = await page.evaluate(
-            () =>
-                CSS.supports('animation-timeline', 'view()') &&
-                CSS.supports('animation-range', 'exit'),
-        );
-        const samples = [];
-        for (const target of [0, 280]) {
-            await page.evaluate(
-                (y) => window.scrollTo({ top: y, behavior: 'instant' }),
-                target,
-            );
-            if (target > 0 && motion === 'no-preference') {
-                await page.waitForFunction(() => Boolean(document.querySelector('.bc-cinema-copy')?.style.transform));
+    for (const reducedMotion of ['no-preference', 'reduce']) {
+        for (const route of ['/', '/shop']) {
+            const page = await browser.newPage({
+                viewport: { width: 390, height: 844 },
+                reducedMotion,
+            });
+            await page.goto(new URL(route, origin).href, {
+                waitUntil: 'networkidle',
+            });
+            await page.evaluate(() => document.fonts.ready);
+            const card = page.locator('main .bc-product-card').last();
+            if (reducedMotion === 'no-preference') {
+                await expect(card).toHaveAttribute('data-scroll-entrance', 'ready');
             }
-            await page.waitForTimeout(120);
-            const state = await page.evaluate(() => {
-                const photo = document.querySelector('.bc-offer-exposure');
-                return {
-                    scroll: scrollY,
-                    photo: getComputedStyle(photo).transform,
-                    animation: getComputedStyle(photo).animationName,
-                    narrative: document.querySelector('.bc-cinema-copy').style.transform,
-                    heading: document.querySelector('h1')?.innerText,
-                };
-            });
-            samples.push(state);
-            await page.screenshot({
-                path: path.join(
-                    evidence,
-                    'hero-' + motion + '-' + target + '.jpg',
-                ),
-                type: 'jpeg',
-                quality: 72,
-            });
-        }
-        const categoryButtons = page.locator('.bc-departments button');
-        const strip = page.locator('.bc-departments ul').first();
-        let keyboardAdvance = false;
-        if (
-            (await categoryButtons.count()) === 2 &&
-            (await categoryButtons.last().isVisible())
-        ) {
-            await categoryButtons.last().focus();
-            const before = await strip.evaluate((el) => el.scrollLeft);
+            await expect(card).toBeVisible();
+            await card.scrollIntoViewIfNeeded();
+            if (reducedMotion === 'no-preference') {
+                await expect(card).toHaveAttribute(
+                    'data-scroll-entrance',
+                    'shown',
+                );
+            } else {
+                await expect(card).not.toHaveAttribute(
+                    'data-scroll-entrance',
+                    'shown',
+                );
+            }
+            const item = card.getByRole('link');
+            await item.focus();
+            await expect(item).toBeFocused();
+            const href = await item.getAttribute('href');
             await page.keyboard.press('Enter');
-            await page.waitForTimeout(100);
-            keyboardAdvance =
-                (await strip.evaluate((el) => el.scrollLeft)) > before;
+            await expect(page).toHaveURL(new URL(href, origin).href);
+            await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+            report.push({ route, reducedMotion, product: href });
+            await page.close();
         }
-        report.push({
-            motion,
-            supported,
-            samples,
-            categoryButtons: await categoryButtons.count(),
-            keyboardAdvance,
-        });
-        await context.close();
     }
 } finally {
     await browser.close();
 }
 await writeFile(
-    path.join(evidence, 'motion.json'),
+    path.join(output, 'motion.json'),
     JSON.stringify(report, null, 2) + '\n',
 );
-for (const row of report) {
-    const [first, last] = row.samples;
-    if (!first.heading || !last.heading || !row.keyboardAdvance)
-        throw Error('Heading or keyboard category navigation failed');
-    if (
-        row.motion === 'reduce' &&
-        (first.animation !== 'none' || first.photo !== last.photo || last.narrative !== '')
-    )
-        throw Error('Reduced-motion fallback differs while scrolling');
-    if (
-        row.motion === 'no-preference' &&
-        (last.narrative === '' || (row.supported && first.photo === last.photo))
-    )
-        throw Error('Supported hero timeline failed to advance');
-}
-console.log('Both motion preferences and keyboard category navigation passed.');
+console.log(
+    'Homepage and catalog scrolled and opened product links with both motion preferences.',
+);

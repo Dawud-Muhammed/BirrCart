@@ -15,6 +15,7 @@ import { useEffect, type ReactNode } from 'react';
 import { formatMoney } from './format';
 import { CartCount } from './CartCount';
 import { useAppearance } from '@/hooks/use-appearance';
+import { useValidationText } from '@/locales/validation';
 
 interface StoreUser {
     id: number;
@@ -24,6 +25,7 @@ interface StoreUser {
 }
 interface Shared {
     locale?: string;
+    csrfToken?: string;
     auth?: { user: StoreUser | null };
     cartCount?: number;
     spinEnabled?: boolean;
@@ -35,6 +37,7 @@ interface Shared {
 
 export function useStore() {
     const { props } = usePage<Shared>();
+    const validationText = useValidationText();
     const lang = props.locale === 'am' ? 'am' : 'en';
     const t = (english: string, amharic?: string | null) =>
         lang === 'am' && amharic ? amharic : english;
@@ -43,6 +46,7 @@ export function useStore() {
         t,
         lang,
         money,
+        validationText,
         user: props.auth?.user ?? null,
         cartCount: Number(props.cartCount ?? 0),
         spinEnabled: props.spinEnabled === true,
@@ -52,11 +56,17 @@ export function useStore() {
     };
 }
 
-export function Brand() {
+export function Brand({ stacked = false }: { stacked?: boolean }) {
     return (
         <Link href="/" className="bc-brand">
-            <span className="bc-logomark">ብር</span>{' '}
-            <span className="bc-wordmark">BirrCart</span>
+            <img
+                className={stacked ? 'bc-logo-stacked' : 'bc-logo-horizontal'}
+                src={stacked ? '/brand/birrcart.png' : '/brand/birrcart-horizontal.png'}
+                width={stacked ? 320 : 545}
+                height={stacked ? 275 : 138}
+                alt="BirrCart"
+                loading={stacked ? 'lazy' : 'eager'}
+            />
         </Link>
     );
 }
@@ -86,11 +96,29 @@ export function StoreLayout({
         support,
         staging,
     } = useStore();
-    const { url } = usePage();
+    const { url, props } = usePage<Shared>();
+    const nextLanguage = lang === 'en' ? 'am' : 'en';
     const { resolvedAppearance, updateAppearance } = useAppearance();
     useEffect(() => {
         document.documentElement.lang = lang;
-    }, [lang]);
+        let refreshing = false;
+        const syncLanguage = () => {
+            if (refreshing || document.hidden) return;
+            const preference = document.cookie.match(/(?:^|;\s*)birrcart_language=(en|am)(?:;|$)/)?.[1];
+            if (preference && preference !== lang) {
+                refreshing = true;
+                router.reload({ onFinish: () => { refreshing = false; } });
+            }
+        };
+        const frame = requestAnimationFrame(syncLanguage);
+        window.addEventListener('pageshow', syncLanguage);
+        document.addEventListener('visibilitychange', syncLanguage);
+        return () => {
+            cancelAnimationFrame(frame);
+            window.removeEventListener('pageshow', syncLanguage);
+            document.removeEventListener('visibilitychange', syncLanguage);
+        };
+    }, [lang, url]);
     const isDark = resolvedAppearance === 'dark';
     const nav = [
         ['/', t('Home', 'መነሻ')],
@@ -135,8 +163,9 @@ export function StoreLayout({
         current.pathname === '/shop' && kind === 'bundle'
             ? '/shop?kind=bundle'
             : current.pathname;
-    const fullImage =
-        image && canonical ? new URL(image, canonical).href : undefined;
+    const fullImage = canonical
+        ? new URL(image || '/brand/birrcart.png', canonical).href
+        : undefined;
     const msg =
         description ??
         t(
@@ -211,20 +240,30 @@ export function StoreLayout({
                             <Link className="bc-top-help" href="/support">
                                 {t('Help', 'እርዳታ')}
                             </Link>
-                            <button
-                                lang={lang === 'en' ? 'am' : 'en'}
-                                onClick={() =>
-                                    router.post(
-                                        '/language/' +
-                                            (lang === 'en' ? 'am' : 'en'),
-                                        {},
-                                        { preserveScroll: true },
-                                    )
-                                }
+                            <form
+                                method="post"
+                                action={'/language/' + nextLanguage}
+                                onSubmit={(event) => {
+                                    event.preventDefault();
+                                    const path = window.location.pathname + window.location.search;
+                                    const fragment = window.location.hash;
+                                    router.post('/language/' + nextLanguage, { return_to: path }, {
+                                        preserveScroll: true,
+                                        preserveState: true,
+                                        replace: true,
+                                        onSuccess: () => {
+                                            if (fragment) router.replace({ url: path + fragment, preserveScroll: true, preserveState: true });
+                                        },
+                                    });
+                                }}
                             >
-                                <Globe2 size={15} />
-                                {lang === 'en' ? 'አማርኛ' : 'English'}
-                            </button>
+                                <input type="hidden" name="_token" value={props.csrfToken ?? ''} />
+                                <input type="hidden" name="return_to" value={url} />
+                                <button type="submit" lang={nextLanguage} title={t('Change language', 'ቋንቋ ቀይር')}>
+                                    <Globe2 size={15} aria-hidden="true" />
+                                    {nextLanguage === 'am' ? 'አማርኛ' : 'English'}
+                                </button>
+                            </form>
                             <button
                                 className="bc-theme"
                                 aria-label={t(
@@ -386,7 +425,7 @@ export function StoreLayout({
             <footer className="bc-footer">
                 <div className="bc-wrap bc-footer-main">
                     <div>
-                        <Brand />
+                        <Brand stacked />
                     </div>
                     <div>
                         <h2>{t('Shop', 'ይግዙ')}</h2>

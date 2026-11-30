@@ -7,19 +7,19 @@ import { OrderSummary } from "../../components/store/OrderSummary";
 import { StoreLayout, useStore } from "../../components/store/StoreLayout";
 import type { CartQuote } from "../../components/store/types";
 export default function Cart({ cart }: { cart: CartQuote }) {
-    const { t, money } = useStore();
+    const { t, money, validationText } = useStore();
     const [busy, setBusy] = useState(false),
-        [error, setError] = useState("");
+        [errors, setErrors] = useState<string[]>([]);
     const change = (id: number, quantity: number | null) => {
         if (busy) return;
         setBusy(true);
-        setError("");
+        setErrors([]);
         const url = "/cart/items/" + id,
             opts = {
                 preserveScroll: true,
                 onFinish: () => setBusy(false),
                 onError: (errors: Record<string, string>) =>
-                    setError(Object.values(errors).join(" ")),
+                    setErrors(Object.values(errors)),
             };
         if (quantity === null) router.delete(url, opts);
         else router.patch(url, { quantity }, opts);
@@ -76,7 +76,7 @@ export default function Cart({ cart }: { cart: CartQuote }) {
                                 </article>
                             ))}
                             <p className="bc-error" role="alert">
-                                {error}
+                                {errors.map(validationText).join(" ")}
                             </p>
                             {cart.issues.map((s) => (
                                 <p className="bc-error" key={s}>

@@ -15,7 +15,7 @@
     gap: var(--bc-s5);
 }
 .bc-purchase .bc-panel h2 {
-    font-family: var(--bc-serif);
+    font-family: var(--bc-display);
     font-size: var(--bc-text-xl);
     line-height: 1.2;
 }
@@ -29,7 +29,7 @@
     color: var(--bc-ink);
 }
 .bc-purchase-summary h2 {
-    font-family: var(--bc-serif);
+    font-family: var(--bc-display);
     font-size: var(--bc-text-xl);
 }
 .bc-purchase-summary :is(.bc-field, .bc-button) {
@@ -59,12 +59,12 @@
 }
 .bc-purchase-summary .bc-total dd,
 .bc-receipt-amount {
-    font-family: var(--bc-serif);
+    font-family: var(--bc-display);
     font-size: var(--bc-text-2xl);
     line-height: 1.13;
 }
 .bc-purchase .bc-item-image {
-    background: var(--bc-cream, var(--bc-paper));
+    background: var(--bc-subtle, var(--bc-paper));
     border-radius: var(--bc-radius-card);
     overflow: hidden;
 }
@@ -132,7 +132,7 @@
     border: var(--bc-border-width) solid var(--bc-rule);
 }
 .bc-purchase .bc-method:has(input:checked) {
-    border-color: var(--bc-green);
+    border-color: var(--bc-primary);
     background: var(--bc-tint);
 }
 .bc-purchase :is(input, select, textarea)[aria-invalid="true"] {
@@ -179,4 +179,4 @@
     border: var(--bc-border-width) solid var(--bc-rule);
     background: var(--bc-surface);
 }
-.bc-purchase-summary .bc-total { color: var(--bc-green); }
+.bc-purchase-summary .bc-total { color: var(--bc-primary); }

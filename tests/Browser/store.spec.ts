@@ -117,7 +117,7 @@ test('a referred mobile order unlocks the file and reaches delivered through sep
     await fits(buyer);
     await buyer.getByRole('button', { name: 'Place order' }).click();
     await buyer.waitForURL(/\/orders\//);
-    const ref = buyer.url().split('/').at(-1);
+    const ref = new URL(buyer.url()).pathname.split('/').at(-1)!;
     await expect(buyer.getByText(/pending payment|awaiting payment/i).first()).toBeVisible();
     await expect(
         buyer.getByRole('link', { name: 'Weekly Planner.pdf' }),
@@ -142,6 +142,7 @@ test('a referred mobile order unlocks the file and reaches delivered through sep
     await owner.close();
     owner = await ownerSession.newPage();
     await owner.goto('/owner/orders/' + ref);
+    await expect(owner.locator('dd.ops-ref')).toHaveText(ref);
     for (const width of [390, 768, 1024, 1440]) {
         await owner.setViewportSize({
             width,
@@ -158,16 +159,26 @@ test('a referred mobile order unlocks the file and reaches delivered through sep
 
         for (const theme of ['light', 'dark'] as const) {
             await applyTheme(owner, theme);
-            // Only generated references and event timestamps vary between fixture runs.
             for (const lang of ['en', 'am'] as const) {
                 const suffix = lang === 'am' ? '-am' : '';
                 if (lang === 'am') await setLanguage(owner, lang);
                 await fits(owner);
+                // Different ULIDs wrap at different points in Google Sans on a phone.
+                // Use a fixed example in the screenshot after checking the actual order reference.
+                await owner.locator('.ops-ref').evaluateAll((references, orderReference) => {
+                    for (const element of references) {
+                        for (const node of element.childNodes) {
+                            if (node.nodeType === Node.TEXT_NODE && node.textContent) {
+                                node.textContent = node.textContent.replace(orderReference, 'BC-01J2YF86CRK6P18XZQMXKV0YTN');
+                            }
+                        }
+                    }
+                }, ref);
                 await expect(owner).toHaveScreenshot(
                     'owner-order-' + width + '-' + theme + suffix + '.png',
                     {
                         mask: [
-                            owner.locator('.ops-ref, time, .ops-panel small'),
+                            owner.locator('time, .ops-panel small'),
                             owner.getByText(/^Last checked ·/),
                             owner
                                 .locator('.ops-panel li p')
@@ -300,6 +311,7 @@ test('department search works from the phone header and missing pages keep the c
     expect(result.searchParams.get('q')).toBe('weekly planner');
 
     await setLanguage(page, 'am');
+    expect(new URL(page.url()).searchParams.get('q')).toBe('weekly planner');
     const missing = await page.request.get('/missing-catalog-page');
     expect(missing.status()).toBe(404);
     expect(await missing.text()).toContain('<html lang="am"');
@@ -310,8 +322,45 @@ test('department search works from the phone header and missing pages keep the c
         const errorPage = await noScript.newPage();
         await errorPage.goto(new URL('/missing-catalog-page', page.url()).href);
         await expect(errorPage.locator('html')).toHaveAttribute('lang', 'am');
-        await expect(errorPage.locator('body')).toHaveCSS('background-color', 'rgb(16, 23, 18)');
+        await expect(errorPage.locator('body')).toHaveCSS('background-color', 'rgb(0, 0, 0)');
+        await errorPage.getByRole('link', { name: 'English', exact: true }).click();
+        await expect(errorPage.locator('html')).toHaveAttribute('lang', 'en');
+        await errorPage.goto(new URL('/support', page.url()).href);
+        await expect(errorPage.locator('html')).toHaveAttribute('lang', 'en');
     } finally {
         await noScript.close();
     }
+});
+
+test('switching languages keeps drafts, validation messages and the current URL', async ({ page }) => {
+    await page.goto('/login?from=account#main-store');
+    const email = page.locator('input[name=email]');
+    const password = page.locator('input[name=password]');
+    await email.fill('language-check@example.test');
+    await password.fill('unsent-language-check');
+    await setLanguage(page, 'am');
+    await expect(email).toHaveValue('language-check@example.test');
+    await expect(password).toHaveValue('unsent-language-check');
+    await expect(page).toHaveURL(/\/login\?from=account#main-store$/);
+    await page.locator('[data-test=login-button]').click();
+    await expect(page.locator('#login-email-error')).toContainText('ኢሜይሉ');
+    await setLanguage(page, 'en');
+    await expect(page.locator('#login-email-error')).toHaveText('These credentials do not match our records.');
+
+    await page.goto('/products/studio-desk-pack');
+    await page.getByRole('button', { name: 'Add to cart' }).click();
+    await page.getByRole('link', { name: /Added .*View cart/ }).waitFor();
+    await page.goto('/checkout');
+    await page.getByLabel('Full name').fill('Draft Buyer');
+    await page.getByLabel('Email address').fill('draft@example.test');
+    await page.getByLabel('Delivery area').selectOption('outside');
+    await page.getByLabel('Delivery phone').fill('0911000000');
+    await page.getByLabel('Delivery address and landmark').fill('Draft address');
+    await setLanguage(page, 'am');
+    await expect(page.locator('main [autocomplete=name]')).toHaveValue('Draft Buyer');
+    await expect(page.locator('main [autocomplete=email]')).toHaveValue('draft@example.test');
+    await expect(page.locator('main [autocomplete=tel]')).toHaveValue('0911000000');
+    await expect(page.locator('main [autocomplete=street-address]')).toHaveValue('Draft address');
+    await expect(page.locator('main select').first()).toHaveValue('outside');
+    await expect(page.getByRole('alert')).toContainText('ከማድረሻ ክልላችን');
 });

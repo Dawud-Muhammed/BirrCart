@@ -1,6 +1,6 @@
 # BirrCart interface redesign
 
-This report records the preceding design at `26e70f2`. The [current storefront design and screenshots](../design.md) include the Lobster typography, studio film and interactive pack.
+This report records the preceding design at `26e70f2`. The current storefront uses the supplied BirrCart logo, Google Sans and previews from the printable files. [Current storefront](../design.md)
 
 BirrCart’s storefront now opens with the scheduled Studio Desk Pack, its configured price, a locally hosted studio photograph and a separate link to the product preview. Shoppers can move from a shelf to a product, build a mixed order, check delivery coverage and return to a receipt in the same bilingual shell. The owner sees the payment and the next fulfillment action together. The courier sees the assigned delivery and its available actions.
 

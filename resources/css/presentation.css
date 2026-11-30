@@ -1,47 +1,27 @@
-/* Cloth, warm paper and cut glass carry the studio photography into the shop. */
+/* Branded page surfaces and catalog layouts shared by both languages. */
 .bc-store, .bc-drawer, [data-slot="dialog-content"] {
     font-family: var(--bc-sans);
-    font-weight: 700;
+    font-weight: 500;
     line-height: 1.55;
 }
-.bc-store {
-    background-color: var(--bc-paper);
-    background-image: radial-gradient(ellipse at 95% 7rem, color-mix(in srgb, var(--bc-gold) 11%, transparent), transparent 35rem);
-}
-.bc-store :is(p, li, label, summary, small, dt, dd, a, button, select),
-.bc-drawer :is(a, button),
-.bc-store .bc-work :is(a, dt, dd),
-.bc-store .bc-field, .bc-store .bc-state {
-    font-weight: 700;
-}
-.bc-store :is(h1,h2,h3), .bc-store .bc-brand, .bc-drawer h2 {
-    font-family: var(--bc-display);
-    font-weight: 700;
-}
-.bc-store :is(.bc-money,.bc-price,.bc-bag b,.bc-stepper output,.bc-amount-line dd,.bc-total dd,time,code,pre),
-.bc-store :is(input:not([type="checkbox"]):not([type="radio"]),textarea),
-.bc-drawer :is(input,textarea) {
-    font-family: var(--bc-data-font);
-    font-weight: 700;
-}
+.bc-store { background: var(--bc-paper); }
+.bc-store :is(h1,h2,h3), .bc-drawer h2,
+.bc-store :is(.bc-button,.bc-money,.bc-price,.bc-stepper output), .ops-ref { font-weight: 700; }
 .bc-store[lang=am], .bc-drawer:lang(am) { line-height: 1.62; }
-.bc-store .bc-brand { gap: var(--bc-s2); letter-spacing: normal; }
-.bc-store .bc-logomark {
-    border-radius: 38% 38% 40% 40%;
-    background: linear-gradient(145deg, var(--bc-green), var(--bc-forest));
-    color: var(--bc-on-forest);
-    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--bc-gold) 48%, transparent);
+.bc-store .bc-brand {
+    width: fit-content; min-height: var(--bc-target);
+    max-width: 100%; display: inline-flex; align-items: center;
 }
-.dark .bc-store .bc-logomark { background: var(--bc-forest); }
-.bc-top {
-    background: linear-gradient(110deg, var(--bc-forest), var(--bc-cinema-ink));
-    color: var(--bc-cinema-cream);
+.bc-brand img { display: block; height: auto; }
+.bc-brand .bc-logo-horizontal { width: clamp(7.2rem, 12vw, 9.35rem); }
+.bc-brand .bc-logo-stacked { width: 6.6rem; }
+.dark .bc-brand img { background: white; border-radius: var(--bc-s2); padding: var(--bc-s1); }
+@media (scripting:none) and (prefers-color-scheme:dark) {
+    html[data-appearance=system] .bc-brand img { background: white; border-radius: var(--bc-s2); padding: var(--bc-s1); }
 }
-.bc-store .bc-masthead {
-    background: color-mix(in srgb, var(--bc-paper) 93%, transparent);
-    border-bottom-color: var(--bc-rule);
-    box-shadow: 0 3px 16px color-mix(in srgb, var(--bc-cinema-ink) 7%, transparent);
-}
+.bc-top { color: var(--bc-ink); background: var(--bc-surface); border-bottom: 1px solid var(--bc-rule); }
+.bc-top .lucide { color: var(--bc-cyan-ink); }
+.bc-store .bc-masthead { background: var(--bc-surface); border-bottom: 1px solid var(--bc-rule); }
 .bc-global-search { border-radius: var(--bc-radius-pill); }
 .bc-global-search select {
     border-radius: var(--bc-radius-pill) 0 0 var(--bc-radius-pill);
@@ -58,40 +38,23 @@
 .bc-store :is(.bc-page-heading h1,.bc-detail-title,.bc-work h1) { line-height: 1.16; }
 .bc-store[lang=am] :is(.bc-page-heading h1,.bc-detail-title,.bc-work h1) { line-height: 1.4; }
 
-.bc-store :is(.bc-product-card:not(.bc-product-lead),.bc-summary,.bc-identity,.bc-finder,.bc-checkout-details,.bc-card,.bc-stat:not(:first-child),.ops-panel:not([data-variant='highlight'])),
+.bc-store :is(.bc-summary,.bc-identity,.bc-finder,.bc-checkout-details,.bc-card,.ops-panel:not([data-variant='highlight'])),
 .bc-store .bc-panel:not(.bc-reading-page):not(.bc-checkout-details > .bc-panel),
 .bc-drawer, [data-slot='dialog-content'] {
-    background-color: var(--bc-surface);
-    background-image: linear-gradient(145deg,
-        color-mix(in srgb, var(--bc-surface) 95%, transparent),
-        color-mix(in srgb, var(--bc-cream) 71%, var(--bc-surface)));
+    background: var(--bc-surface);
     border-color: var(--bc-rule);
-    box-shadow: inset 0 1px 0 color-mix(in srgb, var(--bc-surface) 82%, transparent),
-        0 5px 18px -12px color-mix(in srgb, var(--bc-cinema-ink) 27%, transparent);
-}
-@supports (backdrop-filter: blur(1px)) {
-    .bc-store .bc-masthead, .bc-drawer, [data-slot='dialog-content'] {
-        backdrop-filter: blur(16px) saturate(115%);
-    }
-    .bc-store :is(.bc-product-card:not(.bc-product-lead),.bc-summary,.bc-identity,.bc-finder,.bc-checkout-details,.bc-card,.ops-panel:not([data-variant='highlight'])),
-    .bc-drawer, [data-slot='dialog-content'] {
-        background-color: color-mix(in srgb, var(--bc-surface) 72%, transparent);
-        background-image: linear-gradient(135deg,
-            color-mix(in srgb, var(--bc-surface) 68%, transparent),
-            color-mix(in srgb, var(--bc-cream) 42%, transparent));
-        backdrop-filter: blur(10px);
-    }
 }
 .bc-store :is(.bc-button,a.bc-button,[data-slot=button]):not([data-slot=dialog-dismiss]) {
     border-radius: var(--bc-radius-pill);
     font-weight: 700;
 }
 .bc-store .bc-button:not(.bc-secondary) {
-    background-image: linear-gradient(155deg, color-mix(in srgb, var(--bc-green) 86%, var(--bc-on-green)), var(--bc-green) 70%);
-    box-shadow: inset 0 1px 0 color-mix(in srgb, var(--bc-on-green) 28%, transparent),
-        0 4px 10px -5px color-mix(in srgb, var(--bc-green) 45%, transparent);
+    background: var(--bc-primary); color: var(--bc-on-primary);
 }
-.bc-store :is(.bc-button,.bc-icon,.bc-account-link,.bc-tools button,.bc-track-controls button,.bc-department) svg {
+.bc-store .bc-button:not(.bc-secondary):is(:hover,:focus-visible) {
+    background: var(--bc-primary-hover);
+}
+.bc-store :is(.bc-button,.bc-icon,.bc-account-link,.bc-tools button,.bc-department) svg {
     stroke-linecap: round;
     stroke-linejoin: round;
 }
@@ -103,7 +66,7 @@
     inset-inline-start: var(--bc-s2);
     border-radius: var(--bc-radius-pill);
     padding-inline: var(--bc-s3);
-    font-family: var(--bc-data-font);
+    font-family: var(--bc-sans);
     font-weight: 750;
 }
 .bc-store .bc-cover-caption { padding: var(--bc-s3) var(--bc-s4) var(--bc-s4); }
@@ -116,22 +79,21 @@
     border: 1px solid var(--bc-rule);
 }
 .bc-store .bc-detail-inclusions {
-    border-inline-start: 3px solid var(--bc-gold);
+    border-inline-start: 3px solid var(--bc-cyan);
     padding-inline-start: var(--bc-s4);
 }
 .bc-store .bc-footer {
-    background: linear-gradient(120deg, var(--bc-cinema-ink), var(--bc-cinema-night));
-    border-block-start: 2px solid var(--bc-gold);
-    color: var(--bc-cinema-cream);
+    background: var(--bc-surface);
+    border-block-start: 2px solid var(--bc-cyan);
+    color: var(--bc-ink);
 }
-.bc-store .bc-footer .bc-brand { color: var(--bc-cinema-cream) !important; }
-.bc-footer-main :is(p,h2) { color: var(--bc-cinema-gold); }
-.bc-store .bc-footer :focus-visible { outline-color: var(--bc-cinema-gold); }
+.bc-footer-main h2 { color: var(--bc-primary); }
+.bc-store .bc-footer :focus-visible { outline-color: var(--bc-focus); }
 @media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
-    .bc-store :is(.bc-button,.bc-icon,.bc-account-link,.bc-track-controls button,.bc-tools button) svg {
+    .bc-store :is(.bc-button,.bc-icon,.bc-account-link,.bc-tools button) svg {
         transition: transform var(--bc-fast) var(--bc-ease);
     }
-    .bc-store :is(.bc-button,.bc-icon,.bc-account-link,.bc-track-controls button,.bc-tools button):hover svg {
+    .bc-store :is(.bc-button,.bc-icon,.bc-account-link,.bc-tools button):hover svg {
         transform: translateY(-1px) scale(1.07);
     }
     .bc-store .bc-product-card:hover {
@@ -145,12 +107,11 @@
 
 .bc-catalog-bento .bc-product-lead {
     grid-column: span 2;
-    color: var(--bc-cinema-cream);
-    background: linear-gradient(135deg, var(--bc-forest), var(--bc-cinema-night));
+    background: var(--bc-surface); border-color: var(--bc-primary);
 }
 .bc-product-lead .bc-cover-caption { align-content: center; }
-.bc-store .bc-product-lead .bc-kind { color: var(--bc-cinema-gold); }
-.bc-store .bc-product-lead :is(h3,.bc-price,.bc-price del) { color: var(--bc-cinema-cream); }
+.bc-store .bc-product-lead .bc-kind { color: var(--bc-cyan-ink); }
+.bc-store .bc-product-lead :is(h3,.bc-price,.bc-price del) { color: var(--bc-ink); }
 .bc-product-lead:is(:hover,:focus-within) h3 { text-decoration: underline; text-underline-offset: .12em; }
 @media (max-width:51.99rem) {
     .bc-product-lead > a { display: grid; grid-template-columns: 1.04fr 1fr; }
@@ -165,5 +126,5 @@
     .bc-store .bc-product-lead .bc-cover-caption h3 { font-size: var(--bc-text-2xl); }
 }
 .bc-store .ops-balance > strong, .bc-store .bc-account-order b, .bc-store .ops-ref {
-    font-family: var(--bc-data-font); font-weight: 750;
+    font-family: var(--bc-sans); font-weight: 750;
 }

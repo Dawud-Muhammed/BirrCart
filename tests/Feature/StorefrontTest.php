@@ -60,3 +60,27 @@ it('keeps bounded query counts when loading the catalog, homepage and digital de
         expect(count($queries))->toBeLessThanOrEqual($budget);
     }
 });
+
+it('remembers a language choice, honors the browser preference and keeps the shopper on a local page', function (): void {
+    $this->withHeader('Accept-Language', 'am-ET, en;q=0.3')->get('/support')
+        ->assertInertia(fn (Page $p) => $p->where('locale', 'am'));
+
+    $this->post('/language/en', ['return_to' => '/shop?kind=digital#results'])->assertStatus(303)
+        ->assertRedirect('/shop?kind=digital#results')->assertSessionHas('locale', 'en')
+        ->assertPlainCookie('birrcart_language', 'en');
+
+    $this->from('https://elsewhere.invalid/example')->post('/language/am')->assertRedirect('/');
+    $this->post('/language/en', ['return_to' => '//elsewhere.invalid'])->assertRedirect('/');
+
+    $this->withUnencryptedCookie('birrcart_language', 'am')->get('/login')
+        ->assertInertia(fn (Page $p) => $p->where('locale', 'am'));
+});
+
+it('changes the language on an unmatched URL before a store session or JavaScript is available', function (): void {
+    $this->get('/missing-language-check?view_language=am')->assertNotFound()
+        ->assertPlainCookie('birrcart_language', 'am')->assertSee('<html lang="am"', false);
+    $this->withUnencryptedCookie('birrcart_language', 'am')->get('/missing-language-check')
+        ->assertNotFound()->assertSee('<html lang="am"', false);
+    $this->get('/missing-language-check?view_language=en')->assertNotFound()
+        ->assertPlainCookie('birrcart_language', 'en')->assertSee('<html lang="en"', false);
+});

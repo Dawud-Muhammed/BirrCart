@@ -1,36 +1,163 @@
 .bc-home {
     padding: 0;
 }
-.bc-offer {
-    position: relative;
-    isolation: isolate;
-    overflow: clip;
+/* The featured pack uses the merchant's image or a preview of an included item. */
+.bc-feature {
+    background: var(--bc-paper);
+    border-bottom: 1px solid var(--bc-rule);
+}
+.bc-feature-inner {
     display: grid;
     align-items: center;
-    background-color: var(--bc-cream);
+    gap: var(--bc-s8) var(--bc-gap);
+    padding-block: clamp(2rem, 5vw, 4.25rem);
 }
-.bc-store .bc-offer h1,
-.bc-store .bc-detail-title {
-    font-family: var(--bc-sans);
-    font-weight: 780;
+.bc-feature-copy {
+    display: grid;
+    align-content: center;
+    justify-items: start;
+    gap: var(--bc-s4);
+    min-width: 0;
+}
+.bc-feature-label {
+    display: flex;
+    align-items: center;
+    gap: var(--bc-s2);
+    color: var(--bc-primary);
+    font-weight: 750;
+    font-size: var(--bc-text-sm);
+}
+.bc-feature-label::before {
+    content: '';
+    inline-size: 1.8rem;
+    block-size: 0.2rem;
+    background: var(--bc-cyan);
+    border-radius: var(--bc-radius-pill);
+}
+.bc-store .bc-feature h1,
+.bc-store .bc-simple-hero h1 {
+    max-inline-size: 14ch;
+    font: 800 var(--bc-text-display)/1.03 var(--bc-display);
+    color: var(--bc-ink);
+    text-wrap: balance;
     letter-spacing: var(--bc-tight);
     overflow-wrap: anywhere;
-    text-wrap: balance;
 }
-.bc-store .bc-offer h1 {
-    max-inline-size: 16ch;
-    color: var(--bc-green);
-    font-size: var(--bc-text-display);
-    line-height: 0.99;
+.bc-store[lang='am'] .bc-feature h1 {
+    line-height: 1.25;
 }
-.bc-offer-exposure,
-.bc-offer-exposure img {
+.bc-store .bc-feature-description {
+    max-inline-size: 42ch;
+    color: var(--bc-muted);
+    font-size: var(--bc-text-lg);
+}
+.bc-feature-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--bc-s4);
+}
+.bc-feature-actions .bc-price {
+    font-size: var(--bc-text-xl);
+    color: var(--bc-ink);
+}
+.bc-feature-actions .bc-button {
+    min-height: var(--bc-target);
+}
+.bc-feature-stage {
+    position: relative;
+    min-inline-size: 0;
+    overflow: clip;
+    display: grid;
+    justify-items: center;
+    align-content: center;
+    border: 1px solid var(--bc-rule);
+    border-radius: var(--bc-radius-card);
+    background-color: var(--bc-paper);
+    background-image:
+        linear-gradient(
+            to right,
+            color-mix(in srgb, var(--bc-primary) 9%, transparent) 1px,
+            transparent 1px
+        ),
+        linear-gradient(
+            to bottom,
+            color-mix(in srgb, var(--bc-primary) 9%, transparent) 1px,
+            transparent 1px
+        );
+    background-size: 1.6rem 1.6rem;
+    padding: clamp(1.25rem, 3vw, 2.5rem);
+}
+.bc-feature-art {
+    width: min(100%, 31rem);
+}
+.bc-feature-art img {
     display: block;
-    inline-size: 100%;
-    block-size: 100%;
-}
-.bc-offer-exposure img {
+    width: 100%;
+    height: auto;
+    max-height: clamp(13rem, 25vw, 21rem);
     object-fit: contain;
+    border-radius: var(--bc-radius-input);
+}
+.bc-feature-stage[data-contents='true'] .bc-feature-art[data-document='true'] {
+    width: min(87%, 24rem);
+    transform: rotate(-3deg);
+    margin-bottom: var(--bc-s1);
+}
+.bc-feature-art[data-document='true'] img {
+    box-shadow: 0 0.65rem 1.65rem
+        color-mix(in srgb, var(--bc-ink) 16%, transparent);
+}
+.bc-feature-manifest {
+    position: relative;
+    align-self: end;
+    justify-self: stretch;
+    background: var(--bc-surface);
+    border: 1px solid var(--bc-rule);
+    border-inline-start: 0.25rem solid var(--bc-cyan);
+    border-radius: var(--bc-radius-input);
+    padding: var(--bc-s3) var(--bc-s4);
+    color: var(--bc-ink);
+}
+.bc-feature-art + .bc-feature-manifest {
+    margin-block-start: calc(-1 * var(--bc-s4));
+}
+.bc-feature-manifest h2 {
+    display: flex;
+    align-items: center;
+    gap: var(--bc-s2);
+    font-size: var(--bc-text-base);
+    color: var(--bc-primary);
+}
+.bc-feature-manifest h2 svg {
+    width: var(--bc-icon);
+    height: var(--bc-icon);
+}
+.bc-feature-manifest ul {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    list-style: none;
+    padding: 0;
+    gap: var(--bc-s1) var(--bc-s3);
+    margin: var(--bc-s1) 0 0;
+    font-size: var(--bc-text-sm);
+}
+.bc-feature-manifest li + li::before {
+    content: '+';
+    color: var(--bc-primary);
+    margin-inline-end: var(--bc-s3);
+}
+.bc-simple-hero {
+    padding-block: var(--bc-s9);
+}
+.bc-simple-hero .bc-button {
+    margin-block-start: var(--bc-s4);
+}
+@media (min-width: 48rem) {
+    .bc-feature-inner[data-has-visual='true'] {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.02fr);
+    }
 }
 .bc-home-body {
     display: grid;
@@ -56,7 +183,7 @@
     line-height: 1.15;
 }
 .bc-home .bc-section-heading .bc-text-link {
-    color: var(--bc-green);
+    color: var(--bc-primary);
     text-decoration: none;
     font-size: var(--bc-text-sm);
 }
@@ -98,7 +225,7 @@
     display: grid;
     gap: var(--bc-s1);
     padding: var(--bc-s4);
-    border-inline-start: medium solid var(--bc-green);
+    border-inline-start: medium solid var(--bc-primary);
 }
 .bc-home-reviews figcaption {
     color: var(--bc-muted);
@@ -146,7 +273,7 @@
     display: grid;
     place-items: center;
     border-radius: var(--bc-radius-card);
-    background: var(--bc-cream);
+    background: var(--bc-subtle);
     border: var(--bc-border-width) solid var(--bc-rule);
 }
 .bc-detail-art img {
@@ -250,7 +377,6 @@
 .bc-detail-facts dd {
     margin: 0;
 }
-.bc-store[lang='am'] .bc-offer h1,
 .bc-store[lang='am'] .bc-detail-title {
     letter-spacing: normal;
     line-height: 1.22;
@@ -270,10 +396,6 @@
     }
 }
 @media (max-width: 40rem) {
-    .bc-store .bc-offer h1 {
-        font-size: var(--bc-text-2xl);
-        line-height: 1.03;
-    }
     .bc-spotlight-copy {
         padding: var(--bc-s4);
     }

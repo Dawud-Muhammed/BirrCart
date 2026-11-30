@@ -241,6 +241,9 @@ async function capture(row, lang) {
                 ).backgroundColor,
                 rootBackground: getComputedStyle(document.documentElement).backgroundColor,
             }));
+            if (measured.lang !== lang || measured.mode !== theme) {
+                throw Error(`Expected ${lang}/${theme}, rendered ${measured.lang}/${measured.mode}`);
+            }
             if (width === 390 && theme === "light" && process.env.BIRRCART_AUDIT_AXE === "1") {
                 measured.controlLabels = await page.evaluate(() => {
                     const nodes = [

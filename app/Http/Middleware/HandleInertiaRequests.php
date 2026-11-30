@@ -2,6 +2,7 @@
 
 namespace App\Http\Middleware;
 
+use App\Storefront\ValidationMessages;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Inertia\Middleware;
@@ -42,6 +43,8 @@ class HandleInertiaRequests extends Middleware
             ...parent::share($request),
             'name' => config('app.name'),
             'locale' => app()->getLocale(),
+            'validationTranslations' => fn () => (object) ValidationMessages::forPage($request),
+            'csrfToken' => fn () => $request->session()->token(),
             'cartCount' => fn () => array_sum($request->session()->get('cart', [])),
             'affiliateEnabled' => (bool) $settings->affiliate_enabled,
             'spinEnabled' => (bool) ($settings->spin_enabled && $settings->rules_approved_at && $settings->rewards_approved_at),

@@ -68,7 +68,7 @@ export default function Affiliate({
             title={t('Affiliate Program', 'የአጋርነት ፕሮግራም')}
         >
             <div className="bc-work bc-program">
-                <PageHeader title={t('Earn with ብር Cart', 'ከብር Cart ጋር ያግኙ')} description={t(
+                <PageHeader title={t('Earn with BirrCart', 'ከብር ካርት ጋር ያግኙ')} description={t(
                         'Share the products you recommend. Earn a commission when a referred order is paid and completed.',
                         'የወደዷቸውን ምርቶች ያጋሩ። የጠቀሷቸው ሰዎች ክፍያና ትዕዛዝ ሲጠናቀቅ ኮሚሽን ያግኙ።',
                     )} />
