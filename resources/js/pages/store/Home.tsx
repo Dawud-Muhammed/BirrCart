@@ -4,10 +4,8 @@ import {
     BriefcaseBusiness,
     ChevronRight,
     Download,
-    Gift,
     Layers3,
     Package,
-    Sparkles,
 } from 'lucide-react';
 import { StoreLayout, useStore } from '../../components/store/StoreLayout';
 import {
@@ -319,7 +317,7 @@ export default function Home({
                 )}
                 <div className="bc-program-row">
                     <div>
-                        <Gift />
+
                         <div>
                             <h2>{t('Refer a friend', 'ለጓደኛ ያስተዋውቁ')}</h2>
                             <EarnLink />
@@ -327,7 +325,7 @@ export default function Home({
                     </div>
                     {spinEnabled && (
                         <div>
-                            <Sparkles />
+
                             <div>
                                 <h2>{t('Free store rewards', 'ነጻ የሱቅ ሽልማቶች')}</h2>
                                 <Link className="bc-text-link" href="/spin-and-win">

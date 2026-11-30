@@ -49,6 +49,7 @@
     --bc-cream: #f0efe7;
     --bc-error: #942d38;
     --bc-error-tint: #f8e9e9;
+    --bc-on-error: var(--bc-surface);
     --bc-success: #245342;
     --bc-success-tint: #e2ede5;
     --bc-wait: #624618;

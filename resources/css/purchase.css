@@ -1,0 +1,148 @@
+.bc-purchase .bc-order-layout {
+    margin-top: var(--bc-s6);
+    gap: var(--bc-s6);
+    align-items: start;
+}
+.bc-purchase .bc-panel {
+    min-width: 0;
+    padding: var(--bc-s5);
+    background: var(--bc-surface);
+    border: 1px solid var(--bc-rule);
+    border-radius: var(--bc-radius-card);
+}
+.bc-purchase .bc-stack,
+.bc-purchase .bc-form {
+    gap: var(--bc-s5);
+}
+.bc-purchase .bc-panel h2 {
+    font-family: var(--bc-serif);
+    font-size: var(--bc-text-xl);
+    line-height: 1.2;
+}
+.bc-purchase .bc-purchase-summary {
+    min-width: 0;
+    align-self: start;
+    background: var(--bc-tint);
+    border: none;
+    border-radius: var(--bc-radius-card);
+    padding: var(--bc-s5);
+    color: var(--bc-ink);
+}
+.bc-purchase-summary h2 {
+    font-family: var(--bc-serif);
+    font-size: var(--bc-text-xl);
+}
+.bc-purchase-summary :is(.bc-field, .bc-button) {
+    margin-block-start: var(--bc-s4);
+}
+.bc-purchase-summary .bc-amount-line {
+    justify-content: space-between;
+    padding-block: var(--bc-s2);
+    gap: var(--bc-s4);
+}
+.bc-purchase-summary .bc-amount-line dt {
+    color: var(--bc-muted);
+}
+.bc-purchase-summary .bc-amount-line dd {
+    margin: 0;
+    text-align: end;
+    font-variant-numeric: tabular-nums;
+}
+.bc-purchase-summary .bc-total {
+    border-top: 1px solid var(--bc-rule);
+    margin-block-start: var(--bc-s3);
+    padding-block-start: var(--bc-s3);
+}
+.bc-purchase-summary .bc-total dt {
+    color: var(--bc-ink);
+    font-weight: 650;
+}
+.bc-purchase-summary .bc-total dd,
+.bc-receipt-amount {
+    font-family: var(--bc-serif);
+    font-size: var(--bc-text-2xl);
+    line-height: 1.13;
+}
+.bc-purchase .bc-item-image {
+    background: var(--bc-cream, var(--bc-paper));
+    border-radius: var(--bc-radius-card);
+    overflow: hidden;
+}
+.bc-purchase .bc-cart-item {
+    align-items: start;
+    gap: var(--bc-s4);
+    padding-block: var(--bc-s4);
+    grid-template-columns: minmax(0, 2fr) minmax(0, 4fr);
+}
+.bc-purchase .bc-cart-item h2 {
+    font-size: var(--bc-text-lg);
+    overflow-wrap: anywhere;
+}
+.bc-cart-total {
+    grid-column: 2;
+    color: var(--bc-ink);
+}
+.bc-purchase .bc-remove {
+    min-height: var(--bc-target);
+    gap: var(--bc-s2);
+    color: var(--bc-muted);
+}
+.bc-purchase .bc-remove svg {
+    width: var(--bc-s4);
+}
+.bc-receipt-meta,
+.bc-payment-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--bc-s2) var(--bc-s4);
+}
+.bc-receipt-meta {
+    color: var(--bc-muted);
+    font-size: var(--bc-text-sm);
+    overflow-wrap: anywhere;
+}
+.bc-receipt-meta strong {
+    font-variant-numeric: tabular-nums;
+    color: var(--bc-ink);
+}
+.bc-payment-row {
+    margin-top: var(--bc-s3);
+}
+.bc-contents summary {
+    display: list-item;
+    min-height: var(--bc-target);
+    padding-block: var(--bc-s3);
+    cursor: pointer;
+}
+.bc-contents li {
+    display: flex;
+    gap: var(--bc-s3);
+    justify-content: space-between;
+    padding-block: var(--bc-s1);
+}
+.bc-purchase .bc-method {
+    min-height: var(--bc-target);
+    border-radius: var(--bc-radius-input);
+    border: 1px solid var(--bc-rule);
+}
+.bc-purchase .bc-method:has(input:checked) {
+    border-color: var(--bc-green);
+    background: var(--bc-tint);
+}
+.bc-purchase :is(input, select, textarea)[aria-invalid="true"] {
+    border-color: var(--bc-error);
+}
+@media (min-width: 48rem) {
+    .bc-purchase .bc-cart-item {
+        grid-template-columns: minmax(0, 2fr) minmax(0, 5fr) auto;
+    }
+    .bc-cart-total {
+        grid-column: auto;
+    }
+    .bc-purchase .bc-panel,
+    .bc-purchase .bc-purchase-summary {
+        padding: var(--bc-s6);
+    }
+}

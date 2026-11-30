@@ -1,7 +1,7 @@
 import { chromium } from "playwright";
 import AxeBuilder from "@axe-core/playwright";
 import { execFileSync } from "node:child_process";
-import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { appendFile, mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 
 const base = new URL(process.env.APP_URL || "");
@@ -221,7 +221,19 @@ async function capture(row, lang) {
                 lang: document.documentElement.lang,
                 title: document.querySelector("h1")?.textContent?.trim().slice(0, 120).replace(/BC-[A-Z0-9]{26}/g, "[sample order]") || "",
                 mode: document.documentElement.classList.contains("dark") ? "dark" : "light",
+                background: getComputedStyle(document.querySelector('main')?.closest('.bc-store') || document.body).backgroundColor,
+                rootBackground: getComputedStyle(document.documentElement).backgroundColor,
             }));
+            if (width === 390 && theme === 'light' && process.env.BIRRCART_AUDIT_AXE === '1') {
+                measured.controlLabels = await page.evaluate(() => {
+                    const nodes = [...document.querySelectorAll('main button,main a,main input,main select,main textarea,main summary,main [role="tab"]')];
+                    const names = nodes.filter(node => node.getClientRects().length && !node.closest('[hidden],[inert],[aria-hidden=true]')).map(node => {
+                        const label = node.getAttribute('aria-label') || node.getAttribute('placeholder') || (node.matches('button,a,summary,[role="tab"]') ? node.textContent : node.labels?.[0]?.firstChild?.textContent) || '';
+                        return label.replace(/BC-[A-Z0-9]{26}/g, '[sample order]').replace(/\s+/g,' ').trim().slice(0,70);
+                    }).filter(Boolean);
+                    return [...new Set(names)];
+                });
+            }
             if (process.env.BIRRCART_AUDIT_AXE === "1" && width === 390) {
                 measured.smallControls = await page.evaluate(() => {
                     const candidates = [...document.querySelectorAll('a[href], button, input, select, textarea, summary, [role="tab"]')];
@@ -254,7 +266,11 @@ async function capture(row, lang) {
                 maskColor: "#607267",
             });
             filenames.get(row.id).push(file);
-            results.push({ id: row.id, lang, theme, width, ...measured, requestedLanguage: lang });
+            const record = { id: row.id, lang, theme, width, ...measured, requestedLanguage: lang };
+            results.push(record);
+            if (process.env.BIRRCART_AUDIT_AXE === '1') {
+                await appendFile(path.join(raw,'measurements.jsonl'), JSON.stringify(record)+'\n');
+            }
         }
     }
 }

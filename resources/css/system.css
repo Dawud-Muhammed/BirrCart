@@ -95,3 +95,4 @@ body { font-family: var(--bc-sans); background: var(--bc-paper); color: var(--bc
 .bc-footer .bc-footer-main a, .bc-store .bc-detail-crumb a {
     display: inline-flex; align-items: center; min-height: var(--bc-target); min-width: var(--bc-target);
 }
+.bc-top, .bc-footer, .ops-panel[data-variant=highlight] { --bc-focus: var(--bc-gold); }
