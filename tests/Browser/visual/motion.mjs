@@ -19,6 +19,8 @@ try {
         const page = await context.newPage();
         await page.goto(origin.href);
         await page.evaluate(() => document.fonts.ready);
+        const narrative = page.locator('.bc-cinema-copy');
+        if (await narrative.count() !== 1) throw Error('Expected the studio homepage');
         const supported = await page.evaluate(
             () =>
                 CSS.supports('animation-timeline', 'view()') &&
@@ -30,6 +32,9 @@ try {
                 (y) => window.scrollTo({ top: y, behavior: 'instant' }),
                 target,
             );
+            if (target > 0 && motion === 'no-preference') {
+                await page.waitForFunction(() => Boolean(document.querySelector('.bc-cinema-copy')?.style.transform));
+            }
             await page.waitForTimeout(120);
             const state = await page.evaluate(() => {
                 const photo = document.querySelector('.bc-offer-exposure');
@@ -37,6 +42,7 @@ try {
                     scroll: scrollY,
                     photo: getComputedStyle(photo).transform,
                     animation: getComputedStyle(photo).animationName,
+                    narrative: document.querySelector('.bc-cinema-copy').style.transform,
                     heading: document.querySelector('h1')?.innerText,
                 };
             });
@@ -86,13 +92,12 @@ for (const row of report) {
         throw Error('Heading or keyboard category navigation failed');
     if (
         row.motion === 'reduce' &&
-        (first.animation !== 'none' || first.photo !== last.photo)
+        (first.animation !== 'none' || first.photo !== last.photo || last.narrative !== '')
     )
         throw Error('Reduced-motion fallback differs while scrolling');
     if (
         row.motion === 'no-preference' &&
-        row.supported &&
-        first.photo === last.photo
+        (last.narrative === '' || (row.supported && first.photo === last.photo))
     )
         throw Error('Supported hero timeline failed to advance');
 }

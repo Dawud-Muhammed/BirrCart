@@ -114,7 +114,7 @@ export function ProductPrice({ product }: { product: Product }) {
         </span>
     );
 }
-export function ProductCard({ product }: { product: Product }) {
+export function ProductCard({ product, wide = false }: { product: Product; wide?: boolean }) {
     const { t } = useStore();
     const saved = product.price_minor - product.selling_minor;
     const percent =
@@ -122,12 +122,10 @@ export function ProductCard({ product }: { product: Product }) {
             ? Math.floor((saved * 100) / product.price_minor)
             : 0;
     return (
-        <article className="bc-product-card">
+        <article className={wide ? 'bc-product-card bc-product-lead' : 'bc-product-card'}>
             <Link href={'/products/' + product.slug}>
                 <div className="bc-cover">
-                    <ProductImage product={product} decorative />
-                </div>
-                <div className="bc-cover-caption">
+                    <ProductImage product={product} decorative sizes={wide ? '(min-width: 52rem) 50vw, 45vw' : undefined} />
                     {saved > 0 && (
                         <span className="bc-offer-chip">
                             {percent > 0
@@ -135,8 +133,10 @@ export function ProductCard({ product }: { product: Product }) {
                                 : t('On offer', 'በቅናሽ')}
                         </span>
                     )}
-                    <ProductPrice product={product} />
+                </div>
+                <div className="bc-cover-caption">
                     <h3>{t(product.name, product.name_am)}</h3>
+                    <ProductPrice product={product} />
                     <div className="bc-cover-meta">
                         <Kind kind={product.kind} />
                     </div>

@@ -50,6 +50,7 @@ export default function Browse({
         ((scope === 'shop' || scope === 'search') && filters.kind) ||
         filters.sort !== 'featured',
     );
+    const showLead = scope !== 'search' && !hasFilters && !filters.q && products.current_page === 1 && products.data.length >= 5;
     const names: Record<string, string> = {
         shop: t('Shop all products', 'ሁሉም ምርቶች'),
         'digital-products': t('Digital products', 'ዲጂታል ምርቶች'),
@@ -190,9 +191,9 @@ export default function Browse({
                     )}
                 </div>
                 {products.data.length ? (
-                    <div className="bc-product-shelf">
-                        {products.data.map((p) => (
-                            <ProductCard key={p.id} product={p} />
+                    <div className={showLead ? 'bc-product-shelf bc-catalog-bento' : 'bc-product-shelf'}>
+                        {products.data.map((p, index) => (
+                            <ProductCard key={p.id} product={p} wide={showLead && index === 0} />
                         ))}
                     </div>
                 ) : (

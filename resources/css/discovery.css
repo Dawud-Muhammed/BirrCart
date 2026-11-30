@@ -9,26 +9,6 @@
     align-items: center;
     background-color: var(--bc-cream);
 }
-.bc-offer-inner {
-    position: relative;
-    min-inline-size: 0;
-    padding-block: var(--bc-s9);
-}
-.bc-offer-copy {
-    position: relative;
-    max-inline-size: 49%;
-    min-inline-size: 0;
-    display: grid;
-    justify-items: start;
-    align-content: center;
-    gap: var(--bc-s3);
-}
-.bc-offer-label {
-    color: var(--bc-ink);
-    font-size: var(--bc-text-lg);
-    font-weight: 650;
-    line-height: 1.15;
-}
 .bc-store .bc-offer h1,
 .bc-store .bc-detail-title {
     font-family: var(--bc-sans);
@@ -43,29 +23,6 @@
     font-size: var(--bc-text-display);
     line-height: 0.99;
 }
-.bc-store .bc-offer-description {
-    max-inline-size: 38ch;
-    font-size: var(--bc-text-base);
-    color: var(--bc-ink);
-    line-height: 1.4;
-}
-.bc-offer-actions {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: var(--bc-s3);
-    padding-block-start: var(--bc-s1);
-}
-.bc-offer-actions .bc-price {
-    font-size: var(--bc-text-base);
-}
-.bc-offer-figure {
-    position: absolute;
-    z-index: -2;
-    inset: 0 0 0 48%;
-    margin: 0;
-    pointer-events: none;
-}
 .bc-offer-exposure,
 .bc-offer-exposure img {
     display: block;
@@ -75,66 +32,12 @@
 .bc-offer-exposure img {
     object-fit: contain;
 }
-.bc-offer-studio .bc-offer-exposure img {
-    object-fit: contain;
-}
-.bc-offer-studio::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    pointer-events: none;
-    background: linear-gradient(
-        to right,
-        var(--bc-cream) 0%,
-        var(--bc-cream) 43%,
-        transparent 63%
-    );
-}
 .bc-home-body {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
 }
 .bc-home-body > * {
     min-width: 0;
-}
-.bc-shopping-notes {
-    list-style: none;
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(10em, 100%), 1fr));
-    align-items: center;
-    gap: var(--bc-s3);
-    padding: var(--bc-s3) var(--bc-s5);
-    margin: var(--bc-s4) 0 0;
-    background: var(--bc-surface);
-    border: var(--bc-border-width) solid var(--bc-rule);
-    border-radius: var(--bc-radius-card);
-}
-.bc-shopping-notes li {
-    min-width: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: var(--bc-s3);
-}
-.bc-shopping-notes li > svg {
-    inline-size: var(--bc-icon-lg);
-    block-size: var(--bc-icon-lg);
-    color: var(--bc-green);
-}
-.bc-shopping-notes li > div {
-    display: grid;
-    gap: var(--bc-s1);
-}
-.bc-shopping-notes strong {
-    font-size: var(--bc-text-sm);
-    font-weight: 680;
-    line-height: 1.25;
-}
-.bc-shopping-notes span {
-    font-size: var(--bc-text-xs);
-    color: var(--bc-muted);
-    line-height: 1.3;
 }
 .bc-home-body > .bc-section,
 .bc-home .bc-departments {
@@ -352,42 +255,6 @@
     letter-spacing: normal;
     line-height: 1.22;
 }
-@media (min-width: 40.01rem) {
-    .bc-offer-studio .bc-offer-figure {
-        inset-inline-start: auto;
-        block-size: 100%;
-        aspect-ratio: 12/5;
-        max-inline-size: 100%;
-        mask-image: linear-gradient(to right, transparent, black 19%);
-    }
-    .bc-offer-studio .bc-offer-exposure img {
-        object-position: center right;
-    }
-    .bc-offer-studio::before {
-        background: linear-gradient(
-            to right,
-            var(--bc-cream) 31%,
-            transparent 59%
-        );
-    }
-    .dark .bc-offer-studio::before {
-        background: linear-gradient(
-            to right,
-            var(--bc-cream) 5%,
-            var(--bc-cream) 22%,
-            transparent 73%
-        );
-    }
-    .bc-offer-inner {
-        min-height: clamp(16rem, 24vw, 24rem);
-        padding-block: var(--bc-s8);
-        display: grid;
-        align-items: center;
-    }
-    .bc-offer-copy {
-        max-inline-size: 45%;
-    }
-}
 @media (min-width: 48rem) {
     .bc-detail-layout {
         grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
@@ -403,63 +270,9 @@
     }
 }
 @media (max-width: 40rem) {
-    .bc-offer-inner {
-        padding-block: var(--bc-s6);
-    }
-    .bc-offer-copy {
-        gap: var(--bc-s2);
-    }
-    .bc-offer-label {
-        font-size: var(--bc-text-sm);
-    }
     .bc-store .bc-offer h1 {
         font-size: var(--bc-text-2xl);
         line-height: 1.03;
-    }
-    .bc-store .bc-offer-description {
-        font-size: var(--bc-text-sm);
-    }
-    .bc-offer-actions {
-        gap: var(--bc-s1) var(--bc-s2);
-    }
-    .bc-offer-actions .bc-price {
-        font-size: var(--bc-text-sm);
-    }
-    .bc-offer-studio .bc-offer-figure {
-        inset-inline-start: 47%;
-        align-self: center;
-        aspect-ratio: 4/3;
-        mask-image:
-            linear-gradient(to right, transparent, black 8%),
-            linear-gradient(
-                to bottom,
-                transparent,
-                black 6%,
-                black 95%,
-                transparent
-            );
-        mask-composite: intersect;
-    }
-    .bc-shopping-notes {
-        gap: var(--bc-s2);
-        padding: var(--bc-s3) var(--bc-s2);
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-    .bc-shopping-notes li {
-        flex-direction: column;
-        text-align: center;
-        align-self: start;
-        gap: var(--bc-s1);
-    }
-    .bc-shopping-notes li > svg {
-        inline-size: var(--bc-icon);
-        block-size: var(--bc-icon);
-    }
-    .bc-shopping-notes strong {
-        font-size: var(--bc-text-xs);
-    }
-    .bc-shopping-notes li span {
-        display: none;
     }
     .bc-spotlight-copy {
         padding: var(--bc-s4);

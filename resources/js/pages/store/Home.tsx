@@ -1,12 +1,9 @@
 import { Link } from '@inertiajs/react';
-import { ChevronRight, Download, Layers3, Package } from 'lucide-react';
-import { useRef } from 'react';
-import {
-    ProductCard,
-    ProductImage,
-    ProductPrice,
-} from '../../components/store/ProductCard';
+import { ChevronRight } from 'lucide-react';
+import { useEffect, useRef } from 'react';
+import { ProductCard, ProductImage } from '../../components/store/ProductCard';
 import { StoreLayout, useStore } from '../../components/store/StoreLayout';
+import { StudioHero } from '../../components/store/StudioHero';
 import { SectionHeader } from '../../components/store/system';
 import type { HomeSection, Product } from '../../components/store/types';
 
@@ -33,9 +30,6 @@ export default function Home({
     const recommendations = arranged('recommended');
     const feature = packs[0] ?? picks[0];
     const hero = feature?.product ?? products[0];
-    const artDirected =
-        hero?.slug === 'studio-desk-pack' &&
-        hero.image === '/images/store/studio-desk-pack.webp';
     const description = t(
         feature?.body || hero?.description || '',
         feature?.body_am || hero?.description_am,
@@ -129,7 +123,38 @@ export default function Home({
     const reviews = sections.filter(
         (section) => section.slot === 'review' && section.body,
     );
+    const home = useRef<HTMLDivElement>(null);
     const track = useRef<HTMLUListElement>(null);
+    useEffect(() => {
+        const root = home.current;
+        const connection = (
+            navigator as Navigator & { connection?: { saveData?: boolean } }
+        ).connection;
+        if (
+            !root ||
+            connection?.saveData ||
+            matchMedia('(prefers-reduced-motion: reduce)').matches
+        )
+            return;
+        let current = true;
+        let release: (() => void) | undefined;
+        const start = () => {
+            void import('../../components/store/homeMotion').then(
+                ({ animateHome }) => {
+                    if (current) release = animateHome(root);
+                },
+                () => {
+                    /* The server-rendered products remain available. */
+                },
+            );
+        };
+        window.addEventListener('scroll', start, { passive: true, once: true });
+        return () => {
+            current = false;
+            window.removeEventListener('scroll', start);
+            release?.();
+        };
+    }, []);
     function moveCategories(direction: -1 | 1) {
         const row = track.current;
         if (row)
@@ -155,84 +180,20 @@ export default function Home({
             canonical={canonical}
             image={hero?.image}
         >
-            <div className="bc-home">
+            <div className="bc-home bc-cinema-home" ref={home}>
                 {hero ? (
-                    <section
-                        className={
-                            'bc-offer' + (artDirected ? ' bc-offer-studio' : '')
+                    <StudioHero
+                        key={hero.id}
+                        product={hero}
+                        weekly={packs.length > 0}
+                        title={t(
+                            feature?.title || hero.name,
+                            feature?.title_am || hero.name_am,
+                        )}
+                        description={
+                            shortDescriptions[description] ?? description
                         }
-                    >
-                        <figure className="bc-offer-figure" aria-hidden="true">
-                            {artDirected ? (
-                                <picture className="bc-offer-exposure">
-                                    <source
-                                        media="(max-width: 40rem)"
-                                        type="image/avif"
-                                        srcSet="/images/store/studio-pack-mobile-480.avif 480w, /images/store/studio-pack-mobile-850.avif 850w"
-                                        sizes="56vw"
-                                    />
-                                    <source
-                                        media="(max-width: 40rem)"
-                                        srcSet="/images/store/studio-pack-mobile-480.webp 480w, /images/store/studio-pack-mobile-850.webp 850w"
-                                        sizes="56vw"
-                                    />
-                                    <source
-                                        type="image/avif"
-                                        srcSet="/images/store/studio-pack-hero-480.avif 480w, /images/store/studio-pack-hero-850.avif 850w, /images/store/studio-pack-hero-1380.avif 1380w"
-                                        sizes="100vw"
-                                    />
-                                    <img
-                                        src="/images/store/studio-pack-hero-850.webp"
-                                        srcSet="/images/store/studio-pack-hero-480.webp 480w, /images/store/studio-pack-hero-850.webp 850w, /images/store/studio-pack-hero-1380.webp 1380w"
-                                        sizes="100vw"
-                                        width={1380}
-                                        height={575}
-                                        fetchPriority="high"
-                                        alt=""
-                                    />
-                                </picture>
-                            ) : (
-                                <div className="bc-offer-exposure">
-                                    <ProductImage
-                                        product={hero}
-                                        priority
-                                        decorative
-                                        sizes="50vw"
-                                    />
-                                </div>
-                            )}
-                        </figure>
-                        <div className="bc-wrap bc-offer-inner">
-                            <div className="bc-offer-copy">
-                                <p className="bc-offer-label">
-                                    {packs.length
-                                        ? t('This week’s pick', 'የዚህ ሳምንት ምርጫ')
-                                        : t('Featured product', 'የተመረጠ ምርት')}
-                                </p>
-                                <h1>
-                                    {t(
-                                        feature?.title || hero.name,
-                                        feature?.title_am || hero.name_am,
-                                    )}
-                                </h1>
-                                <p className="bc-offer-description">
-                                    {shortDescriptions[description] ??
-                                        description}
-                                </p>
-                                <div className="bc-offer-actions">
-                                    <Link
-                                        className="bc-button"
-                                        href={'/products/' + hero.slug}
-                                    >
-                                        {hero.kind === 'bundle'
-                                            ? t('Shop the pack', 'ጥቅሉን ይመልከቱ')
-                                            : t('View product', 'ምርቱን ይመልከቱ')}
-                                    </Link>
-                                    <ProductPrice product={hero} />
-                                </div>
-                            </div>
-                        </div>
-                    </section>
+                    />
                 ) : (
                     <section className="bc-wrap bc-simple-hero">
                         <h1>{t('Shop BirrCart', 'በብር ካርት ይግዙ')}</h1>
@@ -242,72 +203,6 @@ export default function Home({
                     </section>
                 )}
                 <div className="bc-wrap bc-home-body">
-                    {catalog.length > 0 && (
-                        <ul className="bc-shopping-notes">
-                            {catalog.some(
-                                (item) => item.kind === 'physical',
-                            ) && (
-                                <li>
-                                    <Package aria-hidden="true" />
-                                    <div>
-                                        <strong>
-                                            {t(
-                                                'Addis Ababa delivery',
-                                                'በአዲስ አበባ ማድረስ',
-                                            )}
-                                        </strong>
-                                        <span>
-                                            {t(
-                                                'Check your area at checkout',
-                                                'ሲያዙ አካባቢዎን ይምረጡ',
-                                            )}
-                                        </span>
-                                    </div>
-                                </li>
-                            )}
-                            {catalog.some(
-                                (item) => item.kind === 'digital',
-                            ) && (
-                                <li>
-                                    <Download aria-hidden="true" />
-                                    <div>
-                                        <strong>
-                                            {t(
-                                                'Digital downloads',
-                                                'ዲጂታል ማውረጃዎች',
-                                            )}
-                                        </strong>
-                                        <span>
-                                            {t(
-                                                'Get your files after payment',
-                                                'ክፍያዎ ሲረጋገጥ ያውርዱ',
-                                            )}
-                                        </span>
-                                    </div>
-                                </li>
-                            )}
-                            {catalog.some(
-                                (item) =>
-                                    item.kind === 'physical' ||
-                                    item.kind === 'bundle',
-                            ) && (
-                                <li>
-                                    <Layers3 aria-hidden="true" />
-                                    <div>
-                                        <strong>
-                                            {t('Order updates', 'የትዕዛዝ ሁኔታ')}
-                                        </strong>
-                                        <span>
-                                            {t(
-                                                'Follow your delivery on your receipt',
-                                                'የማድረስ ሂደቱን በደረሰኝዎ ይከታተሉ',
-                                            )}
-                                        </span>
-                                    </div>
-                                </li>
-                            )}
-                        </ul>
-                    )}
                     {listings.length > 0 && (
                         <section className="bc-departments">
                             <SectionHeader
@@ -376,11 +271,13 @@ export default function Home({
                                             >
                                                 <ProductImage
                                                     product={product}
-                                                    sizes="112px"
+                                                    sizes="(min-width: 48rem) 27vw, 170px"
                                                     decorative
                                                 />
                                             </span>
-                                            <span>{name}</span>
+                                            <span className="bc-bento-label">
+                                                {name}
+                                            </span>
                                         </Link>
                                     </li>
                                 ))}

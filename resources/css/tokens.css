@@ -1,4 +1,11 @@
 @font-face {
+    font-family: 'Lobster';
+    src: url('/fonts/store/lobster-latin.woff2') format('woff2');
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+}
+@font-face {
     font-family: 'BC Sans';
     src: url('/fonts/store/dm-sans.woff2') format('woff2');
     font-weight: 100 1000;
@@ -11,6 +18,13 @@
     unicode-range: U+1200-139F, U+2D80-2DDF, U+AB00-AB2F;
 }
 @font-face {
+    font-family: 'BC Ethiopic';
+    src: url('/fonts/store/noto-ethiopic-bold.woff2') format('woff2');
+    font-weight: 600 900;
+    font-display: swap;
+    unicode-range: U+1200-139F, U+2D80-2DDF, U+AB00-AB2F, U+1E7E0-1E7FF;
+}
+@font-face {
     font-family: 'BC Sans Fallback';
     src: local('Arial'), local('Liberation Sans');
     size-adjust: 104%;
@@ -21,19 +35,19 @@
 
 :root {
     color-scheme: light;
-    --bc-paper: #ffffff;
+    --bc-paper: #fbfaf4;
     --bc-surface: #ffffff;
     --bc-ink: #161b18;
-    --bc-forest: #033d1c;
-    --bc-gold: #c6e8a9;
+    --bc-forest: #123e30;
+    --bc-gold: #e7c888;
     --bc-on-forest: #ffffff;
-    --bc-green: #086735;
+    --bc-green: #16533e;
     --bc-on-green: #ffffff;
-    --bc-muted: #515b55;
-    --bc-rule: #d9ded9;
+    --bc-muted: #515b52;
+    --bc-rule: #d6dace;
     --bc-field-edge: #778479;
     --bc-tint: #eaf2e6;
-    --bc-cream: #f5f6f3;
+    --bc-cream: #f4efe2;
     --bc-green-hover: #064e28;
     --bc-sale: #b12422;
     --bc-on-sale: #ffffff;
@@ -49,18 +63,24 @@
     --bc-focus: #166936;
     --bc-overlay: rgb(13 35 28 / 50%);
     --bc-elevation: 0 7px 22px rgb(15 49 27 / 10%);
-    --bc-sans: 'BC Sans', 'BC Ethiopic', 'BC Sans Fallback', sans-serif;
+    --bc-cinema-ink: #10261d;
+    --bc-cinema-night: #071911;
+    --bc-cinema-cream: #fff5de;
+    --bc-cinema-gold: #f1c97b;
+    --bc-sans: 'Lobster', 'BC Ethiopic', Georgia, serif;
+    --bc-data-font: 'BC Sans', 'BC Ethiopic', 'BC Sans Fallback', sans-serif;
     --bc-display: var(--bc-sans);
     --bc-serif: var(--bc-display);
-    --bc-text-xs: .8125rem;
-    --bc-text-sm: .875rem;
-    --bc-text-base: 1rem;
+    --bc-text-xs: .875rem;
+    --bc-text-sm: 1rem;
+    --bc-text-base: 1.1rem;
     --bc-text-lg: clamp(1.05rem, 1.4vw, 1.2rem);
     --bc-text-xl: clamp(1.2rem, 1.8vw, 1.55rem);
     --bc-text-2xl: clamp(1.5rem, 2.6vw, 2.15rem);
     --bc-text-3xl: clamp(1.8rem, 3.1vw, 2.85rem);
     --bc-text-display: clamp(2.3rem, 4.6vw, 4.75rem);
-    --bc-logo-size: clamp(1.38rem, 2vw, 1.85rem);
+    --bc-text-hero: clamp(3.4rem, 7.6vw, 8rem);
+    --bc-logo-size: clamp(1.65rem, 2.2vw, 2.25rem);
     --bc-s1: .25rem; --bc-s2: .5rem; --bc-s3: .75rem; --bc-s4: 1rem;
     --bc-s5: 1.25rem; --bc-s6: 1.5rem; --bc-s7: 2rem; --bc-s8: 2.5rem;
     --bc-s9: 3rem; --bc-s10: 4rem; --bc-s11: 5rem; --bc-s12: 7rem;
@@ -75,15 +95,15 @@
     --bc-reading: 68ch;
     --bc-form: 30rem;
     --bc-target: 2.75rem;
-    --bc-radius-input: .3rem;
-    --bc-radius-card: .55rem;
+    --bc-radius-input: .7rem;
+    --bc-radius-card: 1.15rem;
     --bc-radius-pill: 999rem;
-    --bc-stroke: 1.7;
+    --bc-stroke: 2.05;
     --bc-icon-sm: 1rem; --bc-icon: 1.25rem; --bc-icon-lg: 1.5rem;
     --bc-fast: 140ms; --bc-medium: 260ms; --bc-slow: 540ms;
     --bc-ease: cubic-bezier(.22,.74,.28,1);
     --bc-z-skip: 50; --bc-z-drawer: 40; --bc-z-overlay: 35; --bc-z-nav: 5;
-    --bc-tight: -.033em;
+    --bc-tight: -.008em;
 }
 @utility bc-dark-palette {
     color-scheme: dark;
